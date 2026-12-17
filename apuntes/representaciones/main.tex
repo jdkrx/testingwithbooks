@@ -1,0 +1,383 @@
+\documentclass[12pt]{article}
+\usepackage[spanish]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[makeroom]{cancel}
+\usepackage[shortlabels]{enumitem}
+\usepackage{calc}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{parskip}
+\usepackage{vmargin}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{placeins}
+\usepackage{fancyhdr}
+\usepackage{dirtytalk}
+\usepackage{amssymb,amsmath,amsthm,amsfonts}
+\usepackage{color}
+\usepackage{wrapfig}
+\usepackage{tcolorbox}
+\usepackage{framed}
+\usepackage[
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=black,
+    citecolor=black
+]{hyperref} 
+
+\usepackage{mathtools}
+\usepackage{extpfeil}
+
+
+\usepackage{tikz-cd}
+\usetikzlibrary{babel}
+
+
+% Operadores matematicos
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\coker}{Coker}
+
+\setmarginsrb{3 cm}{-1.5 cm}{3 cm}{2.5 cm}{1 cm}{1.5 cm}{1 cm}{1.5 cm}
+\vspace{-2.5cm}
+
+\definecolor{shadecolor}{RGB}{232, 248, 232}
+\definecolor{ejerciciocolor}{RGB}{235, 235, 250} 
+\definecolor{propcolor}{RGB}{248, 232, 245}
+
+% 1. Contador único compartido (se reinicia en cada sección)
+\newcounter{combocounter}[section]
+\renewcommand{\thecombocounter}{\thesection.\arabic{combocounter}}
+
+% 2. Entorno EJERCICIO
+\newenvironment{ejercicio}%
+  {\def\FrameCommand{\fboxsep=\FrameSep}%
+   \MakeFramed {\FrameRestore}%
+   \leavevmode%
+   \refstepcounter{combocounter}%
+   \textbf{Ejercicio \thecombocounter:}\enspace}
+  {\endMakeFramed}
+\newenvironment{ejercicio*}%
+  {\def\FrameCommand{\fboxsep=\FrameSep}%
+   \MakeFramed {\FrameRestore}%
+   \leavevmode% <-- Soluciona el desfase vertical y alinea con la línea base
+   \refstepcounter{combocounter}%
+   \textbf{Ejercicio \thecombocounter*:}\enspace}
+  {\endMakeFramed}
+
+\newenvironment{ejercicio**}%
+  {\def\FrameCommand{\fboxsep=\FrameSep}%
+   \MakeFramed {\FrameRestore}%
+   \leavevmode% <-- Soluciona el desfase vertical y alinea con la línea base
+   \refstepcounter{combocounter}%
+   \textbf{Ejercicio \thecombocounter**:}\enspace}
+  {\endMakeFramed}
+
+\newenvironment{ejercicio***}%
+  {\def\FrameCommand{\fboxsep=\FrameSep}%
+   \MakeFramed {\FrameRestore}%
+   \leavevmode% <-- Soluciona el desfase vertical y alinea con la línea base
+   \refstepcounter{combocounter}%
+   \textbf{Ejercicio \thecombocounter***:}\enspace}
+  {\endMakeFramed}
+
+% 3. Entorno DEFINICION
+\newenvironment{definicion}%
+  {\def\FrameCommand{\fboxsep=\FrameSep \colorbox{shadecolor}}%
+   \MakeFramed {\FrameRestore}%
+   \leavevmode% <-- Soluciona el desfase vertical y alinea con la línea base
+   \refstepcounter{combocounter}%
+   \textbf{Definición \thecombocounter:}\enspace}
+  {\endMakeFramed}
+
+% 4. Entorno EJEMPLO
+\newenvironment{ejemplo}%
+  {\def\FrameCommand{\fboxsep=\FrameSep \colorbox{ejerciciocolor}}%
+   \MakeFramed {\FrameRestore}%
+   \leavevmode% <-- Soluciona el desfase vertical y alinea con la línea base
+   \refstepcounter{combocounter}%
+   \textbf{Ejemplo \thecombocounter:}\enspace}
+  {\endMakeFramed}
+
+% 5. Entorno PROP (Proposición)
+\newenvironment{prop}%
+  {\def\FrameCommand{\fboxsep=\FrameSep \colorbox{propcolor}}%
+   \MakeFramed {\FrameRestore}%
+   \leavevmode%
+   \refstepcounter{combocounter}%
+   \textbf{Proposición \thecombocounter:}\enspace}
+  {\endMakeFramed}
+
+% 6. Entorno TEO (Teorema)
+\newenvironment{teo}%
+  {\def\FrameCommand{\fboxsep=\FrameSep \colorbox{propcolor}}%
+   \MakeFramed {\FrameRestore}%
+   \leavevmode%
+   \refstepcounter{combocounter}%
+   \textbf{Teorema \thecombocounter:}\enspace}
+  {\endMakeFramed}
+
+\title{Apuntes Teoria de representaciones}
+\author{Santiago Santander}
+\date{}
+\begin{document} 
+  \begin{titlepage}
+    \centering
+    \vspace*{\fill} % Empuja el contenido hacia el centro vertical
+
+    
+    {\LARGE \textbf{Apuntes Teoria de representaciones} \par}
+    \vspace{1.5cm}
+    {\large Santiago Santander \par}
+    \vspace{0.8cm}
+    {\large \par}
+    
+    \vspace*{\fill} % Equilibra el espacio inferior
+  \end{titlepage}
+  %\thispagestyle{empty} % Opcional: oculta el número de página en la portada
+  \newpage
+  \pdfbookmark[1]{Índice}{toc}
+  \tableofcontents
+  \newpage
+
+  \section{Definiciones}
+
+  \begin{definicion}
+      Una representación de un grupo finito $G$ en un espacio vectorial complejo de dimensión finita $V$ es un homomorfismo 
+      $\rho:G \to GL(V)$ de $G$ al grupo de automorfismos de $V$. 
+  \end{definicion}
+    Podemos ver que como $GL(V) \leq Biy(V)$ una representación 
+    es una acción lineal de $G$ en $V$, o sea $G\curvearrowright^\rho V$. También decimos que el mapa $\rho$ le da a $V$ la estructura de un $G$-módulo, sin embargo
+    para tener un módulo necesitamos un anillo, asi que tomamos el anillo de grupo de $G$, es decir $\mathbb{C}[G]$, durante este texto decir $G$-módulo es lo mismo que decir
+    $\mathbb{C}[G]$-módulo. 
+
+
+    Recuerde que el anillo de grupo de $G$ sobre $\mathbb{C}$ corresponde a 
+    \begin{align*}
+        \mathbb{C}[G] := \left\{ \sum_{g\in G} c_g g\,|\, c_g\in\mathbb{C} \right\}
+    \end{align*}
+    con suma y multiplicación distributivas como polinomios.\\
+    Cuando hay ambigüedad sobre el mapa $\rho$ se dice que $V$ es una representación de $G$.
+
+    La acción de $g\in G$ sobre un vector $v\in V$ en vez de escribirla como $\rho(g)(v)$ la anotaremos por punto, es decir, $g.v := \rho(g)(v)$. A la dimensión de $V$ 
+    como $\mathbb{C}$-espacio vectorial se suele decir el grado de $\rho$.
+
+Un mapa entre dos representaciones $V$ y $W$ es una transformación lineal $\varphi:V\to W$ tal que
+
+% https://q.uiver.app/#q=WzAsNCxbMCwwLCJWIl0sWzIsMCwiVyJdLFswLDIsIlYiXSxbMiwyLCJXIl0sWzAsMSwiXFx2YXJwaGkiXSxbMiwzLCJcXHZhcnBoaSJdLFswLDIsImciLDJdLFsxLDMsImciXV0=
+\[\begin{tikzcd}
+	V && W \\
+	\\
+	V && W
+	\arrow["\varphi", from=1-1, to=1-3]
+	\arrow["g"', from=1-1, to=3-1]
+	\arrow["g", from=1-3, to=3-3]
+	\arrow["\varphi", from=3-1, to=3-3]
+\end{tikzcd}\]
+
+conmuta para todo $g\in G$ y lo llamaremos mapa $G$-lineal. \\Podemos definir $\ker \varphi, \im \varphi, \coker \varphi$ que también son $G$-módulos.\\
+Una subrepresentación de una representación $V$ es un subespacio vectorial $W$ de $V$ que es invariante bajo $G$. Una representación $V$ se dice \emph{irreducible} si no 
+hay subespacios invartiantes por $G$ distintos del subespacio trivial.
+
+Si $V$ y $W$ son representaciones, la suma directa $V\oplus W$ y el espacio tensorial $V\otimes W$ también son representaciones, el último via
+\begin{align*}
+  g(v\otimes w) = gv\otimes gw.
+\end{align*}
+
+Para una representación $V$ su $n$-ésima potencia tensorial $V^{\otimes n}$ es una representación de $G$, debido a esto, las potencias exteriores $\bigwedge ^n V$ y 
+las potencias simétricas $Sym^n (V)$ son subrepresentaciones de $V^{\otimes n}$. 
+
+El dual $V^*$ también es una representación, pero no de forma obvia, queremos que las dos 
+representaciones de $G$ respeten el emparejamiento natural ($\langle v^*, v\rangle$) entre \\$V^*$ y $V$, entonces si $\rho:G\to GL(V)$ es
+una representación y $\rho^*:G\to GL(V^*)$ es su dual, deberíamos tener
+\begin{align*}
+    \langle \rho^*(g)(v^*), \rho(g)(v)\rangle = \langle v^*, v \rangle 
+\end{align*}
+para todo $g\in G$, $v\in V$ y $v^*\in V^*$. Esto nos fuerza a definir la representación dual por 
+\begin{align*}
+  \rho(g) = \rho^t(\rho^{-1}):V^*\to V^*
+\end{align*}
+para todo $g\in G$.
+
+\begin{ejercicio}
+    Verifique que esta definición de $\rho^*$ cumple la relación anterior. 
+\end{ejercicio}
+\begin{proof}
+    Partimos con
+    \begin{align*}
+        \langle \rho^*(g)(v^*), \rho(g)(v)\rangle = \langle \rho^t(g^{-1})(v^*), \rho(g)(v)\rangle
+    \end{align*}
+    debido a la definición de transformación transpuesta se tiene que 
+    \begin{align*}
+        \langle \rho^t(g^{-1})(v^*), \rho(g)(v)\rangle = \langle v^*, \rho(g^{-1})(\rho(g)(v))\rangle
+    \end{align*}
+    como $\rho$ es homomorfismo de grupos se sigue que
+    \begin{align*}
+        \langle v^*, \rho(g^{-1})(\rho(g)(v))\rangle &= \langle v^*, \rho(g^{-1}g)(v)\rangle\\
+                                                     &= \langle v^*, \rho(e)(v) \rangle\\
+                                                     &= \langle v^*, v \rangle
+    \end{align*}
+    Comprobando que el dual definido cumple lo que buscábamos.
+\end{proof}
+
+
+\begin{ejemplo}
+    Consideremos $G = S_3$ actuando sobre $V = \mathbb{C}^3$.
+\end{ejemplo}
+Primero para $S_3$ tenemos 6 elementos
+\begin{align*}
+    S_3 = \{id, (1\,2), (1\,3), (2\,3), (1\,2\,3), (1\,3\,2)\}
+\end{align*}
+Luego fijamos la base canónica $\{e_1, e_2, e_3\}$ de $\mathbb{C}^3$, la representación estandar por permutación 
+$\rho:S_3 \to GL(\mathbb{C}^3$ la definimos permutando los vectores de la base
+\begin{align*}
+    \rho(\sigma)(e_i):= e_{\sigma(i)}
+\end{align*}
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{10pt}
+\begin{tabular}{|@{} c c c c @{}|}
+\hline
+Elemento $\sigma \in S_3$ & Acción sobre $(x, y, z)^T$ & Matriz $\rho(\sigma)$ & Traza $\text{tr}(\rho(\sigma))$ \\ \hline
+$e$ & $(x, y, z)$ & $\begin{psmallmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{psmallmatrix}$ & $3$ \\ %\vspace{4pt}
+$(1\,2)$ & $(y, x, z)$ & $\begin{psmallmatrix} 0 & 1 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 1 \end{psmallmatrix}$ & $1$ \\%\vspace{4pt}
+$(1\,3)$ & $(z, y, x)$ & $\begin{psmallmatrix} 0 & 0 & 1 \\ 0 & 1 & 0 \\ 1 & 0 & 0 \end{psmallmatrix}$ & $1$ \\ %\vspace{4pt}
+$(2\,3)$ & $(x, z, y)$ & $\begin{psmallmatrix} 1 & 0 & 0 \\ 0 & 0 & 1 \\ 0 & 1 & 0 \end{psmallmatrix}$ & $1$ \\ %\vspace{4pt}
+$(1\,2\,3)$ & $(z, x, y)$ & $\begin{psmallmatrix} 0 & 0 & 1 \\ 1 & 0 & 0 \\ 0 & 1 & 0 \end{psmallmatrix}$ & $0$ \\ %\vspace{4pt}
+$(1\,3\,2)$ & $(y, z, x)$ & $\begin{psmallmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 1 & 0 & 0 \end{psmallmatrix}$ & $0$ \\ \hline
+\end{tabular}
+\end{table}
+Note también que $u = (1, 1, 1)^t$ queda fijo por todas los matrices de $S_3$
+\begin{align*}
+    \rho(\sigma) \begin{pmatrix} 1\\1\\1 \end{pmatrix} = \begin{pmatrix} 1\\1\\1 \end{pmatrix} 
+\end{align*}
+entonces $U = \langle (1, 1, 1)^t \rangle$ es invariante bajo $\rho$ por lo que es una subrepresentación de dimensión 1.\\
+Su complemento ortogonal
+\begin{align*}
+  W = \{ (x, y, z)\in \mathbb{C}^3\,|\, x+y+z=0 \}
+\end{align*}
+también es invariante pues permutar sumas no altera el resultado por lo que $\mathbb{C}^3$ se descompone en suma directa de sus representaciones
+\begin{align*}
+    \mathbb{C}^3 = U\oplus W
+\end{align*}
+Habiendo definido el dual de una representación y el producto tensor de representaciones, entonces $\text{Hom}(V, W)$ también es una representación, via la identificación
+$\text{Hom}(V, W) \cong V^*\otimes W$, si vemos un elemento de Hom$(V, W)$ como un mapa lineal $\varphi:V\to W$ se tiene
+\begin{align*}
+    (g.\varphi)(v) = g.\varphi(g^{-1}.v)
+\end{align*}
+para todo $v\in V$. En otras palabras esta definición es tal que el diagrama 
+
+% https://q.uiver.app/#q=WzAsNCxbMCwwLCJWIl0sWzIsMCwiVyJdLFswLDIsIlYiXSxbMiwyLCJXIl0sWzAsMSwiXFx2YXJwaGkiXSxbMiwzLCJnXFx2YXJwaGkiXSxbMCwyLCJnIiwyXSxbMSwzLCJnIl1d
+\[\begin{tikzcd}
+	V && W \\
+	\\
+	V && W
+	\arrow["\varphi", from=1-1, to=1-3]
+	\arrow["g"', from=1-1, to=3-1]
+	\arrow["g", from=1-3, to=3-3]
+	\arrow["{g\varphi}", from=3-1, to=3-3]
+\end{tikzcd}\]
+conmuta.
+
+\begin{ejercicio}
+    Verifique que en general el espacio vectorial de mapas $G$-lineales entre dos representaciones $V$ y $W$ de $G$ es el subespacio Hom$(V, W)^G$ de elementos de 
+    Hom$(V, W)$ que quedan fijos bajo la acción de $G$. Este subespacio suele denotarse Hom$_G(V, W)$
+\end{ejercicio}
+\begin{proof}
+Recordemos que la acción de $G$ sobre $\operatorname{Hom}(V, W)$ está dada por
+\[
+(g.\varphi)(v) := g.(\varphi(g^{-1}.v)), \qquad \forall g \in G,\; \forall \varphi \in \operatorname{Hom}(V, W),\; \forall v \in V.
+\]
+Por definición, $\operatorname{Hom}(V, W)^G = \{ \varphi \in \operatorname{Hom}(V, W) \mid g.\varphi = \varphi,\; \forall g \in G \}$.
+
+Sea $\varphi \in \operatorname{Hom}(V, W)$. Probaremos la doble implicación:
+
+\begin{itemize}
+    \item[$(\implies)$] Supongamos que $\varphi \in \operatorname{Hom}(V, W)^G$. Entonces, para todo $g \in G$ y todo $v \in V$, se cumple
+    \[
+    g.(\varphi(g^{-1}.v)) = (g.\varphi)(v) = \varphi(v).
+    \]
+    Como esta igualdad vale para todo $v \in V$, podemos reemplazar $v$ por $g.v$:
+    \[
+    g.(\varphi(g^{-1}.(g.v))) = \varphi(g.v) \implies g.\varphi(v) = \varphi(g.v).
+    \]
+    Por lo tanto, $\varphi$ es un mapa $G$-lineal.
+
+    \item[$(\Longleftarrow)$] Supongamos que $\varphi$ es $G$-lineal, es decir, $\varphi(h.v) = h.\varphi(v)$ para todo $h \in G$ y $v \in V$. Entonces, para cualquier $g \in G$ y $v \in V$, tomando $h = g^{-1}$ obtenemos:
+    \[
+    (g.\varphi)(v) = g.(\varphi(g^{-1}.v)) = g.(g^{-1}.\varphi(v)) = (gg^{-1}).\varphi(v) = e.\varphi(v) = \varphi(v).
+    \]
+    Así, $g.\varphi = \varphi$ para todo $g \in G$, por lo que $\varphi \in \operatorname{Hom}(V, W)^G$.
+\end{itemize}
+
+Finalmente, como la acción de $G$ sobre $\operatorname{Hom}(V, W)$ es lineal, si $\varphi, \psi \in \operatorname{Hom}(V, W)^G$ y $\lambda, \mu \in \mathbb{C}$, entonces
+\[
+g.(\lambda \varphi + \psi) = \lambda(g.\varphi) + g.\psi = \lambda \varphi + \psi,
+\]
+lo cual confirma que $\operatorname{Hom}(V, W)^G$ es un subespacio vectorial de $\operatorname{Hom}(V, W)$.
+
+\end{proof}
+
+Hemos tomado identificación Hom$(V, W)\cong V^*\otimes W$ como definición de Hom$(V,W)$. De forma general las identidades usuales para espacios vectoriales también
+son ciertas para representaciones, es decir,
+\begin{align*}
+  V\otimes (U\oplus W) = (V\otimes U) \oplus (V\otimes W)
+\end{align*}
+
+\begin{ejercicio*}
+Sea $\rho: G \to GL(V)$ cualquier representación de un grupo finito $G$ en un espacio vectorial $V$ de dimensión $n$, y suponga que para todo $g \in G$, el determinante de $\rho(g)$ es $1$. Demuestre que los espacios $\bigwedge^k V$ y $\bigwedge^{n-k} V^*$ son isomorfos como representaciones de $G$.
+\end{ejercicio*}
+
+\begin{proof}
+Consideremos el emparejamiento bilineal dado por el producto exterior:
+\[
+B: \bigwedge^k V \times \bigwedge^{n-k} V \longrightarrow \bigwedge^n V, \qquad (\alpha, \beta) \longmapsto \alpha \wedge \beta.
+\]
+Como $\dim V = n$, el espacio $\bigwedge^n V$ tiene dimensión $1$. Además, para cualquier $g \in G$ y cualesquiera $v_1, \dots, v_n \in V$, la acción inducida de $G$ sobre $\bigwedge^n V$ está dada por
+\[
+g.(v_1 \wedge \dots \wedge v_n) = (g.v_1) \wedge \dots \wedge (g.v_n) = \det(\rho(g))\,(v_1 \wedge \dots \wedge v_n).
+\]
+Por hipótesis, $\det(\rho(g)) = 1$ para todo $g \in G$, por lo que $G$ actúa trivialmente sobre $\bigwedge^n V$. Fijando un generador no nulo $\omega \in \bigwedge^n V$ (por ejemplo, $\omega = e_1 \wedge \dots \wedge e_n$ para una base $\{e_1, \dots, e_n\}$ de $V$), obtenemos un isomorfismo de representaciones $\bigwedge^n V \cong \mathbb{C}$ (con la acción trivial).
+
+Con esto, podemos definir el mapa lineal
+\[
+\Phi: \bigwedge^k V \longrightarrow \left(\bigwedge^{n-k} V\right)^*, \qquad \Phi(\alpha)(\beta) := B(\alpha, \beta) = \alpha \wedge \beta,
+\]
+donde identificamos $\bigwedge^n V$ con $\mathbb{C}$ vía $\omega$.
+
+\textbf{1. $\Phi$ es un isomorfismo de espacios vectoriales:} \\
+Sea $\{e_1, \dots, e_n\}$ una base de $V$. Una base de $\bigwedge^k V$ está formada por los elementos $e_I = e_{i_1} \wedge \dots \wedge e_{i_k}$ con $I = \{i_1 < \dots < i_k\} \subseteq \{1, \dots, n\}$. Para cada subconjunto $I$, sea $I^c$ su complemento en $\{1, \dots, n\}$ (que tiene tamaño $n-k$). Entonces, para cualquier $J$ de tamaño $n-k$,
+\[
+e_I \wedge e_J = \begin{cases}
+\pm\, \omega & \text{si } J = I^c, \\
+0 & \text{si } J \neq I^c.
+\end{cases}
+\]
+Esto implica que $\Phi$ es inyectivo (si $\Phi(\sum_I c_I e_I) = 0$, al evaluar en $e_{I^c}$ obtenemos $\pm c_I \omega = 0$, luego $c_I = 0$ para todo $I$). Como además
+\[
+\dim\left(\bigwedge^k V\right) = \binom{n}{k} = \binom{n}{n-k} = \dim\left(\bigwedge^{n-k} V\right)^*,
+\]
+concluimos que $\Phi$ es un isomorfismo de espacios vectoriales.
+
+\textbf{2. $\Phi$ es $G$-lineal:} \\
+Para cualquier $g \in G$, $\alpha \in \bigwedge^k V$ y $\beta \in \bigwedge^{n-k} V$, recordemos que la acción de $G$ sobre el dual $\left(\bigwedge^{n-k} V\right)^*$ está dada por $(g.f)(\beta) = f(g^{-1}.\beta)$. Entonces:
+\begin{align*}
+(g.\Phi(\alpha))(\beta) &= \Phi(\alpha)(g^{-1}.\beta) \\
+&= \alpha \wedge (g^{-1}.\beta).
+\end{align*}
+Como $G$ actúa trivialmente en $\bigwedge^n V$ (ya que $\det(\rho(g)) = 1$), podemos aplicar $g$ al resultado sin cambiarlo:
+\begin{align*}
+\alpha \wedge (g^{-1}.\beta) &= g.\big(\alpha \wedge (g^{-1}.\beta)\big) \\
+&= (g.\alpha) \wedge \big(g.(g^{-1}.\beta)\big) \\
+&= (g.\alpha) \wedge \beta \\
+&= \Phi(g.\alpha)(\beta).
+\end{align*}
+Por lo tanto, $g.\Phi(\alpha) = \Phi(g.\alpha)$ para todo $g \in G$ y $\alpha \in \bigwedge^k V$, lo cual prueba que $\Phi$ es $G$-lineal.
+
+Finalmente, usando la identificación canónica de representaciones $\left(\bigwedge^{n-k} V\right)^* \cong \bigwedge^{n-k} V^*$, concluimos que
+\[
+\bigwedge^k V \cong \bigwedge^{n-k} V^*
+\]
+como representaciones de $G$.
+\end{proof}
+\end{document}
