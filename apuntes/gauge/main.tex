@@ -1,0 +1,677 @@
+\documentclass[12pt]{article}
+\usepackage[spanish]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[makeroom]{cancel}
+\usepackage[shortlabels]{enumitem}
+\usepackage{calc}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{parskip}
+\usepackage{vmargin}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{placeins}
+\usepackage{fancyhdr}
+\usepackage{dirtytalk}
+\usepackage{amssymb,amsmath,amsthm,amsfonts}
+\usepackage{color}
+\usepackage{wrapfig}
+\usepackage{tcolorbox}
+\usepackage{framed}
+\usepackage[
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=black,
+    citecolor=black
+]{hyperref} 
+
+\usepackage{mathtools}
+\usepackage{extpfeil}
+
+
+\usepackage{tikz-cd}
+\usetikzlibrary{babel}
+
+
+% Operadores matematicos
+\newcommand{\vecnabla}{\vec{\nabla}}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\coker}{Coker}
+\newcommand{\E}{\vec{E}}
+\newcommand{\B}{\vec{B}}
+\newcommand{\A}{\vec{A}}
+
+\setmarginsrb{3 cm}{-1.5 cm}{3 cm}{2.5 cm}{1 cm}{1.5 cm}{1 cm}{1.5 cm}
+\vspace{-2.5cm}
+
+\definecolor{shadecolor}{RGB}{232, 248, 232}
+\definecolor{ejerciciocolor}{RGB}{235, 235, 250} 
+\definecolor{propcolor}{RGB}{248, 232, 245}
+
+% 1. Contador único compartido (se reinicia en cada sección)
+\newcounter{combocounter}[section]
+\renewcommand{\thecombocounter}{\thesection.\arabic{combocounter}}
+
+% 2. Entorno EJERCICIO
+\newenvironment{ejercicio}%
+  {\def\FrameCommand{\fboxsep=\FrameSep}%
+   \MakeFramed {\FrameRestore}%
+   \leavevmode%
+   \refstepcounter{combocounter}%
+   \textbf{Ejercicio \thecombocounter:}\enspace}
+  {\endMakeFramed}
+\newenvironment{ejercicio*}%
+  {\def\FrameCommand{\fboxsep=\FrameSep}%
+   \MakeFramed {\FrameRestore}%
+   \leavevmode% <-- Soluciona el desfase vertical y alinea con la línea base
+   \refstepcounter{combocounter}%
+   \textbf{Ejercicio \thecombocounter*:}\enspace}
+  {\endMakeFramed}
+
+\newenvironment{ejercicio**}%
+  {\def\FrameCommand{\fboxsep=\FrameSep}%
+   \MakeFramed {\FrameRestore}%
+   \leavevmode% <-- Soluciona el desfase vertical y alinea con la línea base
+   \refstepcounter{combocounter}%
+   \textbf{Ejercicio \thecombocounter**:}\enspace}
+  {\endMakeFramed}
+
+\newenvironment{ejercicio***}%
+  {\def\FrameCommand{\fboxsep=\FrameSep}%
+   \MakeFramed {\FrameRestore}%
+   \leavevmode% <-- Soluciona el desfase vertical y alinea con la línea base
+   \refstepcounter{combocounter}%
+   \textbf{Ejercicio \thecombocounter***:}\enspace}
+  {\endMakeFramed}
+
+% 3. Entorno DEFINICION
+\newenvironment{definicion}%
+  {\def\FrameCommand{\fboxsep=\FrameSep \colorbox{shadecolor}}%
+   \MakeFramed {\FrameRestore}%
+   \leavevmode% <-- Soluciona el desfase vertical y alinea con la línea base
+   \refstepcounter{combocounter}%
+   \textbf{Definición \thecombocounter:}\enspace}
+  {\endMakeFramed}
+
+% 4. Entorno EJEMPLO
+\newenvironment{ejemplo}%
+  {\def\FrameCommand{\fboxsep=\FrameSep \colorbox{ejerciciocolor}}%
+   \MakeFramed {\FrameRestore}%
+   \leavevmode% <-- Soluciona el desfase vertical y alinea con la línea base
+   \refstepcounter{combocounter}%
+   \textbf{Ejemplo \thecombocounter:}\enspace}
+  {\endMakeFramed}
+
+% 5. Entorno PROP (Proposición)
+\newenvironment{prop}%
+  {\def\FrameCommand{\fboxsep=\FrameSep \colorbox{propcolor}}%
+   \MakeFramed {\FrameRestore}%
+   \leavevmode%
+   \refstepcounter{combocounter}%
+   \textbf{Proposición \thecombocounter:}\enspace}
+  {\endMakeFramed}
+
+\newenvironment{schur}%
+  {\def\FrameCommand{\fboxsep=\FrameSep \colorbox{propcolor}}%
+   \MakeFramed {\FrameRestore}%
+   \leavevmode%
+   \refstepcounter{combocounter}%
+   \textbf{Lema de Schur (\thecombocounter):}\enspace}
+  {\endMakeFramed}
+
+\newenvironment{coro}%
+  {\def\FrameCommand{\fboxsep=\FrameSep \colorbox{propcolor}}%
+   \MakeFramed {\FrameRestore}%
+   \leavevmode%
+   \refstepcounter{combocounter}%
+   \textbf{Corolario \thecombocounter:}\enspace}
+  {\endMakeFramed}
+
+% 6. Entorno TEO (Teorema)
+\newenvironment{teo}%
+  {\def\FrameCommand{\fboxsep=\FrameSep \colorbox{propcolor}}%
+   \MakeFramed {\FrameRestore}%
+   \leavevmode%
+   \refstepcounter{combocounter}%
+   \textbf{Teorema \thecombocounter:}\enspace}
+  {\endMakeFramed}
+
+\title{Apuntes Teorias de Gauge y campos clasicos}
+\author{Santiago Santander}
+\date{}
+\begin{document} 
+  \begin{titlepage}
+    \centering
+    \vspace*{\fill} % Empuja el contenido hacia el centro vertical
+
+    
+    {\LARGE \textbf{Apuntes Teorias de Gauge y campos clasicos} \par}
+    \vspace{1.5cm}
+    {\large Santiago Santander \par}
+    \vspace{0.8cm}
+    {\large \par}
+    
+    \vspace*{\fill} % Equilibra el espacio inferior
+  \end{titlepage}
+  %\thispagestyle{empty} % Opcional: oculta el número de página en la portada
+  \newpage
+  \pdfbookmark[1]{Índice}{toc}
+  \tableofcontents
+  \newpage
+
+\section{Repaso de electromagnetismo}
+\subsection{Introducción}
+Partamos de las ecuaciones de maxwell\\
+\noindent
+\begin{minipage}[t]{0.42\textwidth}
+    \vspace{-20pt}
+    \begin{align}
+        \vecnabla \cdot \E &= 4\pi\rho \vphantom{\frac{\partial \B}{\partial t}} \label{eqn:gauss_e}\\
+        \vecnabla \cdot \B &= 0        \vphantom{\frac{\partial \E}{\partial t}} \label{eqn:gauss_b}
+    \end{align}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.55\textwidth}
+    \vspace{-20pt}
+    \begin{align}
+        \vecnabla \times \E &= -\frac{1}{c} \frac{\partial \B}{\partial t} \label{eqn:faraday}\\
+        \vecnabla \times \B &= \frac{4\pi}{c} \vec{J} + \frac{1}{c} \frac{\partial \E}{\partial t} \label{eqn:ampere_maxwell}
+    \end{align}
+\end{minipage}\\
+
+Nos justificamos de \eqref{eqn:gauss_b} para definir el potencial vector tal que
+\begin{align}
+    \B = \vecnabla \times \A \label{eqn:potencialvector}
+\end{align}
+luego por la ley de Faraday \eqref{eqn:faraday}
+vemos que
+\begin{align}
+    &\vecnabla \times \E = -\frac{1}{c} \frac{\partial \B}{\partial t} = -\frac{1}{c} \frac{\partial }{\partial t} (\vecnabla \times \vec{A})\notag \\
+    \implies\ &\vecnabla \times \E = -\vecnabla \times \left( \frac{1}{c} \frac{\partial \vec{A}}{\partial t} \right) \notag\\
+    \implies\ &\vecnabla \times \left( \E + \frac{1}{c} \frac{\partial \vec{A}}{\partial t} \right) = 0 \label{eqn:rotor0}
+\end{align}
+como \eqref{eqn:rotor0} es un campo vectorial con rotor nulo podemos definir un potencial escalar asociado a ese campo tal que
+\begin{align*}
+    \E + \frac{1}{c} \frac{\partial \vec{A}}{\partial t} = -\vecnabla\phi
+\end{align*} 
+quedando que
+\begin{align}
+    \E = -\vecnabla\phi - \frac{1}{c}\frac{ \partial \A }{ \partial t }. \label{eqn:potencialescalar}
+\end{align}
+
+Note que para una funcion escalar arbitraria $\chi(\vec{r}, t)$ se tiene que las transformaciones
+\begin{align*}
+    \A' = \A + \vecnabla \chi,&& \phi' = \phi - \frac{1}{c}\frac{ \partial \chi }{ \partial t } 
+\end{align*}
+no alteran los campos $\E$ y $\B$, esto se llama invarianza de Gauge. Ahora si reemplazamos las nuevas expresiones de $\E$ y $\B$ en las ecuaciones
+\eqref{eqn:gauss_e} y \eqref{eqn:ampere_maxwell} obtenemos las ecuaciones
+\begin{align*}
+    \nabla^2\phi + \frac{1}{c}\frac{ \partial }{ \partial t } (\vecnabla\cdot\A) = -4\pi\rho 
+\end{align*}\vspace{-20pt}
+\begin{align*}
+    \vecnabla^2\A - \frac{1}{c^2} \frac{ \partial^2 \A }{ \partial t^2 } - \vecnabla \left( \vecnabla\cdot\A + \frac{1}{c} \frac{ \partial \phi }{ \partial t }  \right) = - \frac{4\pi}{c}\vec{J}
+\end{align*}
+en esta última ecuación el término $ \vecnabla\cdot\A + \frac{1}{c} \frac{ \partial \phi }{ \partial t }$ es molesto, pero podemos buscar algún $\chi$
+para que usando la propiedad de la invarianza Gauge el término se anule. Es decir, buscamos un $\chi(\vec{r}, t)$ tal que los nuevos potenciales $(\vec{A}', \phi')$ cumplan lo que se conoce como el Gauge de Lorenz:
+\begin{align}
+  \vec{\nabla} \cdot \vec{A}' + \frac{1}{c}\frac{\partial \phi'}{\partial t} = 0.
+\end{align}
+Reemplazando $\vec{A}' = \vec{A} + \vec{\nabla}\chi$ y $\phi' = \phi - \frac{1}{c}\frac{\partial \chi}{\partial t}$, esto exige que $\chi$ satisfaga la ecuación de onda inhomogénea
+\begin{align*}
+  \nabla^2 \chi - \frac{1}{c^2}\frac{\partial^2 \chi}{\partial t^2} = -\left(\vec{\nabla} \cdot \vec{A} + \frac{1}{c}\frac{\partial \phi}{\partial t}\right),
+\end{align*}
+la cual siempre admite solución. Por lo tanto, sin pérdida de generalidad, podemos trabajar directamente con potenciales que cumplan $\vec{\nabla} \cdot \vec{A} + \frac{1}{c}\frac{\partial \phi}{\partial t} = 0$.
+
+Al imponer esta condición en las dos ecuaciones acopladas obtenemos dos ecuaciones de onda idénticas y desacopladas (notando que $\vec{\nabla}\cdot\vec{A} = -\frac{1}{c}\frac{\partial \phi}{\partial t}$):
+\begin{align}
+  \nabla^2 \phi - \frac{1}{c^2}\frac{\partial^2 \phi}{\partial t^2} &= -4\pi\rho, \\
+  \nabla^2 \vec{A} - \frac{1}{c^2}\frac{\partial^2 \vec{A}}{\partial t^2} &= -\frac{4\pi}{c}\vec{J}.
+\end{align}
+Vemos que ambas ecuaciones en escencia son, ecuaciones de Poisson.
+\subsection{Notación relativista y tensor electromagnético}
+Por convención a partir de ahora pasaremos del sistema de unidades CGS a unidades de Heaviside-Lorentz $(\hbar = c = 1)$. Ahora usaremos el convenio de suma de
+Einstein donde los índices griegos van de 0 a 3 $(\mu,\nu\in\{ 0, 1, 2, 3 \})$ y los índices latinos de 1 a 3 $(i,j,k\in\{1, 2, 3\})$.
+Los vectores de toda la vida
+pasarán a llamarse vectores contravariantes, las componentes de un vector contravariante se anotan como $V^{\mu}$ y un vector covariante viene a ser 
+su representación en el espacio dual y tienen índices abajo $V_\mu$. Una base de vectores del espacio vectorial lleva índices abajo y una base dual índices arriba
+de forma que podemos escribir cuadrivectores como
+\begin{align*}
+    v = V^\mu e_\mu && v^* = V_\mu e^\mu
+\end{align*}
+Si anotamos un cuadrivector con flecha nos estamos refiriendo a sus componentes 1 2 y 3, es decir si $v = V^\mu e_\mu$, entonces $\vec{v} = V^i e_i$.\\
+
+Recuerde que el espacio dual es el espacio de funcionales lineales de $V$, o sea Hom$_F(V, F)$ y que entre una base y una base dual se cumple la relación 
+\begin{align*}
+  e^\mu(e_\nu) = \delta_\nu^\mu.
+\end{align*}
+
+Para conectar un espacio vectorial $V$ con su dual $V^*$ de manera independiente de la base, necesitamos una forma bilineal simétrica no degenerada (un tensor de tipo $(0,2)$) llamada métrica de Minkowski, definida en la base como $\eta_{\mu\nu} \equiv \eta(e_\mu, e_\nu)$. En nuestra convención (\textit{mostly minus}):
+\begin{align*}
+  \eta_{\mu\nu} = \eta^{\mu\nu} = \mathrm{diag}(+1, -1, -1, -1).
+\end{align*}
+Esta métrica nos permite definir las operaciones de \emph{bajar y subir índices}:
+\begin{align*}
+  V_\mu = \eta_{\mu\nu} V^\nu, \qquad V^\mu = \eta^{\mu\nu} V_\nu,
+\end{align*}
+donde $\eta^{\mu\nu}$ es la matriz inversa de $\eta_{\mu\nu}$ (cumpliendo $\eta^{\mu\rho}\eta_{\rho\nu} = \delta^\mu_\nu$). De aquí, el producto interno invariante entre dos cuadrivectores se define como la evaluación natural del covector en el vector:
+\begin{align*}
+  v^*(w) = V_\mu W^\mu = \eta_{\mu\nu} V^\mu W^\nu = V^0 W^0 - \vec{V}\cdot\vec{W}.
+\end{align*}
+
+Ahora definiremos nuestros cinco objetos protagonistas:\\
+La cuadriposición
+\begin{align*}
+    x^\mu = (t, \vec{x}) && x_\mu = (t, -\vec{x}).
+\end{align*}
+El cuadrigradiente
+\begin{align*}
+    \partial_\mu \equiv \frac{ \partial  }{ \partial x^\mu } &= (\partial_t, \vecnabla)\\
+    \partial^\mu \equiv \frac{ \partial  }{ \partial x_\mu } &= (\partial_t, -\vecnabla).
+\end{align*}
+El operador de d'Alembert o d'Alembertiano
+\begin{align*}
+  \square \equiv \partial_\mu\partial^\mu = \partial_t^2 - \nabla^2.
+\end{align*}
+El cuadripotencial y la cuadricorriente
+\begin{align*}
+    A^\mu &= (\phi, \A) & A_\mu &= (\phi, -\A) \\
+    j^\mu &= (\rho, \vec{j}) & j_\mu &= (\rho, -\vec{j}).
+\end{align*}
+
+Con esto definido podemos compactar las leyes del electromagnetismo en lo que se conoce como su forma covariante, partamos calculando $\partial_\mu j^\mu$ 
+expandiendo la suma de Einstein
+\begin{align*}
+    \partial_\mu j^\mu &= \partial_0 j^0 + \partial_1 j^1 + \partial_2 j^2 + \partial_3 j^3\\
+                       &= \partial_t \rho + \vecnabla\cdot \vec{j} = 0
+\end{align*}
+esto se tiene por la ecuación de continuidad que desde ahora escribiremos solo como $\partial_\mu j^\mu = 0$. Comprobemos que pasa ahora
+igualando $\partial^\mu A_\mu = 0$
+\begin{align*}
+    \partial_\mu A^\mu &= \partial_0 A^0 + \partial_1 A^1 + \partial_2 A^2 + \partial_3 A^3\\
+                       &= \partial_t\phi + \vecnabla \cdot \A = 0 
+\end{align*}
+no es más que la condición del Gauge de Lorenz.
+
+Para un campo escalar $\chi(t, \vec{x})$ podemos también comprimir la forma en que escribimos una transformación Gauge definiendo
+\begin{align*}
+  A'^\mu = A^\mu - \partial^\mu\chi
+\end{align*}
+en efecto, la componente 0 corresponde a $\phi' = \phi - \partial_t \chi$ y los índices latinos quedan $A'^i = A^i + \partial_i\chi$,
+es decir, $\A' = \A + \vecnabla \chi$, luego $A'$ queda como $A'^\mu = (\phi - \partial_t\chi, \A + \vecnabla\chi)$.
+
+Observemos que, si bajamos el índice con la métrica $\eta_{\mu\nu}$, la transformación de gauge se escribe de forma equivalente como $A'_\mu = A_\mu - \partial_\mu \chi$. Dado que el cuadripotencial $A_\mu$ cambia bajo esta transformación, no puede representar directamente una cantidad física observable. Para construir un objeto que sí sea invariante de gauge a partir de sus primeras derivadas, definimos el tensor de campo electromagnético como el tensor covariante de tipo $(0,2)$:
+\begin{align*}
+  F_{\mu\nu} \equiv \partial_\mu A_\nu - \partial_\nu A_\mu.
+\end{align*}
+
+De esta definición se siguen de inmediato dos propiedades fundamentales:
+\begin{enumerate}
+  \item Antisimetría: Es evidente que $F_{\mu\nu} = -F_{\nu\mu}$. En particular, todas las componentes de la diagonal se anulan ($F_{00} = F_{11} = F_{22} = F_{33} = 0$), por lo que $F_{\mu\nu}$ tiene exactamente $\frac{4(4-1)}{2} = 6$ componentes independientes, coincidiendo con el número total de componentes de los campos $\vec{E}$ y $\vec{B}$.
+  \item Invarianza de gauge: Bajo $A'_\mu = A_\mu - \partial_\mu \chi$, el tensor transforma como
+  \begin{align*}
+    F'_{\mu\nu} = \partial_\mu(A_\nu - \partial_\nu \chi) - \partial_\nu(A_\mu - \partial_\mu \chi) = F_{\mu\nu} - (\partial_\mu\partial_\nu - \partial_\nu\partial_\mu)\chi = F_{\mu\nu},
+  \end{align*}
+  donde el segundo término se anula por el teorema de Schwarz.
+\end{enumerate}
+
+Para identificar explícitamente las componentes de $F_{\mu\nu}$ con los campos clásicos que obtuvimos anteriormente como $\vec{E} = -\vec{\nabla}\phi - \partial_t\vec{A}$ y $\vec{B} = \vec{\nabla}\times\vec{A}$, recordamos que $A_\mu = (\phi, -\vec{A})$ y $\partial_\mu = (\partial_t, \vec{\nabla})$
+\begin{itemize}
+  \item Componentes espacio-temporales ($F_{0i}$):
+  \begin{align*}
+    F_{0i} = \partial_0 A_i - \partial_i A_0 = \partial_t(-A^i) - \partial_i \phi = -\partial_t A^i - \partial_i \phi = E^i,
+  \end{align*}
+  y por antisimetría, $F_{i0} = -E^i$.
+  \item Componentes puramente espaciales ($F_{ij}$):
+  \begin{align*}
+    F_{ij} = \partial_i A_j - \partial_j A_i = \partial_i(-A^j) - \partial_j(-A^i) = -(\partial_i A^j - \partial_j A^i) = -\epsilon_{ijk} B^k,
+  \end{align*}
+  donde $\epsilon_{ijk}$ ($i,j,k \in \{1,2,3\}$) es el símbolo de Levi-Civita en tres dimensiones, definido por:
+\begin{align*}
+  \epsilon_{ijk} = \begin{cases}
+    +1 & \text{si } (i,j,k) \text{ es una permutación par de } (1,2,3), \\
+    -1 & \text{si } (i,j,k) \text{ es una permutación impar de } (1,2,3), \\
+    0  & \text{si algún índice se repite.}
+  \end{cases}
+\end{align*}
+En particular, el rotor se expresa como $B^k = (\vec{\nabla}\times\vec{A})^k = \epsilon_{kij}\partial_i A^j$, lo cual implica (mediante la identidad $\epsilon_{kij}\epsilon_{klm} = \delta_{il}\delta_{jm} - \delta_{im}\delta_{jl}$) que $\partial_i A^j - \partial_j A^i = \epsilon_{ijk} B^k$.
+
+De forma análoga, en el espacio-tiempo de Minkowski se define el símbolo de Levi-Civita en cuatro dimensiones $\epsilon^{\mu\nu\rho\sigma}$ ($\mu,\nu,\rho,\sigma \in \{0,1,2,3\}$) como el objeto totalmente antisimétrico dado por:
+\begin{align*}
+  \epsilon^{\mu\nu\rho\sigma} = \begin{cases}
+    +1 & \text{si } (\mu,\nu,\rho,\sigma) \text{ es una permutación par de } (0,1,2,3), \\
+    -1 & \text{si } (\mu,\nu,\rho,\sigma) \text{ es una permutación impar de } (0,1,2,3), \\
+    0  & \text{si algún índice se repite.}
+  \end{cases}
+\end{align*}
+Un detalle crucial de nuestra métrica $\eta_{\mu\nu} = \mathrm{diag}(+1,-1,-1,-1)$ (con $\det(\eta) = -1$) ocurre al bajar todos sus índices:
+\begin{align*}
+  \epsilon_{\mu\nu\rho\sigma} = \eta_{\mu\alpha}\eta_{\nu\beta}\eta_{\rho\gamma}\eta_{\sigma\delta}\,\epsilon^{\alpha\beta\gamma\delta} \implies \epsilon_{0123} = \det(\eta)\,\epsilon^{0123} = -1.
+\end{align*}
+Por ello, si fijamos $\epsilon^{0123} = +1$, necesariamente se cumple $\epsilon_{0123} = -1$ (y viceversa). Con este objeto se define el tensor dual electromagnético:
+\begin{align*}
+  \tilde{F}^{\mu\nu} \equiv \frac{1}{2}\,\epsilon^{\mu\nu\rho\sigma} F_{\rho\sigma},
+\end{align*}
+que resulta útil para escribir las ecuaciones homogéneas de Maxwell (la identidad de Bianchi) en la forma compacta $\partial_\mu \tilde{F}^{\mu\nu} = 0$, así como el invariante pseudoescalar $\tilde{F}^{\mu\nu} F_{\mu\nu} = -4\,\vec{E}\cdot\vec{B}$.
+\end{itemize}
+
+\subsection{Representación matricial y ecuaciones de Maxwell covariantes}
+
+Reuniendo los resultados anteriores ($F_{0i} = E^i$, $F_{i0} = -E^i$ y $F_{ij} = -\epsilon_{ijk} B^k$), la matriz explícita del tensor covariante $F_{\mu\nu}$ (con filas indexadas por $\mu$ y columnas por $\nu$) es:
+\begin{align*}
+  F_{\mu\nu} = \begin{pmatrix}
+    0    & E^1  & E^2  & E^3 \\
+    -E^1 & 0    & -B^3 & B^2 \\
+    -E^2 & B^3  & 0    & -B^1 \\
+    -E^3 & -B^2 & B^1  & 0
+  \end{pmatrix}.
+\end{align*}
+Para obtener el tensor contravariante $F^{\mu\nu} = \eta^{\mu\alpha}\eta^{\nu\beta} F_{\alpha\beta}$ con la métrica $\eta^{\mu\nu} = \mathrm{diag}(+1,-1,-1,-1)$, observamos que:
+\begin{itemize}
+  \item Las componentes mixtas ($F^{0i}$) adquieren un factor $\eta^{00}\eta^{ii} = (+1)(-1) = -1$, de modo que $F^{0i} = -F_{0i} = -E^i$ (y $F^{i0} = E^i$).
+  \item Las componentes puramente espaciales ($F^{ij}$) adquieren un factor $\eta^{ii}\eta^{jj} = (-1)(-1) = +1$, de modo que $F^{ij} = F_{ij} = -\epsilon_{ijk} B^k$.
+\end{itemize}
+Por lo tanto, subir ambos índices simplemente invierte el signo de las componentes eléctricas:
+\begin{align*}
+  F^{\mu\nu} = \begin{pmatrix}
+    0   & -E^1 & -E^2 & -E^3 \\
+    E^1 & 0    & -B^3 & B^2 \\
+    E^2 & B^3  & 0    & -B^1 \\
+    E^3 & -B^2 & B^1  & 0
+  \end{pmatrix}.
+\end{align*}
+
+\subsection{Ecuaciones inhomogéneas (con fuentes).}
+Las leyes de Gauss y Ampère-Maxwell se unifican en la ecuación covariante:
+\begin{align*}
+  \partial_\mu F^{\mu\nu} = j^\nu.
+\end{align*}
+En efecto, evaluando para cada valor del índice libre $\nu$:
+\begin{itemize}
+  \item Para $\nu = 0$: como $F^{00} = 0$ y $F^{i0} = E^i$,
+  \begin{align*}
+    \partial_\mu F^{\mu 0} = \partial_i F^{i0} = \partial_i E^i = \vec{\nabla}\cdot\vec{E} = j^0 = \rho.
+  \end{align*}
+  \item Para $\nu = j$ ($j \in \{1,2,3\}$): separando la suma sobre $\mu$ en $\mu = 0$ y $\mu = i$,
+  \begin{align*}
+    \partial_\mu F^{\mu j} &= \partial_0 F^{0j} + \partial_i F^{ij} = \partial_t(-E^j) + \partial_i(-\epsilon_{ijk} B^k) \\
+    &= -\partial_t E^j + \epsilon_{jik}\partial_i B^k = -\partial_t E^j + (\vec{\nabla}\times\vec{B})^j = j^j,
+  \end{align*}
+  donde usamos la antisimetría $\epsilon_{ijk} = -\epsilon_{jik}$. Reordenando se obtiene $\vec{\nabla}\times\vec{B} - \partial_t\vec{E} = \vec{j}$.
+\end{itemize}
+
+\subsection{Ecuaciones homogéneas (identidad de Bianchi).}
+Las leyes de Gauss para el magnetismo y de Faraday se unifican en:
+\begin{align*}
+  \partial_\lambda F_{\mu\nu} + \partial_\mu F_{\nu\lambda} + \partial_\nu F_{\lambda\mu} = 0.
+\end{align*}
+Nótese que esta ecuación se satisface automáticamente por la definición $F_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu$ (es una identidad geométrica debida a la conmutatividad de las derivadas parciales). Al evaluar los dos casos no triviales de índices distintos:
+\begin{itemize}
+  \item Para $(\lambda,\mu,\nu) = (1,2,3)$:
+  \begin{align*}
+    \partial_1 F_{23} + \partial_2 F_{31} + \partial_3 F_{12} = -\partial_1 B^1 - \partial_2 B^2 - \partial_3 B^3 = 0 \implies \vec{\nabla}\cdot\vec{B} = 0.
+  \end{align*}
+  \item Para $(\lambda,\mu,\nu) = (0,i,j)$ (por ejemplo, $(0,1,2)$):
+  \begin{align*}
+    \partial_0 F_{12} + \partial_1 F_{20} + \partial_2 F_{01} = \partial_t(-B^3) + \partial_1(-E^2) + \partial_2(E^1) = 0,
+  \end{align*}
+  lo que equivale a $(\vec{\nabla}\times\vec{E})^3 + \partial_t B^3 = 0$. Ciclando los índices $(1,2,3)$ se obtiene la ley de Faraday completa: $\vec{\nabla}\times\vec{E} + \partial_t\vec{B} = 0$.
+\end{itemize}
+
+\section{El principio de Gauge en electrodinámica}
+
+\subsection{Acción del tensor de campo en el vacío}
+La acción del tensor de campo en el vacío tiene la forma
+
+\begin{align*}
+  S = -\frac{1}{4}\int F_{\mu\nu}F^{\mu\nu} d^4x
+\end{align*}
+Las variables dinámicas son el potencial cuadrivector $A_\mu$ donde 
+\begin{align*}
+  F_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu
+\end{align*}
+Para aplicar el principio de mínima acción consideremos $A_\mu \mapsto A_\mu(x) + \delta A_\mu(x)$
+con la única condición de que en el infinito espacial el variacional de $\delta A_\mu(x)$ tienda a 0. Entonces
+\begin{align*}
+  \delta S = -\frac{1}{4}\int\delta(F_{\mu\nu}F^{\mu\nu})d^4x
+\end{align*}
+La métrica de Minkowski es constante por lo que aplicando la regla del producto
+\begin{align*}
+  \delta(F_{\mu\nu}F^{\mu\nu}) &= (\delta F_{\mu\nu})F^{\mu\nu} + F_{\mu\nu}(\delta F^{\mu\nu})\\
+                               &= (\delta F_{\mu\nu})F^{\mu\nu} + \eta_{\mu\nu} F^{\mu\nu}(\delta \eta^{\mu\nu}F_{\mu\nu})\\
+                               &= (\delta F_{\mu\nu})F^{\mu\nu} + \eta_{\mu\nu} \eta^{\mu\nu} F^{\mu\nu} (\delta F_{\mu\nu})\quad (\eta_{\mu\nu} \eta^{\mu\nu} = 1)\\
+                               &= 2 F^{\mu\nu}\delta F_{\mu\nu}
+\end{align*}
+entonces
+\begin{align*}
+  \delta S &= -\frac{1}{2}\int F^{\mu\nu} \delta F_{\mu\nu}d^4x\\
+           &= -\frac{1}{2}\int F^{\mu\nu} (\partial_\mu \delta A_\nu - \partial_\nu \delta A_\mu) d^4x
+\end{align*}
+Consideremos el segundo término del integrando, $-F^{\mu\nu}\partial_\nu(\delta A_\mu)$, intercambiando los índices mudos y recordando que $F$ es un tensor anti simétrico se tiene
+\begin{align*}
+  -F^{\mu\nu}\partial_\nu(\delta A_\mu) = -F^{\nu\mu}\partial_\mu(\delta A_\nu) = F^{\mu\nu}\partial_\mu(\delta A_\nu)
+\end{align*}
+hasta ahora la integral la hemos reducido a
+\begin{align*}
+  \delta S = -\int F^{\mu\nu} \partial_\mu(\delta A_\nu)d^4x
+\end{align*}
+recordemos el teorema de la integración por partes
+\begin{align*}
+  d(uv) = udv + vdu && \longrightarrow && \partial_\mu(F^{\mu\nu}\delta A_\nu) = F^{\mu\nu}\partial_\mu (\delta A_\nu) + \delta A_\nu\partial_\mu F^{\mu\nu}
+\end{align*}
+en nuestra integral queda 
+\begin{align*}
+  \delta S = -\int \partial_\mu (F^{\mu\nu}\delta A_\nu)d^4x + \int \delta A_\nu \partial_\mu F^{\mu\nu}d^4x
+\end{align*}
+El primer término es una divergencia, por el teorema de stokes podemos cambiar por una integral de contorno en un espacio en el borde infinito del espacio tiempo, pero aquí el
+variacional de $\delta A_\nu$ es cero por lo que se anula la integral. Nos quedamos con
+\begin{align*}
+  \delta S = \int \delta A_\nu \partial_\mu F^{\mu\nu} d^4x = 0
+\end{align*}
+El principio de mínima acción nos pide igualar el variacional de acción a 0 por lo que para que esto se cumpla para toda perturbación $\delta A_\mu$ tenemos que debe anularse
+\begin{align*}
+  \partial_\mu F^{\mu\nu} = 0
+\end{align*}
+Esto es exactamente la ley de Gauss y la ley de Ampère-Maxwell en el vacío
+\newpage
+\subsection{Transformaciones de campo y principio de Gauge}
+El tensor de campo $F_{\mu\nu}$, la acción asociada, la energía y las ecuaciones de campo son invariantes bajo las transformaciones
+\begin{align}
+  A_\mu \to A_\mu' = A_\mu(x) + \partial_\mu \alpha(x) \label{eqn:gauge_transformation}
+\end{align}
+donde $\alpha(x)$ es una función arbitraria en coordenadas espacio temporales. Ya vimos que el tensor de campo queda intacto bajo estas transformaciones.
+Las transformaciones de campo cuyos parámetros dependen de forma arbitraria en puntos del espacio tiempo se llaman transformaciones de Gauge. La transformación
+\eqref{eqn:gauge_transformation} es el tipo mas sencillo de transformación de Gauge.
+
+El principal postulado de la teoría de campos de Gauge es el requisito de que todos las cantidades físicas (observables), y las acciones y ecuaciones de movimiento, deben
+ser invariantes Gauge. Este principio se satisface en la electrodinámica, pero la electrodinámica es la teoría de Gauge más simple.
+
+En electrodinámica se puede construir la cantidad Gauge invariante
+\begin{align*}
+  \oint A_\mu dx^\mu
+\end{align*}
+Donde la integración es en algún contorno cerrado $C$ en el espacio tiempo. En efecto si integramos $A_\mu'$ se tiene
+\begin{align*}
+  \oint A_\mu; dx^\mu = \oint A_\mu dx^\mu + \oint \partial_\mu \alpha(x) dx^\mu
+\end{align*}
+el segundo término es una integral de linea cerrada del gradiente de $\alpha$, sabemos por el teorema fundamental del cálculo que esta integral se anula.
+
+En un espacio tiempo simplemente conexo (sin agujeros) para un contorno puramente espacial $C$ podemos escribir
+
+\begin{align*}
+  \oint_C A_idx^i = - \oint_C \A \cdot d\vec{s} = - \iint_S \vecnabla \times \A \cdot d\vec{a} = - \iint_S \B \cdot d\vec{a}
+\end{align*}
+por lo que podemos expresar esta cantidad en función de los campos $\E$ y $\B$, sin embargo esto puede no cumplirse en espacios con topologías no triviales, por ejemplo
+en un espacio de dos dimensiones espaciales y una temporal (($2+1$)-dimensional) que tenga un agujero o en un espacio $(3+1)$-dimensional con un vacío cilíndrico infinito
+puede ser que $\E$ y $\B$ sean 0 en todas partes pero que
+\begin{align*}
+  \oint_C \A \cdot d\vec{x} \neq 0
+\end{align*}
+donde el contorno $C$ rodee el agujero. Esta cantidad, o mas precisamente el factor de fase
+\begin{align*}
+  exp\left( i e^- \oint_C \A\cdot d\vec{x} \right)
+\end{align*}
+(con $e^-$ la carga del electrón) resulta ser un observable físico en una teoría cuántica (effecto Aharonov-Bohm).
+
+\subsection{Solución general de las ecuaciones de Maxwell en el vacío}
+
+Buscamos la solución general de las ecuaciones de Maxwell en el vacío,
+\begin{equation*}
+    \partial_\mu F^{\mu\nu} = 0, \qquad F_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu.
+\end{equation*}
+Para convertir estas ecuaciones diferenciales en ecuaciones algebraicas, resulta conveniente expresar el cuadripotencial $A_\mu(x)$ mediante su transformada de Fourier:
+\begin{equation}
+    A_\mu(x) = \int_{k^0 \ge 0} \left[ e^{ikx} a_\mu(k) + \text{c.c.} \right] d^4k,
+\end{equation}
+donde $\text{c.c.}$ denota el complejo conjugado ($e^{-ikx} a_\mu^*(k)$), lo que garantiza que $A_\mu(x)$ sea un campo real y permite restringir la integral a frecuencias positivas $k^0 \ge 0$. Aquí $a_\mu(k)$ son funciones complejas del cuadrivector $k$, y el producto escalar es
+\begin{equation*}
+    kx = k_\mu x^\mu = k_0 x_0 - \vec{k} \cdot \vec{x},
+\end{equation*}
+con la métrica $\eta_{\mu\nu} = \text{diag}(+1, -1, -1, -1)$.
+
+Al sustituir la transformada de Fourier en las ecuaciones de Maxwell, cada derivada parcial actúa como $\partial_\mu \to i k_\mu$. Por lo tanto, las ecuaciones diferenciales en el vacío se reducen al sistema algebraico:
+\begin{equation*}
+    k^\mu k_\mu a_\nu - k^\mu k_\nu a_\mu = 0,
+\end{equation*}
+o, de forma más compacta,
+\begin{equation}
+    k^2 a_\nu - k_\nu (ka) = 0, \tag{1.9}
+\end{equation}
+donde $k^2 = k^\mu k_\mu = k_0^2 - \vec{k}^2$ y $ka = k^\mu a_\mu$.
+
+\subsubsection*{Caso $k^2 \neq 0$}
+
+Si $k^2 \neq 0$, podemos despejar directamente $a_\nu(k)$ de la ecuación (1.9):
+\begin{equation}
+    a_\nu(k) = k_\nu \frac{(ka)}{k^2} = k_\nu c(k), \tag{1.10}
+\end{equation}
+donde $c(k) = (ka)/k^2$ es una función escalar compleja arbitraria. En el espacio de posiciones, un término proporcional a $k_\nu$ corresponde a un gradiente puro,
+\begin{equation*}
+    A_\mu(x) = \partial_\mu \alpha(x),
+\end{equation*}
+lo cual es una transformación de gauge pura. Por lo tanto, las soluciones con $k^2 \neq 0$ no producen campos eléctricos ni magnéticos físicos ($F_{\mu\nu} = 0$) y pueden eliminarse por completo mediante una elección de gauge.
+
+\subsubsection*{Caso $k^2 = 0$}
+
+Las soluciones físicamente no triviales existen únicamente cuando
+\begin{equation}
+    k^2 = k_0^2 - \vec{k}^2 = 0 \implies k_0 = |\vec{k}|,
+\end{equation}
+lo que describe ondas planas propagándose a la velocidad de la luz ($c = 1$). En este caso, la ecuación (1.9) se reduce a la condición de transversalidad covariante:
+\begin{equation}
+    k^\mu a_\mu(k) = 0.
+\end{equation}
+Aprovechando la libertad de gauge residual en el espacio de momentos ($a_\mu \to a_\mu + i k_\mu \tilde{\alpha}$), es posible fijar el gauge (por ejemplo, $a_0 = 0$ y $\vec{k}\cdot\vec{a} = 0$), dejando únicamente dos grados de libertad independientes correspondientes a las dos polarizaciones transversales de la luz.
+
+\subsubsection*{Base de polarizaciones y solución general}
+
+Para identificar explícitamente los grados de libertad físicos cuando $k^2 = 0$, conviene considerar una onda plana particular que se propaga a lo largo del eje $z$, de modo que su cuadrivector de onda es
+\begin{equation*}
+    k^\mu = (\omega, 0, 0, \omega), \qquad \omega = |\vec{k}| > 0.
+\end{equation*}
+La condición de transversalidad covariante $k^\mu a_\mu(k) = 0$ implica entonces
+\begin{equation*}
+    \omega a_0 - \omega a_3 = 0 \implies a_0 = a_3,
+\end{equation*}
+(teniendo en cuenta que en la métrica $+---$ se cumple $a^3 = -a_3$ y $k_\mu = (\omega, 0, 0, -\omega)$, de modo que $k^\mu a_\mu = \omega(a_0 + a_3) = 0$, es decir, $a_0 = -a_3$ si usamos índices covariantes).
+
+Aprovechando la transformación de gauge residual $a_\mu(k) \to a'_\mu(k) = a_\mu(k) + i k_\mu \tilde{\alpha}(k)$, que afecta a las componentes como
+\begin{equation*}
+    a'_0 = a_0 + i \omega \tilde{\alpha}, \qquad a'_3 = a_3 - i \omega \tilde{\alpha}, \qquad a'_{1,2} = a_{1,2},
+\end{equation*}
+siempre podemos elegir el parámetro $\tilde{\alpha}(k) = i a_0 / \omega$ para anular $a'_0 = 0$. Debido a la condición $a'_0 = -a'_3$, esto anula automáticamente la componente longitudinal $a'_3 = 0$.
+
+Por lo tanto, las únicas componentes no nulas e independientes son las transversales $a_1$ y $a_2$. Para un vector de onda tridimensional arbitrario $\vec{k}$, esto se expresa introduciendo una base de dos vectores unitarios de polarización real $\vec{e}^{(\lambda)}(\vec{k})$ (con $\lambda = 1, 2$) que cumplen las condiciones de transversalidad y ortonormalidad:
+\begin{equation*}
+    \vec{k} \cdot \vec{e}^{(\lambda)}(\vec{k}) = 0, \qquad \vec{e}^{(\lambda)}(\vec{k}) \cdot \vec{e}^{(\lambda')}(\vec{k}) = \delta_{\lambda\lambda'}.
+\end{equation*}
+En este gauge ($A_0 = 0$, $\vec{\nabla}\cdot\vec{A} = 0$), el potencial vectorial en el espacio de momentos se escribe como una combinación lineal de estas dos polarizaciones:
+\begin{equation*}
+    \vec{a}(k) = \delta(k_0 - |\vec{k}|) \sum_{\lambda=1}^{2} \vec{e}^{(\lambda)}(\vec{k})\, a_\lambda(\vec{k}).
+\end{equation*}
+Al sustituir esta expresión en la transformada de Fourier de cuatro dimensiones e integrar sobre la componente $k_0$ utilizando la delta de Dirac, obtenemos la solución general para el campo electromagnético libre en el vacío:
+\begin{equation}
+    A_0 = 0, \qquad \vec{A}(x) = \frac{1}{(2\pi)^{3/2}} \int \sum_{\lambda=1}^{2} \left[ \vec{e}^{(\lambda)}(\vec{k})\, a_\lambda(\vec{k})\, e^{i(\omega_{\vec{k}} t - \vec{k}\cdot\vec{x})} + \text{c.c.} \right]d^3k,
+\end{equation}
+donde $\omega_{\vec{k}} = |\vec{k}|$ y $a_\lambda(\vec{k})$ son dos funciones complejas arbitrarias que representan las amplitudes de los dos modos físicos de polarización para cada vector de onda $\vec{k}$.
+
+
+\subsection{Elección de Gauge}
+La invarianza Gauge de las ecuaciones de Maxwell significa que su solución general contiene un escalar arbitrario como función de coordenadas espacio temporales $x^\mu$, 
+en la sección anterior lo mostramos para el ejemplo de un campo electromagnético sin fuentes. Esta propiedad de no unicidad de la solución es inconveniente para casos
+más complejos donde existen fuentes. Debido a esto se impone una condición extra en el potencial cuadrivector $A_\mu$, para disminuir la arbitrariedad de la solución o para 
+``fijar el Gauge''. Se suelen usar las siguientes condiciones de Gauge.
+
+\begin{enumerate}[a)]
+    \item El Gauge de Coulomb
+      \begin{align*}
+        \operatorname{div} \A \equiv -\partial_i A^i = 0.
+      \end{align*}
+      Esta condición, como todas las otras, no es invariante bajo transformaciones de Gauge, si $A_\mu(x)$ cumple la condición, entonces $A_\mu'(x) = A_\mu(x) + \partial_\mu \alpha(x)$
+      cumple la condición si y solo si
+      \begin{align*}
+          \partial_i \partial^i \alpha \equiv -\Delta \alpha = 0,
+      \end{align*}
+      es decir, si y solo si $\alpha(x)$ es espacialmente constante o incrementa en el espacio. Si nos restringimos a campos que disminuyen en el infinito espacial, entonces 
+      el potencial vector queda únicamente determinado.\\
+      Resulta inmediato comprobar este hecho sobre la solución general obtenida en la sección anterior. En el espacio de Fourier, los modos físicos ($k^2 = 0$) satisfacen la condición de transversalidad $\vec{k} \cdot \vec{e}^{(\lambda)}(\vec{k}) = 0$, por lo que su divergencia espacial es idénticamente nula. Por su parte, la componente espacial del término de puro gauge tiene la forma:
+
+$$A_{\text{gauge}}^i(x) = \int \frac{d^4k}{(2\pi)^2}\, i k^i c(k)\, e^{-ik_\mu x^\mu},$$
+
+(o bien con $e^{ik_\mu x^\mu}$, según la convención de signo de la transformada). Al imponer la condición del gauge de Coulomb $-\partial_i A^i = 0$, la derivada $-\partial_i$ baja un factor $i k_i$ (o $-i k_i$):
+
+$$-\partial_i A^i(x) = \int \frac{d^4k}{(2\pi)^2}\, (-k_i k^i)\, c(k)\, e^{-ik_\mu x^\mu} = \int \frac{d^4k}{(2\pi)^2}\, \vec{k}^2 c(k)\, e^{-ik_\mu x^\mu} = 0,$$
+
+donde se ha utilizado que, en la signatura $(+,-,-,-)$, $-k_i k^i = \vec{k}^2$. Por unicidad de la transformada de Fourier, esto implica que
+
+$$\vec{k}^2 c(k) = 0.$$
+
+De aquí se deduce que $c(k) = 0$ para todo $\vec{k} \neq \vec{0}$. Por lo tanto, el único grado de libertad residual corresponde a $\vec{k} = \vec{0}$, es decir, una función $\alpha = \alpha(t)$ que no depende de las coordenadas espaciales (lo que concuerda con $\Delta \alpha = 0$ y con el hecho de que el potencial vectorial $\vec{A}$ queda determinado de manera única si se exige que los campos decaigan en el infinito espacial).
+
+\item El Gauge de Lorenz
+  \begin{align*}
+    \partial_\mu A^\mu = 0
+  \end{align*}
+  Esta condición es invariante por transformaciones de Lorentz
+  \begin{align*}
+    A_\mu \to A_\mu' = A_\mu + \partial_\mu \alpha,
+  \end{align*}
+  donde $\alpha(x)$ satisface la condición de d'Alembert
+  \begin{align*}
+      \partial_\mu \partial^\mu \alpha = \square \alpha = 0
+  \end{align*} 
+  debido a esto, el gauge de Lorenz fija la solución módulo suma de ondas longitudinales $\partial_\mu \alpha(x)$, propagándose a la velocidad de la luz. En nuestra solución significa
+  que $c(k) = 0$ para $k^2 \neq 0$, mientras que para $k^2 = 0$ la función $c(\vec{k})$ sigue siendo arbitraria.
+
+\item  El gauge temporal $A_0 = 0$.
+
+Al imponer la condición $A_0 = 0$, la transformación $A'_\mu(x) = A_\mu(x) + \partial_\mu \alpha(x)$ preserva el gauge si y solo si la función de gauge no depende del tiempo, es decir,
+
+$$\partial_0 \alpha = 0 \implies \alpha = \alpha(\vec{x}).$$
+
+Esta es la invarianza de gauge residual del sistema. Con ella, la solución general de las ecuaciones de Maxwell en el vacío toma la forma:
+
+$$A_\mu(x) = A_\mu^\perp(x) + B_\mu(\vec{x}),$$
+
+donde la parte física transversal cumple $A_0^\perp(x) = 0$, mientras que la parte residual $B_\mu(\vec{x})$ satisface $B_0 = 0$ y
+
+$$B_i(\vec{x}) = \partial_i \alpha(\vec{x}).$$
+
+En el espacio de Fourier, esta libertad residual corresponde a mantener modos de puro gauge con $c(k) \neq 0$ únicamente cuando $k^0 = 0$ (ya que la derivada temporal $\partial_0$ baja un factor proporcional a $k^0$).
+  \end{enumerate}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\end{document}

@@ -107,6 +107,22 @@
    \textbf{Proposición \thecombocounter:}\enspace}
   {\endMakeFramed}
 
+\newenvironment{schur}%
+  {\def\FrameCommand{\fboxsep=\FrameSep \colorbox{propcolor}}%
+   \MakeFramed {\FrameRestore}%
+   \leavevmode%
+   \refstepcounter{combocounter}%
+   \textbf{Lema de Schur (\thecombocounter):}\enspace}
+  {\endMakeFramed}
+
+\newenvironment{coro}%
+  {\def\FrameCommand{\fboxsep=\FrameSep \colorbox{propcolor}}%
+   \MakeFramed {\FrameRestore}%
+   \leavevmode%
+   \refstepcounter{combocounter}%
+   \textbf{Corolario \thecombocounter:}\enspace}
+  {\endMakeFramed}
+
 % 6. Entorno TEO (Teorema)
 \newenvironment{teo}%
   {\def\FrameCommand{\fboxsep=\FrameSep \colorbox{propcolor}}%
@@ -139,8 +155,8 @@
   \tableofcontents
   \newpage
 
-  \section{Definiciones}
-
+  \section{Parte 1}
+  \subsection{Definiciones}
   \begin{definicion}
       Una representación de un grupo finito $G$ en un espacio vectorial complejo de dimensión finita $V$ es un homomorfismo 
       $\rho:G \to GL(V)$ de $G$ al grupo de automorfismos de $V$. 
@@ -178,14 +194,20 @@ conmuta para todo $g\in G$ y lo llamaremos mapa $G$-lineal. \\Podemos definir $\
 Una subrepresentación de una representación $V$ es un subespacio vectorial $W$ de $V$ que es invariante bajo $G$. Una representación $V$ se dice \emph{irreducible} si no 
 hay subespacios invartiantes por $G$ distintos del subespacio trivial.
 
-Si $V$ y $W$ son representaciones, la suma directa $V\oplus W$ y el espacio tensorial $V\otimes W$ también son representaciones, el último via
+\begin{prop}
+    Si $V$ y $W$ son representaciones, la suma directa $V\oplus W$ y el espacio tensorial $V\otimes W$ también son representaciones, el último via
 \begin{align*}
   g(v\otimes w) = gv\otimes gw.
 \end{align*}
+\end{prop}
 
-Para una representación $V$ su $n$-ésima potencia tensorial $V^{\otimes n}$ es una representación de $G$, debido a esto, las potencias exteriores $\bigwedge ^n V$ y 
+\begin{prop}
+    Para una representación $V$ su $n$-ésima potencia tensorial $V^{\otimes n}$ es una representación de $G$, debido a esto, las potencias exteriores $\bigwedge ^n V$ y 
 las potencias simétricas $Sym^n (V)$ son subrepresentaciones de $V^{\otimes n}$. 
-
+\end{prop}
+\begin{prop}
+    El dual $V^*$ es una representación también.
+\end{prop}
 El dual $V^*$ también es una representación, pero no de forma obvia, queremos que las dos 
 representaciones de $G$ respeten el emparejamiento natural ($\langle v^*, v\rangle$) entre \\$V^*$ y $V$, entonces si $\rho:G\to GL(V)$ es
 una representación y $\rho^*:G\to GL(V^*)$ es su dual, deberíamos tener
@@ -345,7 +367,7 @@ Con esto, podemos definir el mapa lineal
 \]
 donde identificamos $\bigwedge^n V$ con $\mathbb{C}$ vía $\omega$.
 
-\textbf{1. $\Phi$ es un isomorfismo de espacios vectoriales:} \\
+1. $\Phi$ es un isomorfismo de espacios vectoriales: \\
 Sea $\{e_1, \dots, e_n\}$ una base de $V$. Una base de $\bigwedge^k V$ está formada por los elementos $e_I = e_{i_1} \wedge \dots \wedge e_{i_k}$ con $I = \{i_1 < \dots < i_k\} \subseteq \{1, \dots, n\}$. Para cada subconjunto $I$, sea $I^c$ su complemento en $\{1, \dots, n\}$ (que tiene tamaño $n-k$). Entonces, para cualquier $J$ de tamaño $n-k$,
 \[
 e_I \wedge e_J = \begin{cases}
@@ -359,7 +381,7 @@ Esto implica que $\Phi$ es inyectivo (si $\Phi(\sum_I c_I e_I) = 0$, al evaluar 
 \]
 concluimos que $\Phi$ es un isomorfismo de espacios vectoriales.
 
-\textbf{2. $\Phi$ es $G$-lineal:} \\
+2. $\Phi$ es $G$-lineal: \\
 Para cualquier $g \in G$, $\alpha \in \bigwedge^k V$ y $\beta \in \bigwedge^{n-k} V$, recordemos que la acción de $G$ sobre el dual $\left(\bigwedge^{n-k} V\right)^*$ está dada por $(g.f)(\beta) = f(g^{-1}.\beta)$. Entonces:
 \begin{align*}
 (g.\Phi(\alpha))(\beta) &= \Phi(\alpha)(g^{-1}.\beta) \\
@@ -380,4 +402,143 @@ Finalmente, usando la identificación canónica de representaciones $\left(\bigw
 \]
 como representaciones de $G$.
 \end{proof}
+
+\begin{definicion}
+    Si $X$ es un conjunto finito cualquiera y $G$ un grupo que actua por la izquierda de $X$, es decir, $G\to Biy(X)$ es un homomorfismo al grupo de permutaciones
+de $X$, hay una representación permutacional asociada. Sea $V$ el epacio vectorial con base $\{ e_x: x\in X \}$, y sea $G$ actuando en $V$ por medio de
+\begin{align*}
+    g.\sum a_x e_x = \sum a_x e_{g.x}.
+\end{align*}
+Particularmente dim $V = |X|$.
+\end{definicion}
+Un caso particular es cuando $X = G$
+\begin{definicion}
+    La representación regular, denotada $R_G$ o $R$, corresponde a la acción por izquierda de $G$ en $G$. Alternativamente, $R$ es el espacio de funciones
+    valuadas complejas en $G$, donde un elemento $g\in G$ actua en una función $\alpha$ por $(g.\alpha)(h) = \alpha (g^{-1}.h)$.
+\end{definicion}
+
+\begin{ejercicio}
+    \begin{enumerate}[(a)]
+	\item Verifique con $X = G$ que ambas definiciones de $R_g$ coinciden, identificando $e_x$ con la función que devuelve
+	    1 en $x$ y 0 en los otros elementos de $G$.
+	\item El espacio de funciones sobre $G$ también puede convertirse en un $G$-módulo con $(g.\alpha)(h) = \alpha(hg)$. Demuestre que esta es una representación isomorfa.
+    \end{enumerate}
+\end{ejercicio}
+
+\begin{proof}
+    \begin{enumerate}[(a)]
+	\item Partimos con las dos representaciones
+	    \begin{align*}
+		R_{\text{base}} &= \{e_x : x\in G\} \quad g.e_x = e_{gx}\\
+		R_{\text{func}} &= \{ \alpha:G\to \mathbb{C}\}\quad (g.\alpha)(h) = \alpha(g^{-1}h)
+	    \end{align*}
+	    Definimos el mapa lineal $\Phi:R_{\text{base}}\to R_{\text{func}}$ donde
+	    \begin{align*}
+		\Phi(e_x) = \delta_x:G\to\mathbb{C}
+	    \end{align*}
+	    extendiendo linealmente
+	    \begin{align*}
+		\Phi\left(\sum_{x\in G} a_x e_x\right) = \sum_{x_G}a_x\delta_x
+	    \end{align*}
+	    Ahora veamos que el conjunto $\{\delta_x:x\in G\}$ es una base de $R_{\text{func}}$ porque cualquier función $\alpha:G\to \mathbb{C}$ se escribe únicamente como
+	    \begin{align*}
+		\alpha = \sum_{x\in G} \alpha(x)\delta_x
+	    \end{align*}
+	    Como $\Phi$ manda una base a otra base automáticamente es lineal y biyectivo. Luego, para los elementos de la base vemos que
+	    \begin{align*}
+		(g.\delta_x)(h) = \delta_x(g^{-1}h) = \begin{cases}1 & \text{si }g^{-1}h = x \\ 0 & \text{si }g^{-1}h \neq x \end{cases} = \begin{cases}1 & \text{si }h = gx \\ 0 & \text{si }h \neq gx \end{cases} = \delta_{gx}(h)
+	    \end{align*}
+	    para todo $h\in G$, entonces $\Phi(g.e_x) = g.\Phi(e_x)$ comprobando que $\Phi$ es $G$-lineal. 
+	    Por lo que $R_{\text{base}}$ y $R_{\text{func}}$ son isomorfos como representaciones de G.
+
+	\item Denotemos por $R_1$ al espacio de funciones sobre $G$ con la acción $(g._1 \alpha)(h) = \alpha(g^{-1}h)$, y por $R_2$ al mismo 
+	    espacio con la acción $(g._2 \alpha)(h) = \alpha(hg)$.
+
+Definimos $\Phi: R_1 \to R_2$ mediante
+\[
+\Phi(\alpha)(h) := \alpha(h^{-1}), \qquad \forall \alpha \in R_1,\; \forall h \in G.
+\]
+Claramente $\Phi$ es lineal y biyectivo (es su propia inversa). Para verificar que es $G$-lineal, tomamos $g, h \in G$ y $\alpha \in R_1$:
+\[
+\Phi(g._1 \alpha)(h) = (g._1 \alpha)(h^{-1}) = \alpha(g^{-1}h^{-1}) = \Phi(\alpha)(hg) = \big(g._2 \Phi(\alpha)\big)(h).
+\]
+Por lo tanto, $\Phi(g._1 \alpha) = g._2 \Phi(\alpha)$, lo que prueba que $R_1 \cong R_2$ como representaciones de $G$.
+    \end{enumerate}
+\end{proof}
+
+\subsection{Reducibilidad completa; Lema de Schur}
+Para clasificar las representaciones de un grupo finito $G$ primero hay que restringir la busqueda, vimos que una representación se pueden reconstruir con otras 
+representaciones con operaciones lineales generalmente tomando la suma directa. Buscamos representaciones que sean ``atómicas'' con respecto a la suma directa, o sea, 
+que no puedan representarse como sumas directas de otras representaciones. A estas representaciones las llamamos indescomponible. Pero una representación es
+atómica en este sentido si y solo si es irreducible y toda representación es suma directa de irreducibles.
+
+\begin{prop}
+Sea $G$ un grupo finito y sea $V$ una representación compleja de dimensión finita de $G$. Si $W$ es una subrepresentación de $V$, entonces existe un subespacio complementario $G$-invariante $W'$ de $V$ tal que $V = W \oplus W'$.
+\end{prop}
+\begin{proof}
+    Podemos introducir un producto interno hermitiano $H$ en $V$ que sea invariante por $G$, si $H_0$ es un producto interno hermitiano en $V$ podemos definir $H$
+    promediando en $G$
+    \begin{align*}
+        H(v,w) = \sum_{g\in G} H_0(g.v, g.w). 
+    \end{align*}
+    Entonces el subespacio perpendicular $W^{\perp}$ es complementario a $W$ en $V$ y vemos que
+    \begin{align*}
+	H(h.v,h.w) = \sum_{g\in G}H_0 ((gh).v, (gh).w)
+    \end{align*}
+    como la multiplicación derecha es una biyección en todo grupo podemos permitir el cambio de variable $k = gh$ quedando
+    \begin{align*}
+	H(h.v, h.w) = \sum_{k\in G}H_0(k.v, k.w) = H(v, w)
+    \end{align*}
+    para todo $h\in G$, entonces $H$ es invariante por $G$. Dados $v\in W^\perp$ y $g\in G$ y $w\in W$ arbitrario, vemos que
+    \begin{align*}
+	H(g.v,w) = H(v, g^{-1}.w) = 0
+    \end{align*}
+    La primera igualdad viene porque $H$ es $G$-invariante y la segunda porque $v\in W^{\perp}$ y $g^{-1}.w\in W$ así que son ortogonales, comprobando que $g.v\in W^\perp$
+    asi que $W^\perp$ es $G$-invariante.
+\end{proof}
+\begin{coro}
+Sea $G$ un grupo finito y sea $V$ una representación compleja de dimensión finita de $G$. Entonces $V$ es una suma directa de representaciones irreducibles de $G$.
+\end{coro}
+Esta propiedad se llama reducibilidad completa, o semisimplicidad. La demostración puede extenderse a grupos continuos y compactos cambiando el promedio por
+una integral sobre el grupo (con una respectiva medida invariante en el grupo). Por ejemplo el grupo aditivo $\mathbb{R}$ no cumple esta propiedad, la representación
+\begin{align*}
+    a\mapsto\begin{pmatrix} 1 & a \\ 0 & 1 \end{pmatrix}
+\end{align*}
+deja el eje $x$ fijo, pero no hay subespacio complementario invariante. En efecto, si existiera un subespacio complementario invariante $W'$, entonces $\dim W' = 1$ y $W' \neq \langle e_1\rangle$. Por lo tanto, cualquier vector no nulo de $W'$ tiene segunda coordenada distinta de cero, y escalándolo podemos escribir $v = (x, 1)^T \in W'$ para algún $x \in \mathbb{C}$. Si $W'$ fuera invariante bajo $\mathbb{R}$, entonces para todo $a \in \mathbb{R}$ debería existir $\lambda \in \mathbb{C}$ tal que
+\[
+\begin{pmatrix} 1 & a \\ 0 & 1 \end{pmatrix} \begin{pmatrix} x \\ 1 \end{pmatrix} = \begin{pmatrix} x + a \\ 1 \end{pmatrix} = \lambda \begin{pmatrix} x \\ 1 \end{pmatrix}.
+\]
+De la segunda coordenada se obtiene $\lambda = 1$, y sustituyendo en la primera resulta $x + a = x$, es decir, 
+$a = 0$. Esto es una contradicción, pues debe cumplirse para todo $a \in \mathbb{R}$. Así, $W'$ no existe.
+
+La descomposición de una representación arbitraria en sumas directas es única, esto es consecuencia del siguiente lema
+
+\begin{schur}
+    Si $V$ y $W$ son representaciones irreducibles de $G$ y $\varphi:V\to W$ es un homomorfismo de $G$-módulos, entonces
+    \begin{itemize}
+	\item $\varphi$ es un isomorfismo o es el homomorfismo trivial $\vec{0}$.
+	\item Si $V=W$, entonces $\varphi = \lambda \cdot I$ para algún $\lambda \in \mathbb{C}$, $I$ la identidad.
+    \end{itemize}
+\end{schur}
+
+\begin{proof}
+(1) Primero verificamos que $\ker \varphi \subseteq V$ y $\operatorname{im} \varphi \subseteq W$ son subrepresentaciones. Para todo $g \in G$:
+\begin{itemize}
+    \item Si $v \in \ker \varphi$, entonces $\varphi(g.v) = g.\varphi(v) = g.0 = 0$, luego $g.v \in \ker \varphi$.
+    \item Si $w = \varphi(v) \in \operatorname{im} \varphi$, entonces $g.w = g.\varphi(v) = \varphi(g.v) \in \operatorname{im} \varphi$.
+\end{itemize}
+Supongamos que $\varphi \neq 0$. Entonces $\ker \varphi \neq V$ y $\operatorname{im} \varphi \neq \{0\}$. Como $V$ y $W$ son irreducibles, se sigue necesariamente que $\ker \varphi = \{0\}$ y $\operatorname{im} \varphi = W$, por lo que $\varphi$ es biyectiva. Su inversa $\varphi^{-1}$ también es $G$-invariante, pues para todo $g \in G$ y $w = \varphi(v) \in W$, se tiene
+\[
+\varphi^{-1}(g.w) = \varphi^{-1}(g.\varphi(v)) = \varphi^{-1}(\varphi(g.v)) = g.v = g.\varphi^{-1}(w).
+\]
+Por lo tanto, $\varphi$ es un isomorfismo.
+
+(2) Supongamos que $V = W$. Como $V$ es un espacio vectorial complejo de dimensión finita (y $V \neq \{0\}$) y $\mathbb{C}$ es algebraicamente cerrado, el operador lineal $\varphi$ posee al menos un autovalor $\lambda \in \mathbb{C}$. Esto implica que $\ker(\varphi - \lambda I) \neq \{0\}$. Además, $\varphi - \lambda I$ es un homomorfismo de $G$-módulos, pues para todo $g \in G$ y $v \in V$:
+\[
+(\varphi - \lambda I)(g.v) = \varphi(g.v) - \lambda(g.v) = g.\varphi(v) - g.(\lambda v) = g.(\varphi - \lambda I)(v).
+\]
+Como $\varphi - \lambda I$ no es inyectiva, no puede ser un isomorfismo; por la parte (1), concluimos que $\varphi - \lambda I = 0$, es decir, $\varphi = \lambda I$.
+\end{proof}
+
+
 \end{document}
