@@ -1,0 +1,1919 @@
+\documentclass[12pt]{article}
+\usepackage[spanish]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[makeroom]{cancel}
+\usepackage[shortlabels]{enumitem}
+\usepackage{calc}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{parskip}
+\usepackage{vmargin}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{placeins}
+\usepackage{fancyhdr}
+\usepackage{dirtytalk}
+\usepackage{amssymb,amsmath,amsthm,amsfonts}
+\usepackage{color}
+\usepackage{wrapfig}
+\usepackage{tcolorbox}
+\usepackage{framed}
+\usepackage[
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=black,
+    citecolor=black
+]{hyperref} 
+
+\usepackage{mathtools}
+\usepackage{extpfeil}
+
+
+\usepackage{tikz-cd}
+\usetikzlibrary{babel}
+
+
+% Operadores matematicos
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\coker}{Coker}
+
+\setmarginsrb{3 cm}{-1.5 cm}{3 cm}{2.5 cm}{1 cm}{1.5 cm}{1 cm}{1.5 cm}
+\vspace{-2.5cm}
+
+\definecolor{shadecolor}{RGB}{232, 248, 232}
+\definecolor{ejerciciocolor}{RGB}{235, 235, 250} 
+\definecolor{propcolor}{RGB}{248, 232, 245}
+
+% 1. Contador único compartido (se reinicia en cada sección)
+\newcounter{combocounter}[section]
+\renewcommand{\thecombocounter}{\thesection.\arabic{combocounter}}
+
+% 2. Entorno EJERCICIO
+\newenvironment{ejercicio}%
+  {\def\FrameCommand{\fboxsep=\FrameSep}%
+   \MakeFramed {\FrameRestore}%
+   \leavevmode%
+   \refstepcounter{combocounter}%
+   \textbf{Ejercicio \thecombocounter:}\enspace}
+  {\endMakeFramed}
+\newenvironment{ejercicio*}%
+  {\def\FrameCommand{\fboxsep=\FrameSep}%
+   \MakeFramed {\FrameRestore}%
+   \leavevmode% <-- Soluciona el desfase vertical y alinea con la línea base
+   \refstepcounter{combocounter}%
+   \textbf{Ejercicio \thecombocounter*:}\enspace}
+  {\endMakeFramed}
+
+\newenvironment{ejercicio**}%
+  {\def\FrameCommand{\fboxsep=\FrameSep}%
+   \MakeFramed {\FrameRestore}%
+   \leavevmode% <-- Soluciona el desfase vertical y alinea con la línea base
+   \refstepcounter{combocounter}%
+   \textbf{Ejercicio \thecombocounter**:}\enspace}
+  {\endMakeFramed}
+
+\newenvironment{ejercicio***}%
+  {\def\FrameCommand{\fboxsep=\FrameSep}%
+   \MakeFramed {\FrameRestore}%
+   \leavevmode% <-- Soluciona el desfase vertical y alinea con la línea base
+   \refstepcounter{combocounter}%
+   \textbf{Ejercicio \thecombocounter***:}\enspace}
+  {\endMakeFramed}
+
+% 3. Entorno DEFINICION
+\newenvironment{definicion}%
+  {\def\FrameCommand{\fboxsep=\FrameSep \colorbox{shadecolor}}%
+   \MakeFramed {\FrameRestore}%
+   \leavevmode% <-- Soluciona el desfase vertical y alinea con la línea base
+   \refstepcounter{combocounter}%
+   \textbf{Definición \thecombocounter:}\enspace}
+  {\endMakeFramed}
+
+% 4. Entorno EJEMPLO
+\newenvironment{ejemplo}%
+  {\def\FrameCommand{\fboxsep=\FrameSep \colorbox{ejerciciocolor}}%
+   \MakeFramed {\FrameRestore}%
+   \leavevmode% <-- Soluciona el desfase vertical y alinea con la línea base
+   \refstepcounter{combocounter}%
+   \textbf{Ejemplo \thecombocounter:}\enspace}
+  {\endMakeFramed}
+
+% 5. Entorno PROP (Proposición)
+\newenvironment{prop}%
+  {\def\FrameCommand{\fboxsep=\FrameSep \colorbox{propcolor}}%
+   \MakeFramed {\FrameRestore}%
+   \leavevmode%
+   \refstepcounter{combocounter}%
+   \textbf{Proposición \thecombocounter:}\enspace}
+  {\endMakeFramed}
+
+\newenvironment{schur}%
+  {\def\FrameCommand{\fboxsep=\FrameSep \colorbox{propcolor}}%
+   \MakeFramed {\FrameRestore}%
+   \leavevmode%
+   \refstepcounter{combocounter}%
+   \textbf{Lema de Schur (\thecombocounter):}\enspace}
+  {\endMakeFramed}
+
+\newenvironment{coro}%
+  {\def\FrameCommand{\fboxsep=\FrameSep \colorbox{propcolor}}%
+   \MakeFramed {\FrameRestore}%
+   \leavevmode%
+   \refstepcounter{combocounter}%
+   \textbf{Corolario \thecombocounter:}\enspace}
+  {\endMakeFramed}
+
+% 6. Entorno TEO (Teorema)
+\newenvironment{teo}%
+  {\def\FrameCommand{\fboxsep=\FrameSep \colorbox{propcolor}}%
+   \MakeFramed {\FrameRestore}%
+   \leavevmode%
+   \refstepcounter{combocounter}%
+   \textbf{Teorema \thecombocounter:}\enspace}
+  {\endMakeFramed}
+
+\title{Apuntes de tensores}
+\author{Santiago Santander}
+\date{}
+\begin{document} 
+  \begin{titlepage}
+    \centering
+    \vspace*{\fill} % Empuja el contenido hacia el centro vertical
+
+    
+    {\LARGE \textbf{Apuntes de tensores} \par}
+    \vspace{1.5cm}
+    {\large Desde una construcción algebraica hasta la geometría diferencial \par}
+    \vspace{0.8cm}
+    {\large \par}
+    
+    \vspace*{\fill} % Equilibra el espacio inferior
+  \end{titlepage}
+  %\thispagestyle{empty} % Opcional: oculta el número de página en la portada
+  \newpage
+  \pdfbookmark[1]{Índice}{toc}
+  \tableofcontents
+  \newpage
+\section*{Prefacio}
+
+En la literatura científica suelen convivir dos maneras muy distintas de presentar los tensores. Por un lado, en los cursos tradicionales de física suelen introducirse como arreglos multidimensionales de números cuyas componentes obedecen ciertas reglas de transformación bajo cambios de coordenadas. Por otro lado, en el álgebra abstracta se construyen mediante productos tensoriales de módulos y propiedades universales, a menudo sin mostrar cómo ese formalismo describe fenómenos naturales concretos.
+
+El propósito de estos apuntes es tender un puente riguroso y natural entre ambas visiones, respondiendo desde los cimientos a la pregunta fundamental: \emph{¿qué es realmente un tensor?} A lo largo de estas páginas veremos que un tensor no es simplemente una colección de índices, sino un objeto geométrico y algebraico intrínseco una aplicación multilineal independiente de cualquier sistema de coordenadas cuya aparente complejidad numérica surge únicamente al proyectarlo sobre una base.
+
+Para lograr esta síntesis, el texto se organiza en cuatro etapas progresivas:
+\begin{itemize}
+    \item \emph{Capítulo 1 (Cimientos algebraicos):} Partimos desde las estructuras de anillo y módulo para construir la extensión de escalares y el producto tensorial $M \otimes_R N$, demostrando cómo su propiedad universal convierte aplicaciones multilineales en homomorfismos lineales.
+    \item \emph{Capítulo 2 (Álgebras tensoriales y exterior):} Reunimos las potencias tensoriales en el álgebra $T(M)$, introducimos la dualidad $V^*$ junto con los tensores mixtos de rango $(r,s)$, definimos el tensor métrico y construimos el álgebra exterior $\Lambda(V)$ como el lenguaje natural de los objetos antisimétricos.
+    \item \emph{Capítulo 3 (Variedades y electromagnetismo covariante):} Hacemos variar los tensores punto a punto sobre variedades diferenciables mediante formas diferenciales y la derivada exterior $d$. Utilizando unidades gaussianas (CGS) y la dualidad de Hodge, mostramos cómo las cuatro ecuaciones de Maxwell se condensan en dos identidades geométricas exactas.
+    \item \emph{Capítulo 4 (Geometría Riemanniana y Relatividad General):} Introducimos la derivada covariante $\nabla_\mu$, la conexión de Levi-Civita y el tensor de curvatura de Riemann para describir espacios curvos, culminando con las ecuaciones de campo de Einstein que vinculan la geometría del espaciotiempo con el tensor energía-momentum.
+\end{itemize}
+
+De este modo, cada definición algebraica del comienzo encuentra su justificación física al final, mostrando cómo el lenguaje moderno de las matemáticas permite formular las leyes fundamentales del electromagnetismo y la gravitación con total claridad e invariancia.
+\newpage
+\section{Introducción}
+Comenzaremos con unas cuantas definiciones
+\begin{definicion}
+    Un anillo es una terna $(R,+,\cdot)$ que $(R,+)$ es un grupo abeliano, $(R,\cdot)$ es un semigrupo y
+    \begin{itemize}
+        \item $a\cdot(b + c) = a\cdot b + a\cdot c$
+        \item $(a + b)\cdot c = a\cdot c + b\cdot c$
+    \end{itemize}
+    Para todo $a,b,c\in R$.\\
+    Si $(R,\cdot)$ es un semigrupo abeliano entonces $R$ es un anillo conmutativo, si $(R, \cdot)$ es un monoide, entonces $R$ es un anillo unitario,
+    si $(R\backslash\{e_+\}, \cdot)$ es un grupo abeliano, entonces $(R, +, \cdot)$ es un cuerpo.
+
+    El neutro $e_+$ lo llamaremos $0_R$ o $0$.\\
+    El neutro $e_\cdot$ lo llamaremos $1_R$ o $1$.
+\end{definicion}
+
+\begin{definicion}
+    Una acción de un grupo $G$ en un conjunto no vacío $X$ es una función
+    \begin{align*}
+      A:G\times X \to X
+    \end{align*}
+    que cumple
+    \begin{align*}
+        A(e, x) &= x\\
+        A(g, A(h, x)) &= A(gh, x)
+    \end{align*}
+    Además la aplicación $A_g:X\to X:x\mapsto A(g,x)$ es una biyección de $X$.\\
+    También preferimos la notación de punto, es decir $g.x := A(g,x) = A_g(x)$.
+\end{definicion}
+
+\begin{definicion}
+    Una acción izquierda de un anillo $R$ en un grupo abeliano $A$ es una función $R\times A \to A:(r,x)\mapsto rx$ que es una acción como grupo 
+    y es compatible con la estructura de anillo, es decir,
+    \begin{align*}
+        (r + s)x &= rx + sx\\
+        (r\cdot s)x &= r(s\cdot x)\\ 
+        r(x+y) &= rx + ry
+    \end{align*}
+    para todos $r,s\in R$, $x,y\in A$
+\end{definicion}
+
+\begin{definicion}
+    Sea $R$ un anillo. Un $R$-módulo izquierdo es un grupo abeliano $M$ equipado con una acción izquierda $R\times M \to M$
+\end{definicion}
+note que si $R$ es un cuerpo $K$, entonces la definición de $R$-módulo coincide con la de $K$-espacio vectorial.
+
+\newpage
+\subsection{Extensión de escalares}
+\emph{Nota:} De aquí en adelante, para que el producto tensorial de dos $R$-módulos herede de manera natural una estructura de $R$-módulo (y no solo de grupo abeliano), asumiremos que $R$ es un anillo conmutativo y unitario.
+\begin{definicion}
+    Extensión de escalares. Sea $\varphi:R\to S$ un homomorfismo de anillos, y sea $M$ un $R$-módulo, un $S$-módulo $N$ es una extensión de 
+    escalares de $M$ a $S$ vía $\varphi$ si
+
+    Existe un homomorfismo de $R$-módulos $\iota:M\to N$ tal que para todo $S$-módulo $L$ y todo homomorfismo de $R$-módulos $\phi:M\to L$, 
+    existe un único homomorfismo de $S$-módulos $\psi:N\to L$ tal que $\phi = \psi \circ \iota$. En otras palabras, si el diagrama conmuta
+    % https://q.uiver.app/#q=WzAsMyxbMCwwLCJNIl0sWzIsMCwiTiJdLFsyLDIsIkwiXSxbMCwxLCJcXGlvdGEiXSxbMCwyLCJcXHBoaSIsMl0sWzEsMiwiXFxleGlzdHMhIFxccHNpIiwwLHsic3R5bGUiOnsiYm9keSI6eyJuYW1lIjoiZGFzaGVkIn19fV1d
+\[\begin{tikzcd}
+	M && N \\
+	\\
+	&& L
+	\arrow["\iota", from=1-1, to=1-3]
+	\arrow["\phi"', from=1-1, to=3-3]
+	\arrow["{\exists! \psi}", dashed, from=1-3, to=3-3]
+\end{tikzcd}\]
+\end{definicion}
+
+\begin{teo}
+Sea $\varphi: R \to S$ un homomorfismo de anillos. Sea $M$ un $R$-módulo. Entonces existe una única extensión de escalares
+de $M$ a $S$ vía $\varphi$, denotada $S\otimes_R M$.
+\end{teo}
+\begin{proof}
+    Podemos construir $S\otimes_R M$ de forma explícita, consideremos el $S$-módulo libre $F(M)$, el módulo de los elementos de forma
+    \begin{align*}
+        \sum_{i=1}^n s_i \cdot [m_i], \quad s_i\in S, m_i \in M, n\in\mathbb{N}
+    \end{align*}
+    donde $[x]$ denota una letra formal, ahora consideremos al $S$-submódulo $H$ de $F(M)$ generado por los elementos de forma
+    \begin{align*}
+        [m_1 + m_2] - [m_1] - [m_2], \quad m_1, m_2\in M,\\
+        \varphi(r)\cdot[m] - [rm], \quad r\in R,m\in M
+    \end{align*}
+    Definimos $S\otimes_R M$ como el cuociente $F(M)/H$. A la clase de $s\cdot[m]\in F(M)$ la denotamos $s\otimes m$ y lo llamamos \emph{tensor puro}. Como todo
+elemento de $F(M)$ es combinación $S$-lineal formal de elementos de $M$, entonces todo elemento de $S\otimes_R M$ (elementos llamados tensores) son combinación lineal de
+tensores puros, y no de forma única pues recordemos que cada tensor único es una clase de equivalencia en $F(M)/H$.
+
+La acción de $S$ sobre $S\otimes_R M$ satisface naturalmente
+\begin{align*}
+    s\left( \sum_{i=1}^n s_i\otimes m_i \right) = \sum_{i=1}^n (ss_i)\otimes m_i.
+\end{align*}
+y las igualdades
+\begin{align*}
+    s\otimes(m_1 + m_2) &= s\otimes m_1 + s\otimes m_2\\
+    (s\varphi(r))\otimes m &= s\otimes (rm)
+\end{align*}
+permitiendo construir el homomorfismo de $R$-módulos $\iota:M\to S\otimes_R M$ dado por $m\mapsto 1\otimes m$ (queda como ejercicio al lector probar que es homomorfismo).
+Falta comprobar la propiedad universal, para probarla se usarán varios resultados de teoría de anillos y módulos. 
+Sea $L$ un $S$-módulo y $\phi:M\to L$ un homomorfismo de $R$-módulos, es decir, que cumple
+\begin{align*}
+  \phi(rm) = \varphi(r)\phi(m),\quad \forall r\in R,m\in M.
+\end{align*}
+(esto debido a que originalmente $L$ es $S$ modulo, entonces $\varphi$ nos sirve de restricción escalar)\\
+Como $\phi$ es una función que va de $M$ a $L$, debido a la propiedad universal del módulo libre podemos decir que existe un único homomorfismo de $S$-módulos
+$\Psi:F(M)\to L$ que envía $m$ a $\phi(m)$ y por lo tanto envía $s\cdot [m]$ a $s\phi(m)\in L$. Ahora consideremos elementos generadores de $H\subseteq F(M)$. Entonces
+\begin{align*}
+    \Psi([m_1 + m_2] - m_1 - m_2) &= \phi(m_1 + m_2) - \phi(m_1) - \phi(m_2) = 0,\\
+    \Psi(\varphi(r)\cdot [m] - [rm]) &= \varphi(r)\phi(m) - \phi(rm) = 0
+\end{align*}
+debido a que $\phi$ es homomorfismo de $R$-módulos. Esto prueba que el submódulo $H$ está contenido en el núcleo de $\Psi$ y, por lo tanto, la propiedad universal
+del cuociente nos dice que existe un único homomorfismo de $S$-módulos $\psi:S\otimes_R M \to L$ tal que $\Psi = \psi \circ \pi$ con $\pi:F(M) \to S\otimes_R M$ es la 
+proyección canónica, En particular se tiene que
+\begin{align*}
+    \psi(s\otimes m) = \psi(\pi(s\cdot [m])) \Psi(s\cdot [m]) = s\phi(m)
+\end{align*}
+y portanto $\psi(\iota(m)) = \psi(1\otimes m) = \phi(m)$, probando que $\phi = \psi \circ \iota$. Como las propiedades universales aseguran unicidad, la unicidad de $\psi$ 
+está garantizada.
+\end{proof}
+\begin{ejemplo}
+    Vamos a probar la extensión de escalares en espacios vectoriales. Considere el $\mathbb{R}$-espacio vectorial $\mathbb{R}^4$ y queremos extender los escalares
+    a $\mathbb{C}$, es decir queremos convertirlo en un $\mathbb{C}$-espacio vectorial, esta extensión es $\mathbb{C}\otimes_\mathbb{R}\mathbb{R}^4$.
+\end{ejemplo}
+Veamos algunas propiedades de esta extensión, como la definición de extensión escalar nos asegura la existencia del homomorfismo 
+$\iota:\mathbb{R}^4\to \mathbb{C}\otimes_\mathbb{R}\mathbb{R}^4$, poemos envíar la base canónica de $\mathbb{R}^4$ a $\mathbb{C}\otimes_\mathbb{R}\mathbb{R}^4$
+\begin{align*}
+  \{\hat{e}_1, \hat{e}_2, \hat{e}_3, \hat{e}_4 \}\mapsto \{1\otimes \hat{e}_1, 1\otimes \hat{e}_2, 1\otimes \hat{e}_3, 1\otimes \hat{e}_4\},
+\end{align*}
+en el espacio vectorial nuevo que nos da la extensión escalar si podemos hacer operaciones del tipo
+\begin{align*}
+    (2 + 3i)(1\otimes \hat{e}_1) - 2(1\otimes \hat{e}_2)
+\end{align*}
+debido a la primera relación del submódulo $H$ los escalares reales pueden pasar a ambos lados del tensor, es decir
+\begin{align*}
+  \lambda(1\otimes \hat{e}_i) = \lambda\otimes \hat{e}_i = 1\otimes (\lambda \hat{e}_i), \quad \forall \lambda\in \mathbb{R}
+\end{align*}
+y la segunda relación nos dice que podeos distribuir complejos entre tensores, es decir
+\begin{align*}
+    (a + bi)(1\otimes \hat{e}_i) = a\otimes \hat{e}_i + bi\otimes \hat{e}_i = 1\otimes (a \hat{e}_i) + i\otimes (b \hat{e}_i)
+\end{align*}
+debido a que el espacio extensión está obligado a ser un $\mathbb{C}$-espacio vectorial, entonces vemos que los vectores 
+de la base envíados a través de $\iota$ son $\mathbb{C}$-linealmente independientes, entonces vemos que $\mathbb{C}\otimes_\mathbb{R}\mathbb{R}^4$ es isomorfo 
+a $\mathbb{C}^4$ como $\mathbb{C}$ espacio vectorial.
+
+En el ejemplo anterior pareciera algo trivial pues solo cambiamos los escalares entre dos cuerpos que tiene relación de inclusión, pero podemos aprovechar
+que el producto tensorial pide menos que espacio vectorial y pasar de $\mathbb{R}$ a $\mathcal{M}_m(\mathbb{R})$, del cuerpo de reales al anillo de matrices cuadradas
+con entradas reales
+\begin{align*}
+    \mathcal{M}_m(\mathbb{R}) \otimes_{\mathbb{R}}\mathbb{R}^n
+\end{align*}
+En este nuevo espacio, los escalares son matrices reales de $m \times m$, y un elemento típico es una suma finita de tensores puros $\sum A_i \otimes v_i$. Gracias a
+las propiedades del producto tensorial, cualquier elemento se puede reorganizar usando la base canónica $\{e_1, \dots, e_n\}$ de $\mathbb{R}^n$ como:
+\begin{align*}
+    \sum_{j=1}^n A_j \otimes e_j \quad \text{con } A_j \in \mathcal{M}_m(\mathbb{R})
+\end{align*}
+
+Lo que revela que esta extensión escalar es isomorfa a $(\mathcal{M}_m(\mathbb{R}))^n$, 
+donde la acción escalar de una matriz $B \in \mathcal{M}_m(\mathbb{R})$ consiste en multiplicar por la izquierda a cada bloque matricial:
+\begin{align*}
+  B \cdot (A_1, \dots, A_n) = (BA_1, \dots, BA_n)
+\end{align*}
+Así, el producto tensorial convierte de manera automática y canónica un espacio de vectores columna reales en un módulo sobre un anillo no conmutativo de matrices.
+
+\subsection{Producto tensorial de módulos}
+Ahora empezaremos a construir la forma general del producto tensorial.
+\begin{definicion}
+    Sean $M,N,L$ tres $R$-módulos. Una aplicación $\varphi:M\times N \to L$ se dice $R$-bilineal si, para todo $m,m'\in M$, $n,n'\in N$ y $r\in R$ se tiene
+    \begin{align*}
+        \varphi(rm + m', n) &= r\varphi(m, n) + \varphi(m', n)\\
+        \varphi(m, rn + n') &= r\varphi(m, n) + \varphi(m, n').
+    \end{align*} 
+\end{definicion}
+
+% --- Continuación de \subsection{Producto tensorial de módulos} ---
+
+
+Cualquier noción razonable de ``producto'' $mn$ con $m\in M$ y $n\in N$ debería ser distributiva respecto a la suma por ambos lados y compatible con la multiplicación por escalares de $R$. Así, de la misma manera en que la extensión de escalares factoriza homomorfismos hacia un $S$-módulo, lo que le pediremos al producto tensorial es que factorice a toda aplicación $R$-bilineal mediante un único homomorfismo de $R$-módulos.
+\newpage
+\begin{definicion}
+    Sean $M, N$ dos $R$-módulos. Decimos que un $R$-módulo $L$ es un \emph{producto tensorial} de $M$ y $N$ si existe una aplicación $R$-bilineal $\iota: M \times N \to L$ tal que, para todo $R$-módulo $P$ y para toda aplicación $R$-bilineal $\phi: M \times N \to P$, existe un único homomorfismo de $R$-módulos $\psi: L \to P$ tal que $\phi = \psi \circ \iota$. En otras palabras, el siguiente diagrama conmuta:
+\[\begin{tikzcd}
+	M \times N && L \\
+	\\
+	&& P
+	\arrow["\iota", from=1-1, to=1-3]
+	\arrow["\phi"', from=1-1, to=3-3]
+	\arrow["{\exists! \psi}", dashed, from=1-3, to=3-3]
+\end{tikzcd}\]
+\end{definicion}
+
+Al igual que en la extensión de escalares, esta propiedad universal fuerza inmediatamente a que el producto tensorial sea único salvo isomorfismo canónico. En efecto, si $(L, \iota)$ y $(L', \iota')$ satisfacen la definición, obtenemos únicos homomorfismos $\psi: L \to L'$ y $\psi': L' \to L$ tales que $\iota' = \psi \circ \iota$ e $\iota = \psi' \circ \iota'$, de donde $\psi' \circ \psi = \mathrm{id}_L$ y $\psi \circ \psi' = \mathrm{id}_{L'}$ por unicidad.
+
+\begin{teo}
+    Sean $M, N$ dos $R$-módulos. Entonces existe un (único) producto tensorial de $M$ y $N$, denotado por $M \otimes_R N$.
+\end{teo}
+
+\begin{proof}
+    Construiremos $M \otimes_R N$ de manera explícita. Consideremos el $R$-módulo libre $F(M \times N)$ con base dada por los pares de $M \times N$, es decir, el módulo de las combinaciones $R$-lineales finitas de la forma
+    \begin{align*}
+        \sum_{i=1}^n r_i \cdot [(m_i, n_i)], \quad r_i \in R, \; (m_i, n_i) \in M \times N, \; n \in \mathbb{N}
+    \end{align*}
+    donde $[(m,n)]$ denota un elemento formal de la base. Ahora consideremos el $R$-submódulo $H \subseteq F(M \times N)$ generado por todos los elementos de la forma:
+    \begin{align*}
+        [(rm + m', n)] - r \cdot [(m, n)] - [(m', n)], &\quad m, m' \in M, \; n \in N, \; r \in R, \\
+        [(m, rn + n')] - r \cdot [(m, n)] - [(m, n')], &\quad m \in M, \; n, n' \in N, \; r \in R.
+    \end{align*}
+    Definimos $M \otimes_R N$ como el cuociente $F(M \times N)/H$. A la clase de $[(m, n)]$ la denotamos por $m \otimes n$ y la llamamos \emph{tensor puro}. Como todo elemento de $F(M \times N)$ es combinación $R$-lineal de elementos de la base, todo elemento de $M \otimes_R N$ (llamado \emph{tensor}) es una suma finita de tensores puros (en general no única).
+
+    Por las relaciones que definen a $H$, en $M \otimes_R N$ se satisfacen las identidades fundamentales de bilinealidad:
+    \begin{align*}
+        (m + m') \otimes n &= m \otimes n + m' \otimes n, \\
+        m \otimes (n + n') &= m \otimes n + m \otimes n', \\
+        r(m \otimes n) &= (rm) \otimes n = m \otimes (rn),
+    \end{align*}
+    para todo $m, m' \in M$, $n, n' \in N$ y $r \in R$. Esto garantiza que la aplicación canónica $\iota: M \times N \to M \otimes_R N$ dada por $(m, n) \mapsto m \otimes n$ sea efectivamente $R$-bilineal.
+
+    Para comprobar la propiedad universal, sea $P$ un $R$-módulo y $\phi: M \times N \to P$ una aplicación $R$-bilineal. Por la propiedad universal del módulo libre $F(M \times N)$, existe un único homomorfismo de $R$-módulos $\Psi: F(M \times N) \to P$ tal que $\Psi([(m, n)]) = \phi(m, n)$. Evaluando $\Psi$ en los generadores de $H$:
+    \begin{align*}
+        \Psi\big([(rm + m', n)] - r \cdot [(m, n)] - [(m', n)]\big) &= \phi(rm + m', n) - r\phi(m, n) - \phi(m', n) = 0, \\
+        \Psi\big([(m, rn + n')] - r \cdot [(m, n)] - [(m, n')]\big) &= \phi(m, rn + n') - r\phi(m, n) - \phi(m, n') = 0,
+    \end{align*}
+    debido a que $\phi$ es $R$-bilineal. Luego $H \subseteq \ker(\Psi)$, y por la propiedad universal del cuociente existe un único homomorfismo de $R$-módulos $\psi: M \otimes_R N \to P$ tal que $\Psi = \psi \circ \pi$, donde $\pi: F(M \times N) \to M \otimes_R N$ es la proyección canónica. En particular,
+    \begin{align*}
+        \psi(\iota(m, n)) = \psi(m \otimes n) = \Psi([(m, n)]) = \phi(m, n),
+    \end{align*}
+    probando que $\phi = \psi \circ \iota$. La unicidad de $\psi$ queda asegurada porque está completamente determinada por sus valores sobre los tensores puros $m \otimes n$.
+\end{proof}
+
+\begin{prop}(Reglas básicas de cálculo)
+    En todo producto tensorial $M \otimes_R N$ se cumple que $m \otimes 0 = 0 \otimes n = 0$ para todo $m \in M$ y $n \in N$.
+\end{prop}
+\begin{proof}
+    Basta notar que $m \otimes 0 = m \otimes (0 + 0) = m \otimes 0 + m \otimes 0$, de donde $m \otimes 0 = 0$ por cancelación en el grupo abeliano subyacente. Análogamente, $0 \otimes n = 0$.
+\end{proof}
+
+\begin{ejemplo}
+    El producto tensorial $\mathbb{Z}/2\mathbb{Z} \otimes_{\mathbb{Z}} \mathbb{Z}/3\mathbb{Z}$ es el $\mathbb{Z}$-módulo trivial $\{0\}$. En efecto, como $3a = a$ para todo $a \in \mathbb{Z}/2\mathbb{Z}$ y $3b = 0$ para todo $b \in \mathbb{Z}/3\mathbb{Z}$, cualquier tensor puro colapsa:
+    \begin{align*}
+        a \otimes b = (3a) \otimes b = 3(a \otimes b) = a \otimes (3b) = a \otimes 0 = 0.
+    \end{align*}
+    Esto muestra que el producto tensorial detecta incompatibilidades de torsión: no existen aplicaciones $\mathbb{Z}$-bilineales no triviales desde $\mathbb{Z}/2\mathbb{Z} \times \mathbb{Z}/3\mathbb{Z}$ hacia ningún grupo abeliano. En general, se tiene $\mathbb{Z}/m\mathbb{Z} \otimes_{\mathbb{Z}} \mathbb{Z}/n\mathbb{Z} \cong \mathbb{Z}/\gcd(m,n)\mathbb{Z}$.
+\end{ejemplo}
+
+\begin{prop}(Propiedades estructurales del producto tensorial)
+    Sean $M, M', N, N', L$ módulos sobre un anillo conmutativo unitario $R$. Se tienen los siguientes isomorfismos canónicos de $R$-módulos:
+    \begin{enumerate}
+        \item \textbf{Conmutatividad:} $M \otimes_R N \cong N \otimes_R M$, dado por $m \otimes n \mapsto n \otimes m$.
+        \item \textbf{Asociatividad:} $(M \otimes_R N) \otimes_R L \cong M \otimes_R (N \otimes_R L)$, dado por $(m \otimes n) \otimes l \mapsto m \otimes (n \otimes l)$.
+        \item \textbf{Distributividad sobre sumas directas:} $(M \oplus M') \otimes_R N \cong (M \otimes_R N) \oplus (M' \otimes_R N)$, dado por $(m, m') \otimes n \mapsto (m \otimes n, m' \otimes n)$.
+        \item \textbf{Neutro:} $R \otimes_R M \cong M$, dado por $r \otimes m \mapsto rm$.
+    \end{enumerate}
+\end{prop}
+
+\begin{ejemplo}(Producto tensorial de módulos libres y espacios vectoriales)
+    Aplicando reiteradamente la distributividad sobre sumas directas y el isomorfismo $R \otimes_R R \cong R$, el producto tensorial de dos módulos libres de rangos finitos $n$ y $m$ resulta ser un módulo libre de rango $nm$:
+    \begin{align*}
+        R^n \otimes_R R^m \cong R^{nm}.
+    \end{align*}
+    En particular, si $V$ y $W$ son $K$-espacios vectoriales de dimensión finita con bases $\{e_1, \dots, e_n\}$ y $\{f_1, \dots, f_m\}$ respectivamente, entonces $\dim_K(V \otimes_K W) = nm$ y una base explícita está dada por los tensores puros
+    \begin{align*}
+        \{e_i \otimes f_j \mid 1 \leq i \leq n, \; 1 \leq j \leq m\}.
+    \end{align*}
+\end{ejemplo}
+
+\subsection{Aplicaciones multilineales y potencias tensoriales}
+
+Hasta ahora hemos dado sentido al ``producto''  entre elementos de dos $R$-módulos mediante la construcción de $M \otimes_R N$ y su propiedad universal respecto a las aplicaciones bilineales. Sin embargo, tanto en el álgebra lineal (por ejemplo, al estudiar el determinante) como en la geometría y la física, surgen de manera natural operaciones que dependen linealmente de tres, cuatro o un número arbitrario $k$ de variables.
+
+En esta sección generalizaremos el producto tensorial para involucrar $k$ factores, lo que nos permitirá definir las \emph{potencias tensoriales} $M^{\otimes k}$ de un mismo módulo. Además, estudiaremos cómo se comportan los homomorfismos frente al producto tensorial e introduciremos la noción de suma directa infinita; estas herramientas serán el ingrediente clave para reunir todas las potencias tensoriales en una única estructura multiplicativa: el \emph{álgebra tensorial}.
+
+\begin{definicion}
+    Sean $M_1, \dots, M_k$ y $L$ módulos sobre un anillo conmutativo y unitario $R$. Una aplicación $\varphi: M_1 \times \dots \times M_k \to L$ se dice \emph{$R$-multilineal} (o \emph{$k$-lineal}) si es $R$-lineal en cada variable cuando se mantienen fijas las demás; es decir, para cada $1 \leq i \leq k$, para todo $m_j \in M_j$ ($j \neq i$), para todo $m_i, m'_i \in M_i$ y todo $r \in R$, se cumple que
+    \begin{align*}
+        \varphi(m_1, \dots, r m_i + m'_i, \dots, m_k) = r\varphi(m_1, \dots, m_i, \dots, m_k) + \varphi(m_1, \dots, m'_i, \dots, m_k).
+    \end{align*}
+\end{definicion}
+
+De manera completamente análoga al caso bilineal, podemos caracterizar el producto tensorial de $k$ módulos mediante una propiedad universal que factoriza aplicaciones $k$-lineales a través de homomorfismos de $R$-módulos.
+
+\begin{teo}
+    Sean $M_1, \dots, M_k$ módulos sobre $R$. Existe un $R$-módulo, único salvo isomorfismo canónico y denotado por $M_1 \otimes_R \dots \otimes_R M_k$, equipado con una aplicación $R$-multilineal 
+\begin{align*}
+  \iota: M_1 \times \dots \times M_k \to M_1 \otimes_R \dots \otimes_R M_k,
+\end{align*}
+    tal que para todo $R$-módulo $P$ y toda aplicación $R$-multilineal $\phi: M_1 \times \dots \times M_k \to P$, existe un único homomorfismo de $R$-módulos $\psi: M_1 \otimes_R \dots \otimes_R M_k \to P$ que hace conmutar el siguiente diagrama:
+\[\begin{tikzcd}
+	M_1 \times \dots \times M_k && M_1 \otimes_R \dots \otimes_R M_k \\
+	\\
+	&& P
+	\arrow["\iota", from=1-1, to=1-3]
+	\arrow["\phi"', from=1-1, to=3-3]
+	\arrow["{\exists! \psi}", dashed, from=1-3, to=3-3]
+\end{tikzcd}\]
+\end{teo}
+
+\begin{proof}
+    La existencia y unicidad se demuestran por inducción sobre $k \geq 2$, siendo el caso base $k=2$ el producto tensorial ya construido. Gracias a la propiedad asociativa del producto tensorial, los módulos
+    \begin{align*}
+        (M_1 \otimes_R \dots \otimes_R M_{k-1}) \otimes_R M_k \quad \text{y} \quad M_1 \otimes_R (M_2 \otimes_R \dots \otimes_R M_k)
+    \end{align*}
+    son canónicamente isomorfos. Esto nos permite omitir los paréntesis sin ambigüedad y denotar por $m_1 \otimes \dots \otimes m_k := \iota(m_1, \dots, m_k)$ a los \emph{tensores puros} que generan al módulo.
+\end{proof}
+
+Un caso particular fundamental ocurre cuando todos los factores coinciden con un mismo módulo $M$.
+
+\begin{definicion}(Potencias tensoriales)
+    Sea $M$ un $R$-módulo y $k \in \mathbb{N}_0$. Definimos la \emph{$k$-ésima potencia tensorial} de $M$, denotada por $M^{\otimes k}$, de la siguiente manera:
+    \begin{itemize}
+        \item $M^{\otimes 0} := R$,
+        \item $M^{\otimes 1} := M$,
+        \item $M^{\otimes k} := \underbrace{M \otimes_R \dots \otimes_R M}_{k \text{ veces}}$ para $k \geq 2$.
+    \end{itemize}
+\end{definicion}
+
+Observemos que para todo $p, q \geq 0$ existe un isomorfismo canónico de $R$-módulos
+\begin{align*}
+    \mu_{p,q}: M^{\otimes p} \otimes_R M^{\otimes q} \xrightarrow{\;\sim\;} M^{\otimes (p+q)}
+\end{align*}
+que, sobre tensores puros, actúa simplemente por concatenación:
+\begin{align*}
+    (m_1 \otimes \dots \otimes m_p) \otimes (n_1 \otimes \dots \otimes n_q) \longmapsto m_1 \otimes \dots \otimes m_p \otimes n_1 \otimes \dots \otimes n_q
+\end{align*}
+(cuando $p=0$ o $q=0$, corresponde al isomorfismo de neutro $R \otimes_R M^{\otimes q} \cong M^{\otimes q}$). Este producto de concatenación es $R$-bilineal y asociativo.
+
+A continuación, veamos cómo se comporta el producto tensorial respecto a los homomorfismos entre módulos, propiedad conocida como \emph{funtorialidad}.
+\newpage
+\begin{prop}(Producto tensorial de homomorfismos)
+    Sean $\phi: M \to M'$ y $\psi: N \to N'$ dos homomorfismos de $R$-módulos.
+    \begin{enumerate}
+        \item Existe un único homomorfismo de $R$-módulos $\phi \otimes \psi: M \otimes_R N \to M' \otimes_R N'$ tal que
+        \begin{align*}
+            (\phi \otimes \psi)(m \otimes n) = \phi(m) \otimes \psi(n), \quad \forall m \in M, \; \forall n \in N.
+        \end{align*}
+        \item Si además tenemos homomorfismos $\lambda: M' \to M''$ y $\mu: N' \to N''$, entonces se cumple que
+        \begin{align*}
+            (\lambda \otimes \mu) \circ (\phi \otimes \psi) = (\lambda \circ \phi) \otimes (\mu \circ \psi).
+        \end{align*}
+    \end{enumerate}
+\end{prop}
+
+\begin{proof}
+    \begin{enumerate}
+        \item Consideremos la aplicación $\Xi: M \times N \to M' \otimes_R N'$ definida por $\Xi(m, n) = \phi(m) \otimes \psi(n)$. Como $\phi$ y $\psi$ son $R$-lineales y el tensor es $R$-bilineal, para todo $m, m' \in M$, $n \in N$ y $r \in R$ se tiene
+        \begin{align*}
+            \Xi(rm + m', n) &= \phi(rm + m') \otimes \psi(n) = \big(r\phi(m) + \phi(m')\big) \otimes \psi(n) \\
+            &= r\big(\phi(m) \otimes \psi(n)\big) + \phi(m') \otimes \psi(n) = r\Xi(m,n) + \Xi(m',n),
+        \end{align*}
+        y análogamente en la segunda coordenada. Por la propiedad universal del producto tensorial, existe un único homomorfismo $\phi \otimes \psi: M \otimes_R N \to M' \otimes_R N'$ tal que $(\phi \otimes \psi)(m \otimes n) = \phi(m) \otimes \psi(n)$.
+
+        \item Basta verificar la igualdad sobre los tensores puros, pues estos generan a $M \otimes_R N$:
+        \begin{align*}
+            \big[(\lambda \otimes \mu) \circ (\phi \otimes \psi)\big](m \otimes n) &= (\lambda \otimes \mu)\big(\phi(m) \otimes \psi(n)\big) \\
+            &= \lambda(\phi(m)) \otimes \mu(\psi(n)) \\
+            &= \big[(\lambda \circ \phi) \otimes (\mu \circ \psi)\big](m \otimes n). \qedhere
+        \end{align*}
+    \end{enumerate}
+\end{proof}
+
+\begin{ejemplo}
+    Si $V$ es un $K$-espacio vectorial de dimensión finita con base $\{e_1, \dots, e_n\}$ y $T: V \to V$ es un operador lineal representado por la matriz $A = (a_{ij})$, entonces 
+\begin{align*}
+  T \otimes T: V \otimes_K V \to V \otimes_K V
+\end{align*}
+    es un operador lineal cuya matriz en la base $\{e_i \otimes e_j\}$ corresponde al \emph{producto de Kronecker} $A \otimes A$. De forma iterada, todo endomorfismo $\phi: M \to M$ induce un endomorfismo $\phi^{\otimes k} := \phi \otimes \dots \otimes \phi$ en $M^{\otimes k}$ (con $\phi^{\otimes 0} := \mathrm{id}_R$).
+\end{ejemplo}
+
+Finalmente, como queremos reunir todas las potencias tensoriales $M^{\otimes k}$ ($k \geq 0$) en un solo objeto algebraico, necesitamos precisar cómo sumar una familia infinita de módulos.
+
+\begin{definicion}(Producto directo y suma directa)
+    Sea $\{N_i\}_{i \in I}$ una familia arbitraria de $R$-módulos indexada por un conjunto $I$.
+    \begin{itemize}
+        \item El \emph{producto directo} $\prod_{i \in I} N_i$ es el $R$-módulo formado por todas las familias $(x_i)_{i \in I}$ con $x_i \in N_i$, equipado con la suma y la acción de $R$ definidas componente a componente.
+        \item La \emph{suma directa} (externa) $\bigoplus_{i \in I} N_i$ es el $R$-submódulo de $\prod_{i \in I} N_i$ formado por aquellas familias $(x_i)_{i \in I}$ tales que $x_i = 0$ para todo $i \in I$, excepto a lo más una cantidad finita de índices.
+    \end{itemize}
+\end{definicion}
+
+Cuando el conjunto de índices es $I = \mathbb{N}_0$, un elemento de $\bigoplus_{k=0}^\infty N_k$ es una sucesión $(t_0, t_1, t_2, \dots)$ con $t_k \in N_k$ donde existe algún $d \in \mathbb{N}_0$ tal que $t_k = 0$ para todo $k > d$. Identificando cada elemento $t_k \in N_k$ con la sucesión que tiene $t_k$ en la posición $k$ y ceros en las demás, todo elemento de $\bigoplus_{k=0}^\infty N_k$ se escribe de manera única como una suma finita
+\begin{align*}
+    t_0 + t_1 + \dots + t_d, \quad \text{con } t_k \in N_k.
+\end{align*}
+Esta es exactamente la misma idea que distingue a los polinomios $R[x]$ (sumas finitas) de las series formales de potencias $R[[x]]$ (sumas infinitas arbitrarias), y nos deja listos para construir el álgebra tensorial $T(M)$.
+
+
+\newpage
+\section{Álgebras tensoriales, dualidad y álgebra exterior}
+
+En la sección anterior construimos el producto tensorial de módulos y definimos las potencias tensoriales $M^{\otimes k}$ junto con la suma directa infinita. Sin embargo, hasta ahora cada potencia $M^{\otimes k}$ vive por separado como un $R$-módulo. En este capítulo reuniremos todas estas potencias en una única estructura algebraica donde los tensores de distintos órdenes puedan sumarse y multiplicarse entre sí: el \emph{álgebra tensorial} $T(M)$.
+
+A partir de esta estructura libre y universal, especializaremos el estudio a espacios vectoriales para introducir la dualidad, los tensores mixtos de rango $(r,s)$, el tensor métrico y finalmente el \emph{álgebra exterior} $\Lambda(V)$, herramientas indispensables para formular de manera covariante el electromagnetismo y la geometría del espaciotiempo.
+
+\subsection{$R$-álgebras y el álgebra tensorial $T(M)$}
+
+Para dotar de una multiplicación interna al conjunto de todos los tensores sobre un módulo $M$, debemos recordar primero qué significa combinar una estructura de $R$-módulo con una estructura de anillo compatible.
+
+\begin{definicion}($R$-álgebra).
+    Sea $R$ un anillo conmutativo y unitario. Una \emph{$R$-álgebra} (asociativa y unitaria) es un $R$-módulo $A$ equipado con una aplicación $R$-bilineal
+    \begin{align*}
+        \mu: A \times A \longrightarrow A, \quad (a, b) \longmapsto a \cdot b,
+    \end{align*}
+    llamada \emph{multiplicación}, tal que $(A, +, \cdot)$ es un anillo unitario (es decir, la multiplicación es asociativa y posee un elemento neutro $1_A \in A$). Si además $a \cdot b = b \cdot a$ para todo $a, b \in A$, decimos que $A$ es una \emph{$R$-álgebra conmutativa}.
+\end{definicion}
+
+En otras palabras, una $R$-álgebra es un anillo unitario que además es un $R$-módulo, donde los escalares de $R$ conmutan con todos los elementos del anillo:
+\begin{align*}
+    r(a \cdot b) = (ra) \cdot b = a \cdot (rb), \quad \forall r \in R, \; \forall a, b \in A.
+\end{align*}
+Un \emph{homomorfismo de $R$-álgebras} $f: A \to B$ es una función que es simultáneamente un homomorfismo de $R$-módulos y un homomorfismo de anillos unitarios (con $f(1_A) = 1_B$).
+
+\begin{ejemplo}
+    El anillo de polinomios $R[x]$ es una $R$-álgebra conmutativa, y el anillo de matrices cuadradas $\mathcal{M}_n(R)$ es una $R$-álgebra no conmutativa (si $n \geq 2$). En ambos casos, la acción de $r \in R$ coincide con multiplicar por $r \cdot 1_A$.
+\end{ejemplo}
+
+Muchas álgebras relevantes se descomponen en ``piezas homógeneas''  indexadas por grados enteros no negativos, de modo que al multiplicar elementos de grado $p$ y grado $q$ se obtiene un elemento de grado $p+q$.
+
+\begin{definicion}($R$-álgebra graduada).
+    Una $R$-álgebra $A$ se dice \emph{$\mathbb{N}_0$-graduada} (o simplemente \emph{graduada}) si admite una descomposición como suma directa de $R$-submódulos
+    \begin{align*}
+        A = \bigoplus_{k=0}^{\infty} A_k
+    \end{align*}
+    tal que $1_A \in A_0$ y $A_p \cdot A_q \subseteq A_{p+q}$ para todos $p, q \geq 0$. Los elementos de $A_k$ se llaman \emph{elementos homogéneos de grado $k$}.
+\end{definicion}
+
+Ahora tenemos todos los ingredientes para construir la estructura algebraica central de esta sección.
+
+\begin{definicion}(Álgebra tensorial).
+    Sea $M$ un $R$-módulo. Definimos el \emph{álgebra tensorial} de $M$, denotada por $T(M)$, como el $R$-módulo suma directa de todas sus potencias tensoriales:
+    \begin{align*}
+        T(M) := \bigoplus_{k=0}^{\infty} M^{\otimes k} = R \oplus M \oplus (M \otimes_R M) \oplus (M \otimes_R M \otimes_R M) \oplus \cdots
+    \end{align*}
+\end{definicion}
+
+Todo elemento $t \in T(M)$ se escribe de manera única como una suma finita $t = t_0 + t_1 + \dots + t_d$ con $t_k \in M^{\otimes k}$. Para convertir a $T(M)$ en una $R$-álgebra graduada, definimos el producto entre dos elementos homogéneos $t_p \in M^{\otimes p}$ y $s_q \in M^{\otimes q}$ mediante el isomorfismo de concatenación $\mu_{p,q}: M^{\otimes p} \otimes_R M^{\otimes q} \to M^{\otimes (p+q)}$ introducido en la sección anterior:
+\begin{align*}
+    (m_1 \otimes \dots \otimes m_p) \otimes (n_1 \otimes \dots \otimes n_q) := m_1 \otimes \dots \otimes m_p \otimes n_1 \otimes \dots \otimes n_q \in M^{\otimes (p+q)},
+\end{align*}
+y extendemos esta multiplicación a todo $T(M)$ por $R$-bilinealidad:
+\begin{align*}
+    \left(\sum_{p=0}^d t_p\right) \otimes \left(\sum_{q=0}^e s_q\right) := \sum_{k=0}^{d+e} \left(\sum_{p+q=k} t_p \otimes s_q\right).
+\end{align*}
+
+\begin{prop}
+    Equipado con la suma de la suma directa y la multiplicación por concatenación
+    $\otimes$, $T(M)$ es una $R$-álgebra asociativa, unitaria (con unidad $1_{T(M)} = 1_R \in M^{\otimes 0}$) y $\mathbb{N}_0$-graduada. 
+    Además, si $M$ posee al menos dos elementos linealmente independientes, $T(M)$ es \emph{no conmutativa}.
+\end{prop}
+
+\begin{proof}
+    La asociatividad de la multiplicación en $T(M)$ es consecuencia directa de la asociatividad del producto tensorial sobre componentes homogéneas, pues para tensores puros se tiene
+
+\begin{align*}
+        &\big((m_1 \otimes \dots \otimes m_p) \otimes (n_1 \otimes \dots \otimes n_q)\big) \otimes (l_1 \otimes \dots \otimes l_r) \\
+        &\qquad = m_1 \otimes \dots \otimes m_p \otimes n_1 \otimes \dots \otimes n_q \otimes l_1 \otimes \dots \otimes l_r,
+\end{align*}
+    lo cual coincide con asociar los dos últimos factores primero. Además, se verifican las demás propiedades estructurales:
+    \begin{itemize}
+        \item \emph{Distributividad y bilinealidad:} provienen directamente de la $R$-bilinealidad de cada aplicación $\mu_{p,q}$.
+        \item \emph{Neutro multiplicativo:} el elemento $1_R \in R = M^{\otimes 0}$ actúa como unidad, pues $1_R \otimes t_q = 1_R t_q = t_q$ y $t_p \otimes 1_R = t_p$.
+        \item \emph{Graduación y no conmutatividad:} por construcción se cumple $M^{\otimes p} \otimes M^{\otimes q} \subseteq M^{\otimes (p+q)}$, y el producto no conmuta porque, en general, $m_1 \otimes m_2 \neq m_2 \otimes m_1$ en $M^{\otimes 2}$. \qedhere
+    \end{itemize}
+
+\end{proof}
+
+Al igual que el producto tensorial de dos módulos, el álgebra tensorial $T(M)$ se caracteriza por una propiedad universal
+fundamental: es el \emph{álgebra asociativa libre} generada por el módulo $M$.\\
+Esto significa que cualquier aplicación $R$-lineal que envíe $M$ hacia una $R$-álgebra $A$ se extiende de forma única 
+a un morfismo de álgebras desde $T(M)$, reemplazando los tensores $\otimes$ por el producto interno de $A$.
+
+\begin{teo}(Propiedad universal del álgebra tensorial).
+    Sea $M$ un $R$-módulo e $\iota: M \hookrightarrow T(M)$ la inclusión canónica 
+    en la componente homogénea de grado $1$ ($m \mapsto m \in M^{\otimes 1}$). 
+
+    Para toda $R$-álgebra $A$ y todo homomorfismo de $R$-módulos $\phi: M \to A$, existe un único homomorfismo 
+    de $R$-álgebras $\psi: T(M) \to A$ tal que $\phi = \psi \circ \iota$, haciendo conmutar el siguiente diagrama:
+\[\begin{tikzcd}
+	M && T(M) \\
+	\\
+	&& A
+	\arrow["\iota", hook, from=1-1, to=1-3]
+	\arrow["\phi"', from=1-1, to=3-3]
+	\arrow["{\exists! \psi}", dashed, from=1-3, to=3-3]
+\end{tikzcd}\]
+\end{teo}
+
+
+\begin{proof}
+    Para construir $\psi: T(M) \to A$, basta definirla sobre cada componente homogénea $M^{\otimes k}$ y extender por aditividad a la suma directa.
+    \begin{itemize}
+        \item Para $k = 0$, como $\psi$ debe ser homomorfismo de $R$-álgebras unitarias, definimos $\psi_0: R \to A$ mediante $\psi_0(r) := r \cdot 1_A$.
+        \item Para $k = 1$, definimos $\psi_1 := \phi: M \to A$.
+        \item Para $k \geq 2$, la aplicación $M \times \dots \times M \to A$ dada por $(m_1, \dots, m_k) \mapsto \phi(m_1) \cdot \phi(m_2) \cdots \phi(m_k)$ es $R$-multilineal (pues $\phi$ es $R$-lineal y la multiplicación en $A$ es $R$-bilineal y asociativa). Por la propiedad universal del producto tensorial múltiple, existe un único homomorfismo de $R$-módulos $\psi_k: M^{\otimes k} \to A$ tal que
+        \begin{align*}
+            \psi_k(m_1 \otimes \dots \otimes m_k) = \phi(m_1) \cdots \phi(m_k).
+        \end{align*}
+    \end{itemize}
+    Reuniendo todos estos morfismos, definimos $\psi: T(M) \to A$ como $\psi\big(\sum_{k=0}^d t_k\big) := \sum_{k=0}^d \psi_k(t_k)$. Por construcción, $\psi$ es $R$-lineal, cumple $\psi(1_R) = 1_A$ y satisface $\psi(\iota(m)) = \psi_1(m) = \phi(m)$.
+
+    Para verificar que respeta el producto, basta comprobarlo en tensores puros homogéneos:
+    \begin{align*}
+        \psi\big((m_1 \otimes \dots \otimes m_p) \otimes (n_1 \otimes \dots \otimes n_q)\big) &= \psi_{p+q}(m_1 \otimes \dots \otimes m_p \otimes n_1 \otimes \dots \otimes n_q) \\
+        &= \phi(m_1)\cdots\phi(m_p)\phi(n_1)\cdots\phi(n_q) \\
+        &= \psi_p(m_1 \otimes \dots \otimes m_p) \cdot \psi_q(n_1 \otimes \dots \otimes n_q).
+    \end{align*}
+    Por bilinealidad, $\psi(t \otimes s) = \psi(t) \cdot \psi(s)$ para todo $t, s \in T(M)$, por lo que $\psi$ es un homomorfismo de $R$-álgebras.
+
+    Finalmente, para la unicidad, sea $\psi': T(M) \to A$ otro homomorfismo de $R$-álgebras que extienda a $\phi$. Como debe cumplir $\psi'(1_R) = 1_A$, $\psi'(m) = \phi(m)$ y respetar productos, sobre cada tensor puro se tiene
+    \begin{align*}
+        \psi'(m_1 \otimes \dots \otimes m_k) = \phi(m_1) \cdots \phi(m_k) = \psi(m_1 \otimes \dots \otimes m_k), \quad \forall k \geq 0.
+    \end{align*}
+    Dado que los tensores puros generan a $T(M)$, concluimos que $\psi' = \psi$. \qedhere
+
+\end{proof}
+
+\begin{ejemplo}(Relación con polinomios no conmutativos).
+    Sea $V$ un $K$-espacio vectorial de dimensión $n$ con base $\{e_1, \dots, e_n\}$. Los elementos de $T(V)$ corresponden a combinaciones $K$-lineales finitas de palabras formadas con los vectores de la base, donde el orden importa ($e_1 \otimes e_2 \neq e_2 \otimes e_1$). 
+
+    Esta propiedad establece un isomorfismo canónico de $K$-álgebras entre $T(V)$ y el \emph{álgebra de polinomios no conmutativos} en $n$ indeterminadas:
+    \begin{align*}
+        T(V) &\xrightarrow{\;\sim\;} K\langle x_1, \dots, x_n \rangle \\
+        e_{i_1} \otimes e_{i_2} \otimes \dots \otimes e_{i_k} &\longmapsto x_{i_1} x_{i_2} \cdots x_{i_k}.
+    \end{align*}
+    En particular:
+    \begin{itemize}
+        \item Si $\dim_K(V) \geq 2$, el producto no conmuta (correspondiendo a $x_1 x_2 \neq x_2 x_1$).
+        \item Si $\dim_K(V) = 1$ con base $\{e_1\}$, no hay distinción de orden entre factores y se recupera el anillo usual de polinomios: $T(K) \cong K[x]$.
+    \end{itemize}
+\end{ejemplo}
+
+
+\begin{ejemplo}(Cálculo explícito en $T(\mathbb{R}^2)$).
+    Consideremos el $\mathbb{R}$-espacio vectorial $V = \mathbb{R}^2$ con su base canónica $\{e_1, e_2\}$, donde $e_1 = (1,0)$ y $e_2 = (0,1)$. El álgebra tensorial asociada es
+    \begin{align*}
+        T(\mathbb{R}^2) = \mathbb{R} \oplus \mathbb{R}^2 \oplus (\mathbb{R}^2 \otimes_{\mathbb{R}} \mathbb{R}^2) \oplus (\mathbb{R}^2 \otimes_{\mathbb{R}} \mathbb{R}^2 \otimes_{\mathbb{R}} \mathbb{R}^2) \oplus \cdots
+    \end{align*}
+\end{ejemplo}
+    En cada grado $k$, el espacio homogéneo $(\mathbb{R}^2)^{\otimes k}$ tiene dimensión $2^k$:
+    \begin{itemize}
+        \item En grado $0$: $(\mathbb{R}^2)^{\otimes 0} = \mathbb{R}$ (escalares).
+        \item En grado $1$: $(\mathbb{R}^2)^{\otimes 1} = \mathbb{R}^2$, con base $\{e_1, e_2\}$.
+        \item En grado $2$: $(\mathbb{R}^2)^{\otimes 2}$, de dimensión $4$, con base $\{e_1 \otimes e_1, \; e_1 \otimes e_2, \; e_2 \otimes e_1, \; e_2 \otimes e_2\}$.
+        \item En grado $3$: $(\mathbb{R}^2)^{\otimes 3}$, de dimensión $8$, con base $\{e_i \otimes e_j \otimes e_l \mid i, j, l \in \{1,2\}\}$.
+    \end{itemize}
+
+    Consideremos ahora dos tensores inhomogéneos $A, B \in T(\mathbb{R}^2)$ dados por
+    \begin{align*}
+        A = 3 + 2e_1 - e_2 \quad \text{y} \quad B = e_2 + 4(e_1 \otimes e_2),
+    \end{align*}
+    donde $A$ combina componentes de grado $0$ y grado $1$, mientras que $B$ combina componentes de grado $1$ y grado $2$.
+    \begin{enumerate}
+        \item \emph{Suma:} Se realiza agrupando componentes del mismo grado:
+        \begin{align*}
+            A + B = 3 + (2e_1 - e_2 + e_2) + 4(e_1 \otimes e_2) = 3 + 2e_1 + 4(e_1 \otimes e_2).
+        \end{align*}
+        \item \emph{Producto $A \otimes B$:} Se distribuye término a término respetando estrictamente el orden de concatenación:
+        \begin{align*}
+            A \otimes B &= (3 + 2e_1 - e_2) \otimes \big(e_2 + 4(e_1 \otimes e_2)\big) \\
+            &= 3 \otimes e_2 + 12(1 \otimes e_1 \otimes e_2) + 2(e_1 \otimes e_2) + 8(e_1 \otimes e_1 \otimes e_2) \\
+            &\quad - (e_2 \otimes e_2) - 4(e_2 \otimes e_1 \otimes e_2) \\
+            &= 3e_2 + 14(e_1 \otimes e_2) - (e_2 \otimes e_2) + 8(e_1 \otimes e_1 \otimes e_2) - 4(e_2 \otimes e_1 \otimes e_2).
+        \end{align*}
+        \item \emph{No conmutatividad ($B \otimes A \neq A \otimes B$):} Si calculamos el producto en el orden inverso, obtenemos
+        \begin{align*}
+            B \otimes A &= \big(e_2 + 4(e_1 \otimes e_2)\big) \otimes (3 + 2e_1 - e_2) \\
+            &= 3e_2 + 2(e_2 \otimes e_1) - (e_2 \otimes e_2) + 12(e_1 \otimes e_2) + 8(e_1 \otimes e_2 \otimes e_1) - 4(e_1 \otimes e_2 \otimes e_2).
+        \end{align*}
+    \end{enumerate}
+    Comparando ambos resultados en grado $2$, notamos que $A \otimes B$ contiene el término $14(e_1 \otimes e_2)$, mientras que $B \otimes A$ contiene $12(e_1 \otimes e_2) + 2(e_2 \otimes e_1)$. Como $e_1 \otimes e_2$ y $e_2 \otimes e_1$ son elementos distintos de la base de $(\mathbb{R}^2)^{\otimes 2}$, confirmamos explícitamente que $A \otimes B \neq B \otimes A$.
+
+
+\subsection{Dualidad y tensores mixtos $T^r_s(V)$}
+
+Hasta aquí hemos construido el álgebra tensorial $T(M)$ a partir de un único módulo $M$. Sin embargo, en la geometría diferencial y en la física (como en el electromagnetismo y la relatividad), los objetos tensoriales más relevantes combinan vectores de un espacio vectorial $V$ con formas lineales pertenecientes a su \emph{espacio dual} $V^*$. De aquí en adelante, salvo que se indique lo contrario, trabajaremos con espacios vectoriales $V$ de dimensión finita $n$ sobre un cuerpo $K$ (típicamente $K = \mathbb{R}$).
+\newpage
+\begin{definicion}(Espacio dual y base dual).
+    Sea $V$ un $K$-espacio vectorial. Definimos el \emph{espacio dual} de $V$, denotado por $V^*$, como el $K$-espacio vectorial de todos los funcionales lineales sobre $V$:
+    \begin{align*}
+        V^* := \mathrm{Hom}_K(V, K) = \{\omega: V \to K \mid \omega \text{ es } K\text{-lineal}\}.
+    \end{align*}
+    Si $\mathcal{B} = \{e_1, \dots, e_n\}$ es una base de $V$, la \emph{base dual} $\mathcal{B}^* = \{\varepsilon^1, \dots, \varepsilon^n\}$ de $V^*$ es la única base definida por las relaciones de dualidad:
+    \begin{align*}
+        \varepsilon^i(e_j) = \delta^i_j := \begin{cases} 1 & \text{si } i = j, \\ 0 & \text{si } i \neq j, \end{cases}
+    \end{align*}
+    para todos $1 \leq i, j \leq n$.
+\end{definicion}
+
+A partir de esta dualidad fijamos la convención estándar de índices:
+\begin{itemize}
+    \item Los elementos $v \in V$ se denominan \emph{vectores} (o vectores contravariantes) y sus componentes respecto a $\mathcal{B}$ llevan índices arriba: $v = \sum_{i=1}^n v^i e_i$, con $v^i = \varepsilon^i(v)$.
+    \item Los elementos $\omega \in V^*$ se denominan \emph{covectores} (o $1$-formas) y sus componentes respecto a $\mathcal{B}^*$ llevan índices abajo: $\omega = \sum_{j=1}^n \omega_j \varepsilon^j$, con $\omega_j = \omega(e_j)$.
+\end{itemize}
+
+Además, como $\dim_K(V) < \infty$, existe un isomorfismo canónico (independiente de la base elegida) entre $V$ y su bidual $V^{**} = (V^*)^*$:
+\begin{align*}
+    \Phi: V \xrightarrow{\;\sim\;} V^{**}, \quad v \longmapsto \mathrm{ev}_v, \quad \text{donde } \mathrm{ev}_v(\omega) := \omega(v) \;\; \forall \omega \in V^*.
+\end{align*}
+Esto permite tratar vectores y covectores de forma simétrica: así como $\omega \in V^*$ actúa linealmente sobre $v \in V$, todo vector $v \in V$ actúa linealmente sobre $\omega \in V^*$ mediante $v(\omega) := \omega(v)$.
+
+\begin{definicion}(Espacio de tensores de tipo $(r,s)$).
+    Sea $V$ un $K$-espacio vectorial de dimensión finita y sean $r, s \in \mathbb{N}_0$. Definimos el espacio de \emph{tensores mixtos de tipo $(r,s)$} (o $r$ veces contravariantes y $s$ veces covariantes) sobre $V$ como el producto tensorial
+    \begin{align*}
+        T^r_s(V) := V^{\otimes r} \otimes_K (V^*)^{\otimes s} = \underbrace{V \otimes_K \dots \otimes_K V}_{r \text{ veces}} \otimes_K \underbrace{V^* \otimes_K \dots \otimes_K V^*}_{s \text{ veces}},
+    \end{align*}
+    con las convenciones $T^0_0(V) := K$, $T^1_0(V) := V$ y $T^0_1(V) := V^*$. A la suma $r + s$ se le denomina el \emph{rango} (u orden) del tensor.
+\end{definicion}
+
+Si $\mathcal{B} = \{e_1, \dots, e_n\}$ es una base de $V$ y $\mathcal{B}^* = \{\varepsilon^1, \dots, \varepsilon^n\}$ es su base dual, entonces $\dim_K\big(T^r_s(V)\big) = n^{r+s}$ y una base explícita de $T^r_s(V)$ está dada por los tensores puros
+\begin{align*}
+    \big\{e_{i_1} \otimes \dots \otimes e_{i_r} \otimes \varepsilon^{j_1} \otimes \dots \otimes \varepsilon^{j_s} \;\big|\; 1 \leq i_1, \dots, i_r, j_1, \dots, j_s \leq n\big\}.
+\end{align*}
+Todo tensor $T \in T^r_s(V)$ se descompone de manera única en esta base. Adoptando el \emph{convenio de suma de Einstein} (todo índice repetido una vez arriba y una vez abajo en un mismo término implica sumatoria desde $1$ hasta $n$), escribimos simplemente:
+\begin{align*}
+    T = T^{i_1 \dots i_r}_{\phantom{i_1 \dots i_r} j_1 \dots j_s} \, e_{i_1} \otimes \dots \otimes e_{i_r} \otimes \varepsilon^{j_1} \otimes \dots \otimes \varepsilon^{j_s}.
+\end{align*}
+
+Una de las propiedades más útiles del producto tensorial en dimensión finita es que identifica los tensores de $T^r_s(V)$ con aplicaciones multilineales.
+
+\begin{teo}(Tensores como aplicaciones multilineales).
+    Sea $V$ un $K$-espacio vectorial de dimensión finita. Para todos $r, s \in \mathbb{N}_0$, existe un isomorfismo canónico de $K$-espacios vectoriales
+    \begin{align*}
+        \Psi: V^{\otimes r} \otimes_K (V^*)^{\otimes s} \xrightarrow{\;\sim\;} \mathrm{Mult}_K\big(\underbrace{V^* \times \dots \times V^*}_{r \text{ veces}} \times \underbrace{V \times \dots \times V}_{s \text{ veces}}, \; K\big)
+    \end{align*}
+    que envía cada tensor puro $v_1 \otimes \dots \otimes v_r \otimes \omega^1 \otimes \dots \otimes \omega^s$ a la aplicación multilineal definida por
+    \begin{align*}
+        (\alpha^1, \dots, \alpha^r, u_1, \dots, u_s) \longmapsto \alpha^1(v_1) \cdots \alpha^r(v_r) \, \omega^1(u_1) \cdots \omega^s(u_s).
+    \end{align*}
+\end{teo}
+
+\begin{proof}
+    Consideremos la aplicación que asocia a cada $(r+s)$-tupla \\$(v_1, \dots, v_r, \omega^1, \dots, \omega^s) \in V^r \times (V^*)^s$ la forma multilineal definida por el producto de evaluaciones del enunciado. Como la evaluación $(\alpha, v) \mapsto \alpha(v)$ es $K$-bilineal, dicha forma es $K$-multilineal en las $r+s$ variables. Por la propiedad universal del producto tensorial múltiple, existe un único homomorfismo $K$-lineal $\Psi: T^r_s(V) \to \mathrm{Mult}_K((V^*)^r \times V^s, K)$ que cumple la fórmula requerida.
+
+    Como ambos espacios tienen dimensión finita $n^{r+s}$ sobre $K$, bastará probar que $\Psi$ es inyectiva. Si un tensor $T \in \ker(\Psi)$ tiene componentes $T^{i_1 \dots i_r}_{\phantom{i_1 \dots i_r} j_1 \dots j_s}$, entonces evaluando $\Psi(T)$ en elementos de las bases dual y original obtenemos
+    \begin{align*}
+        0 = \Psi(T)(\varepsilon^{k_1}, \dots, \varepsilon^{k_r}, e_{l_1}, \dots, e_{l_s}) = T^{k_1 \dots k_r}_{\phantom{k_1 \dots k_r} l_1 \dots l_s}
+    \end{align*}
+    para todos los índices $k_1, \dots, k_r, l_1, \dots, l_s \in \{1, \dots, n\}$, pues $\varepsilon^k(e_i) = \delta^k_i$. Así $T = 0$ y $\Psi$ es un isomorfismo.
+\end{proof}
+
+\begin{ejemplo}(Operadores lineales como tensores de tipo $(1,1)$).
+    Tomando $r = 1$ y $s = 1$, el espacio $T^1_1(V) = V \otimes_K V^*$ es canónicamente isomorfo al espacio de endomorfismos $\mathrm{End}_K(V) = \mathrm{Hom}_K(V, V)$. Explícitamente, cada tensor puro $v \otimes \omega$ corresponde al operador lineal $L_{v \otimes \omega}: V \to V$ dado por
+    \begin{align*}
+        L_{v \otimes \omega}(u) := \omega(u) v, \quad \forall u \in V.
+    \end{align*}
+    En coordenadas, un tensor $T = T^i_{\phantom{i}j} \, e_i \otimes \varepsilon^j$ actúa sobre un vector $u = u^j e_j$ entregando $(Tu)^i = T^i_{\phantom{i}j} u^j$; es decir, los coeficientes $T^i_{\phantom{i}j}$ son las entradas de la matriz que representa al operador en la base $\mathcal{B}$.
+\end{ejemplo}
+
+Finalmente, veamos cómo cambian las coordenadas de un tensor al pasar de una base $\mathcal{B} = \{e_1, \dots, e_n\}$ a una nueva base $\tilde{\mathcal{B}} = \{\tilde{e}_1, \dots, \tilde{e}_n\}$ de $V$. Si los nuevos vectores de la base se expresan mediante una matriz invertible $A = (A^i_{\phantom{i}j})$ según
+\begin{align*}
+    \tilde{e}_j = A^i_{\phantom{i}j} e_i,
+\end{align*}
+y $B = A^{-1} = (B^j_{\phantom{j}i})$ es su matriz inversa (con $B^j_{\phantom{j}k} A^k_{\phantom{k}i} = \delta^j_i$), entonces la condición $\tilde{\varepsilon}^j(\tilde{e}_k) = \delta^j_k$ determina la transformación de la base dual:
+\begin{align*}
+    \tilde{\varepsilon}^j = B^j_{\phantom{j}i} \varepsilon^i.
+\end{align*}
+
+\begin{prop}(Ley de transformación de componentes tensoriales).
+    Bajo el cambio de base $\tilde{e}_j = A^i_{\phantom{i}j} e_i$ con matriz inversa $B = A^{-1}$, las componentes de un tensor $T \in T^r_s(V)$ en la nueva base $\tilde{\mathcal{B}}$ se relacionan con sus componentes en $\mathcal{B}$ mediante
+    \begin{align*}
+        \tilde{T}^{k_1 \dots k_r}_{\phantom{k_1 \dots k_r} l_1 \dots l_s} = B^{k_1}_{\phantom{k_1} i_1} \cdots B^{k_r}_{\phantom{k_r} i_r} A^{j_1}_{\phantom{j_1} l_1} \cdots A^{j_s}_{\phantom{j_s} l_s} \, T^{i_1 \dots i_r}_{\phantom{i_1 \dots i_r} j_1 \dots j_s}.
+    \end{align*}
+\end{prop}
+
+\begin{proof}
+    Evaluando $T$, visto como aplicación multilineal, sobre los elementos de $\tilde{\mathcal{B}}^*$ y $\tilde{\mathcal{B}}$ y usando la multilinealidad:
+    \begin{align*}
+        \tilde{T}^{k_1 \dots k_r}_{\phantom{k_1 \dots k_r} l_1 \dots l_s} &= T(\tilde{\varepsilon}^{k_1}, \dots, \tilde{\varepsilon}^{k_r}, \tilde{e}_{l_1}, \dots, \tilde{e}_{l_s}) \\
+        &= T\big(B^{k_1}_{\phantom{k_1} i_1} \varepsilon^{i_1}, \dots, B^{k_r}_{\phantom{k_r} i_r} \varepsilon^{i_r}, A^{j_1}_{\phantom{j_1} l_1} e_{j_1}, \dots, A^{j_s}_{\phantom{j_s} l_s} e_{j_s}\big) \\
+        &= B^{k_1}_{\phantom{k_1} i_1} \cdots B^{k_r}_{\phantom{k_r} i_r} A^{j_1}_{\phantom{j_1} l_1} \cdots A^{j_s}_{\phantom{j_s} l_s} \, T(\varepsilon^{i_1}, \dots, \varepsilon^{i_r}, e_{j_1}, \dots, e_{j_s}),
+    \end{align*}
+    obteniendo exactamente la expresión buscada.
+\end{proof}
+Al igual que reunimos todas las potencias $M^{\otimes k}$ para construir $T(M)$, podemos agrupar todos los espacios de tensores mixtos $T^r_s(V)$ en una única estructura algebraica donde convivan simultáneamente vectores, covectores, métricas y operadores.
+
+\begin{definicion}(Álgebra tensorial mixta).
+    Sea $V$ un $K$-espacio vectorial de dimensión finita. Definimos el \emph{álgebra tensorial mixta} de $V$, denotada por $\mathcal{T}(V)$, como la suma directa doble de todos los espacios de tensores mixtos:
+    \begin{align*}
+        \mathcal{T}(V) := \bigoplus_{r,s=0}^{\infty} T^r_s(V) = \bigoplus_{r,s=0}^{\infty} \big(V^{\otimes r} \otimes_K (V^*)^{\otimes s}\big).
+    \end{align*}
+\end{definicion}
+
+Para dotar a $\mathcal{T}(V)$ de una multiplicación interna asociativa (que la convierte en una $K$-álgebra $\mathbb{N}_0^2$-bigraduada), definimos el producto $\otimes: T^{r_1}_{s_1}(V) \times T^{r_2}_{s_2}(V) \to T^{r_1+r_2}_{s_1+s_2}(V)$ agrupando los factores de $V$ por la izquierda y los de $V^*$ por la derecha:
+\begin{align*}
+    (v_1 \otimes \dots \otimes v_{r_1} \otimes \alpha^1 \otimes \dots \otimes \alpha^{s_1}) \otimes (w_1 \otimes \dots \otimes w_{r_2} \otimes \beta^1 \otimes \dots \otimes \beta^{s_2}) \\
+    := (v_1 \otimes \dots \otimes v_{r_1} \otimes w_1 \otimes \dots \otimes w_{r_2}) \otimes (\alpha^1 \otimes \dots \otimes \alpha^{s_1} \otimes \beta^1 \otimes \dots \otimes \beta^{s_2}),
+\end{align*}
+extendiendo luego por $K$-bilinealidad a sumas finitas arbitrarias. En términos de coordenadas, multiplicar dos tensores mixtos consiste simplemente en multiplicar sus componentes:
+\begin{align*}
+    (T \otimes S)^{i_1 \dots i_{r_1+r_2}}_{\phantom{i_1 \dots i_{r_1+r_2}} j_1 \dots j_{s_1+s_2}} = T^{i_1 \dots i_{r_1}}_{\phantom{i_1 \dots i_{r_1}} j_1 \dots j_{s_1}} \, S^{i_{r_1+1} \dots i_{r_1+r_2}}_{\phantom{i_{r_1+1} \dots i_{r_1+r_2}} j_{s_1+1} \dots j_{s_1+s_2}}.
+\end{align*}
+
+\begin{ejemplo}(Multiplicación de tensores mixtos en coordenadas).
+    Sea $V$ un espacio vectorial con base $\{e_1, \dots, e_n\}$ y base dual $\{\varepsilon^1, \dots, \varepsilon^n\}$. Consideremos un vector $u = u^i e_i \in T^1_0(V)$ y un tensor covariante de rango $2$ dado por $g = g_{jk} \, \varepsilon^j \otimes \varepsilon^k \in T^0_2(V)$.
+
+    Su producto tensorial $u \otimes g$ pertenece al espacio $T^1_2(V)$ (rango $3$, una vez contravariante y dos veces covariante) y se escribe como:
+    \begin{align*}
+        u \otimes g = (u^i e_i) \otimes (g_{jk} \, \varepsilon^j \otimes \varepsilon^k) = u^i g_{jk} \, e_i \otimes \varepsilon^j \otimes \varepsilon^k.
+    \end{align*}
+    En particular, $\mathcal{T}(V)$ contiene como subálgebras tanto al álgebra contravariante $T(V) = \bigoplus_{r \geq 0} T^r_0(V)$ como al álgebra covariante $T(V^*) = \bigoplus_{s \geq 0} T^0_s(V)$.
+\end{ejemplo}
+\emph{Observación.} Desde el punto de vista estructural, la multiplicación definida en $\mathcal{T}(V)$ permite identificar al álgebra tensorial mixta con el producto tensorial de las álgebras contravariante y covariante:
+\begin{align*}
+    \mathcal{T}(V) \cong T(V) \otimes_K T(V^*).
+\end{align*}
+Esta estructura constituye el contenedor máximo habitual del cálculo tensorial en un punto fijo, pues encierra a todos los tensores de cualquier rango $(r,s)$ y es cerrada bajo sumas, productos tensoriales y contracciones. 
+
+Si quisiéramos evitar incluso el reordenamiento entre factores de $V$ y $V^*$ (distinguiendo, por ejemplo, $v \otimes \alpha$ de $\alpha \otimes v$), obtendríamos una estructura aún mayor, el álgebra tensorial ordinaria $T(V \oplus V^*)$, de la cual $\mathcal{T}(V)$ emerge como el cuociente que conmuta factores de $V$ con factores de $V^*$.
+
+
+\subsection{Contracción de tensores y tensor métrico}
+
+En la subsección anterior vimos cómo el producto tensorial permite aumentar el rango de un tensor combinando factores de $V$ y $V^*$. Ahora introduciremos la operación inversa, llamada \emph{contracción}, que reduce el rango emparejando un índice contravariante con uno covariante. Posteriormente, estudiaremos el \emph{tensor métrico}, que dota al espacio de una noción geométrica de distancia y ángulo, permitiendo identificar $V$ con $V^*$ para subir y bajar índices libremente.
+\begin{definicion}(Contracción tensorial).
+    Sea $V$ un $K$-espacio vectorial de dimensión finita y sean $r, s \geq 1$. Para cada par de índices $1 \leq a \leq r$ y $1 \leq b \leq s$, definimos la \emph{contracción en las posiciones $(a, b)$} como la única aplicación $K$-lineal
+    \begin{align*}
+        C^a_b : T^r_s(V) \longrightarrow T^{r-1}_{s-1}(V)
+    \end{align*}
+    que sobre los tensores puros evalúa el $b$-ésimo covector sobre el $a$-ésimo vector:
+    \begin{align*}
+        &C^a_b\big(v_1 \otimes \dots \otimes v_r \otimes \omega^1 \otimes \dots \otimes \omega^s\big) \\
+        &\qquad := \omega^b(v_a) \, v_1 \otimes \dots \otimes \widehat{v_a} \otimes \dots \otimes v_r \otimes \omega^1 \otimes \dots \otimes \widehat{\omega^b} \otimes \dots \otimes \omega^s,
+    \end{align*}
+    donde el acento circunflejo $\widehat{\phantom{x}}$ indica que dicho factor se omite del producto.
+\end{definicion}
+
+La buena definición y unicidad de $C^a_b$ están garantizadas por la propiedad universal del producto tensorial múltiple, pues la evaluación $(\omega^b, v_a) \mapsto \omega^b(v_a)$ es $K$-bilineal. Además, como la definición no depende de ninguna base, la contracción es una operación intrínseca (invariante bajo cambios de coordenadas).
+
+En una base $\mathcal{B} = \{e_1, \dots, e_n\}$ y su base dual $\mathcal{B}^* = \{\varepsilon^1, \dots, \varepsilon^n\}$, dado que $\varepsilon^j(e_i) = \delta^j_i$, aplicar $C^a_b$ a un tensor $T \in T^r_s(V)$ equivale simplemente a igualar el $a$-ésimo índice superior con el $b$-ésimo índice inferior y sumar según el convenio de Einstein:
+\begin{align*}
+    \big(C^a_b(T)\big)^{i_1 \dots i_{r-1}}_{\phantom{i_1 \dots i_{r-1}} j_1 \dots j_{s-1}} = T^{i_1 \dots i_{a-1} k \, i_a \dots i_{r-1}}_{\phantom{i_1 \dots i_{a-1} k \, i_a \dots i_{r-1}} j_1 \dots j_{b-1} k \, j_b \dots j_{s-1}}.
+\end{align*}
+
+\begin{ejemplo}(La traza como contracción de tipo $(1,1)$).
+    Cuando $r = 1$ y $s = 1$, la única contracción posible es $C^1_1 : T^1_1(V) \to T^0_0(V) = K$. Bajo la identificación $T^1_1(V) \cong \mathrm{End}_K(V)$, sobre un tensor puro $v \otimes \omega$ tenemos $C^1_1(v \otimes \omega) = \omega(v)$.
+
+    En coordenadas, para un tensor $T = T^i_{\phantom{i}j} \, e_i \otimes \varepsilon^j$, la contracción entrega el escalar
+    \begin{align*}
+        C^1_1(T) = T^i_{\phantom{i}i} = \sum_{i=1}^n T^i_{\phantom{i}i} = \mathrm{tr}(T),
+    \end{align*}
+    que coincide exactamente con la traza invariante del operador lineal asociado.
+\end{ejemplo}
+
+En un espacio vectorial general no existe una forma canónica de identificar $V$ con su dual $V^*$. Para poder transformar vectores en covectores (y viceversa), necesitamos dotar a $V$ de una estructura geométrica adicional: un tensor métrico.
+
+\begin{definicion}(Tensor métrico).
+    Sea $V$ un $\mathbb{R}$-espacio vectorial de dimensión finita. Un \emph{tensor métrico} (o métrica pseudo-riemanniana) sobre $V$ es un tensor covariante de rango $2$, $g \in T^0_2(V) = V^* \otimes_{\mathbb{R}} V^*$, que cumple dos propiedades:
+    \begin{itemize}
+        \item \emph{Simetría:} $g(u, v) = g(v, u)$ para todos $u, v \in V$.
+        \item \emph{No degeneración:} si $g(u, v) = 0$ para todo $v \in V$, entonces $u = 0$.
+    \end{itemize}
+\end{definicion}
+
+Respecto a una base $\mathcal{B} = \{e_1, \dots, e_n\}$ de $V$, el tensor métrico se escribe como
+\begin{align*}
+    g = g_{ij} \, \varepsilon^i \otimes \varepsilon^j, \quad \text{con } g_{ij} = g(e_i, e_j) = g_{ji}.
+\end{align*}
+La condición de no degeneración equivale a exigir que la matriz simétrica $(g_{ij})$ sea invertible. Denotaremos por $(g^{ij})$ a su matriz inversa, definida por la relación
+\begin{align*}
+    g^{ik} g_{kj} = \delta^i_j.
+\end{align*}
+Estos coeficientes $g^{ij}$ definen el \emph{tensor métrico inverso} $g^{-1} = g^{ij} \, e_i \otimes e_j \in T^2_0(V)$.
+
+\begin{prop}(Isomorfismos musicales: bajar y subir índices).
+    Todo tensor métrico $g \in T^0_2(V)$ induce un isomorfismo canónico de $\mathbb{R}$-espacios vectoriales entre $V$ y $V^*$, llamado \emph{isomorfismo bemol}, dado por
+    \begin{align*}
+        \flat : V \xrightarrow{\;\sim\;} V^*, \quad v \longmapsto v^\flat := g(v, \cdot).
+    \end{align*}
+    Su inverso, llamado \emph{isomorfismo sostenido}, se denota por $\sharp := \flat^{-1} : V^* \xrightarrow{\sim} V$.
+\end{prop}
+
+\begin{proof}
+    Para cada $v \in V$, la aplicación $v^\flat : V \to \mathbb{R}$ definida por $v^\flat(w) := g(v, w)$ es lineal por la bilinealidad de $g$, de modo que $v^\flat \in V^*$. Además, la asignación $v \mapsto v^\flat$ es lineal en $v$.
+
+    Si $v \in \ker(\flat)$, entonces $g(v, w) = 0$ para todo $w \in V$; por la no degeneración de $g$, se concluye que $v = 0$. Como $\dim_{\mathbb{R}}(V) = \dim_{\mathbb{R}}(V^*) < \infty$, la inyectividad de $\flat$ garantiza que es un isomorfismo.
+\end{proof}
+
+En coordenadas, estos isomorfismos corresponden exactamente a las operaciones de \emph{bajar} y \emph{subir} índices:
+\begin{itemize}
+    \item Dado un vector $v = v^j e_j \in V$, su covector asociado $v^\flat = v_i \varepsilon^i \in V^*$ tiene componentes
+    \begin{align*}
+        v_i = v^\flat(e_i) = g(v^j e_j, e_i) = g_{ij} v^j.
+    \end{align*}
+    \item Recíprocamente, dado un covector $\omega = \omega_j \varepsilon^j \in V^*$, su vector asociado $\omega^\sharp = \omega^i e_i \in V$ tiene componentes
+    \begin{align*}
+        \omega^i = g^{ij} \omega_j.
+    \end{align*}
+\end{itemize}
+Aplicando $\flat$ y $\sharp$ factor a factor mediante el producto tensorial de homomorfismos, podemos subir o bajar cualquier índice de un tensor mixto $T \in T^r_s(V)$ sin cambiar su rango total $r + s$. Por ejemplo, para un tensor de tipo $(0,2)$ con componentes $F_{\mu\nu}$, obtenemos el tensor mixto $F^\mu_{\phantom{\mu}\nu} = g^{\mu\alpha} F_{\alpha\nu}$ y el tensor contravariante $F^{\mu\nu} = g^{\mu\alpha} g^{\nu\beta} F_{\alpha\beta}$.
+\begin{ejemplo}(El espacio de Minkowski en unidades gaussianas).
+    En relatividad especial y electrodinámica covariante, consideramos el espacio vectorial real $V = \mathbb{R}^4$ cuyos eventos se parametrizan mediante cuadrivectores contravariantes
+    \begin{align*}
+        x^\mu = (x^0, x^1, x^2, x^3) = (ct, x, y, z),
+    \end{align*}
+    donde $c$ es la velocidad de la luz en el vacío (adoptando índices griegos $\mu, \nu \in \{0, 1, 2, 3\}$). Dotamos a $\mathbb{R}^4$ de la \emph{métrica de Minkowski} $\eta \in T^0_2(\mathbb{R}^4)$, cuya matriz en la base canónica (con signatura mayormente negativa) es
+    \begin{align*}
+        (\eta_{\mu\nu}) = \begin{pmatrix} 1 & 0 & 0 & 0 \\ 0 & -1 & 0 & 0 \\ 0 & 0 & -1 & 0 \\ 0 & 0 & 0 & -1 \end{pmatrix}.
+    \end{align*}
+    La métrica inversa tiene exactamente la misma representación matricial: $(\eta^{\mu\nu}) = (\eta_{\mu\nu})$. Al bajar el índice de un cuadrivector contravariante $A^\mu = (A^0, \vec{A})$, su versión covariante resulta ser
+    \begin{align*}
+        A_\mu = \eta_{\mu\nu} A^\nu = (A^0, -\vec{A}),
+    \end{align*}
+    cambiando únicamente el signo de sus tres componentes espaciales. De este modo, el producto escalar lorentziano entre dos cuadrivectores $A$ y $B$ se expresa mediante una contracción métrica:
+    \begin{align*}
+        \eta(A, B) = \eta_{\mu\nu} A^\mu B^\nu = A_\nu B^\nu = A^0 B^0 - \vec{A} \cdot \vec{B}.
+    \end{align*}
+\end{ejemplo}
+\subsection{Álgebra exterior $\Lambda(V)$ y producto cuña ($\wedge$)}
+
+En la física y la geometría desempeñan un papel central los tensores que cambian de signo al intercambiar dos de sus argumentos, como ocurre con el determinante, el producto vectorial o el campo electromagnético. Para construir de manera natural estos objetos antisimétricos, tomaremos un cuociente adecuado del álgebra tensorial $T(V)$: el \emph{álgebra exterior} $\Lambda(V)$.
+
+\begin{definicion}(Ideal bilátero y álgebra exterior).
+    Sea $V$ un $K$-espacio vectorial (con $\mathrm{car}(K) \neq 2$) y sea $I(V) \subseteq T(V)$ el ideal bilátero generado por todos los tensores de la forma $v \otimes v$ con $v \in V$:
+    \begin{align*}
+        I(V) := \langle \{v \otimes v \mid v \in V\} \rangle \subseteq T(V).
+    \end{align*}
+    Definimos el \emph{álgebra exterior} (o álgebra de Grassmann) de $V$, denotada por $\Lambda(V)$, como el álgebra cuociente
+    \begin{align*}
+        \Lambda(V) := T(V) / I(V).
+    \end{align*}
+    A la clase de equivalencia de un tensor puro $v_1 \otimes \dots \otimes v_k$ la denotamos por $v_1 \wedge \dots \wedge v_k$, y la operación inducida por $\otimes$ en el cuociente se llama \emph{producto exterior} o \emph{producto cuña} ($\wedge$).
+\end{definicion}
+
+Como los generadores $v \otimes v$ son elementos homogéneos de grado $2$, el ideal $I(V)$ se descompone por grados como $I(V) = \bigoplus_{k=0}^\infty I_k(V)$, donde $I_0(V) = \{0\}$, $I_1(V) = \{0\}$ e $I_k(V) = I(V) \cap V^{\otimes k}$. Esto permite que $\Lambda(V)$ herede la graduación de $T(V)$:
+\begin{align*}
+    \Lambda(V) = \bigoplus_{k=0}^{\infty} \Lambda^k(V), \quad \text{donde } \Lambda^k(V) := V^{\otimes k} / I_k(V)
+\end{align*}
+se denomina la \emph{$k$-ésima potencia exterior} de $V$ (con $\Lambda^0(V) = K$ y $\Lambda^1(V) = V$).
+
+\begin{prop}(Propiedades fundamentales del producto cuña).
+    Para todo $v, w \in V$, $\alpha \in \Lambda^p(V)$ y $\beta \in \Lambda^q(V)$, el producto exterior satisface:
+    \begin{enumerate}
+        \item \emph{Alternancia:} $v \wedge v = 0$.
+        \item \emph{Anticonmutatividad en grado $1$:} $v \wedge w = - w \wedge v$.
+        \item \emph{Conmutatividad graduada:} $\alpha \wedge \beta = (-1)^{pq} \beta \wedge \alpha$.
+        \item \emph{Dependencia lineal:} si $v_1, \dots, v_k \in V$ son linealmente dependientes, entonces $v_1 \wedge \dots \wedge v_k = 0$.
+    \end{enumerate}
+\end{prop}
+
+\begin{proof}
+    \begin{enumerate}
+        \item Por definición del ideal $I(V)$, $v \otimes v \in I(V)$, luego su clase en el cuociente es $v \wedge v = 0$.
+        \item Aplicando alternancia a $v + w \in V$ y usando la bilinealidad del producto cuña:
+        \begin{align*}
+            0 = (v + w) \wedge (v + w) = v \wedge v + v \wedge w + w \wedge v + w \wedge w = v \wedge w + w \wedge v,
+        \end{align*}
+        de donde se obtiene $v \wedge w = - w \wedge v$.
+        \item Basta probarlo en elementos puros $\alpha = v_1 \wedge \dots \wedge v_p$ y $\beta = w_1 \wedge \dots \wedge w_q$. Pasar cada vector $w_j$ a través de los $p$ vectores $v_1, \dots, v_p$ introduce un factor $(-1)^p$. Como hay $q$ vectores en $\beta$, el signo total acumulado es $(-1)^{pq}$.
+        \item Si $v_1, \dots, v_k$ son linealmente dependientes, alguno de ellos (digamos $v_1$) es combinación lineal de los restantes: $v_1 = \sum_{j=2}^k c_j v_j$. Al sustituir en $v_1 \wedge \dots \wedge v_k$ y distribuir, cada término repetirá un vector $v_j$ y se anulará por alternancia. \qedhere
+    \end{enumerate}
+\end{proof}
+
+Al igual que $T(V)$ factoriza aplicaciones lineales, el álgebra exterior $\Lambda(V)$ posee una propiedad universal que factoriza aplicaciones multilineales que se anulan cuando dos argumentos coinciden.
+
+\begin{definicion}(Aplicación alternada).
+    Una aplicación $K$-multilineal $\varphi: V \times \dots \times V \to L$ (de $k$ variables) se dice \emph{alternada} si se anula cuando dos de sus argumentos coinciden; es decir, si
+    \begin{align*}
+        \varphi(v_1, \dots, v_k) = 0
+    \end{align*}
+    cada vez que $v_i = v_j$ para algún par de índices $i \neq j$.
+\end{definicion}
+
+\begin{teo}(Propiedad universal de las potencias exteriores).
+    Sea $V$ un $K$-espacio vectorial y $\pi_k: V^k \to \Lambda^k(V)$ la aplicación alternada canónica definida por
+    \begin{align*}
+        \pi_k(v_1, \dots, v_k) := v_1 \wedge \dots \wedge v_k.
+    \end{align*}
+    Para todo $K$-espacio vectorial $L$ y toda aplicación $k$-lineal alternada $\varphi: V^k \to L$, existe un único homomorfismo $K$-lineal $\psi: \Lambda^k(V) \to L$ tal que $\varphi = \psi \circ \pi_k$; es decir, el siguiente diagrama conmuta:
+\[\begin{tikzcd}
+	V^k && \Lambda^k(V) \\
+	\\
+	&& L
+	\arrow["{\pi_k}", from=1-1, to=1-3]
+	\arrow["\varphi"', from=1-1, to=3-3]
+	\arrow["{\exists! \psi}", dashed, from=1-3, to=3-3]
+\end{tikzcd}\]
+\end{teo}
+
+\begin{proof}
+    Por la propiedad universal del producto tensorial múltiple, existe un único homomorfismo $K$-lineal $\tilde{\psi}: V^{\otimes k} \to L$ tal que $\tilde{\psi}(v_1 \otimes \dots \otimes v_k) = \varphi(v_1, \dots, v_k)$.
+
+    Como $\varphi$ es alternada, $\tilde{\psi}$ se anula sobre todos los generadores de $I_k(V)$ (tensores donde dos factores adyacentes coinciden), por lo que $I_k(V) \subseteq \ker(\tilde{\psi})$. Por la propiedad universal del cuociente, $\tilde{\psi}$ desciende a un único homomorfismo lineal $\psi: V^{\otimes k} / I_k(V) = \Lambda^k(V) \to L$ que cumple $\psi(v_1 \wedge \dots \wedge v_k) = \varphi(v_1, \dots, v_k)$.
+\end{proof}
+
+\begin{prop}(Base y dimensión de $\Lambda^k(V)$).
+    Si $\dim_K(V) = n$ y $\mathcal{B} = \{e_1, \dots, e_n\}$ es una base de $V$, entonces para cada $0 \leq k \leq n$ una base de $\Lambda^k(V)$ está dada por los productos exteriores estrictamente crecientes:
+    \begin{align*}
+        \big\{e_{i_1} \wedge e_{i_2} \wedge \dots \wedge e_{i_k} \;\big|\; 1 \leq i_1 < i_2 < \dots < i_k \leq n\big\}.
+    \end{align*}
+    En consecuencia, $\dim_K\big(\Lambda^k(V)\big) = \binom{n}{k}$ para $0 \leq k \leq n$, y $\Lambda^k(V) = \{0\}$ para todo $k > n$. Además, la dimensión total del álgebra exterior es
+    \begin{align*}
+        \dim_K\big(\Lambda(V)\big) = \sum_{k=0}^n \binom{n}{k} = 2^n.
+    \end{align*}
+\end{prop}
+
+\begin{proof}
+    Todo producto $e_{j_1} \wedge \dots \wedge e_{j_k}$ puede reordenarse en orden creciente permutando factores (lo que solo cambia el signo), o bien se anula si algún índice se repite o si $k > n$ (por el principio del palomar). Esto prueba que el conjunto indicado genera a $\Lambda^k(V)$.
+
+    Para la independencia lineal, supongamos $\sum_{i_1 < \dots < i_k} c_{i_1 \dots i_k} \, e_{i_1} \wedge \dots \wedge e_{i_k} = 0$. Fijado un multiíndice $1 \leq l_1 < \dots < l_k \leq n$, aplicamos el producto exterior por la derecha con los $n - k$ vectores de la base complementarios a $\{l_1, \dots, l_k\}$. Todos los términos de la suma se anulan por repetición de índices excepto el término correspondiente a $(l_1, \dots, l_k)$, obteniendo
+    \begin{align*}
+        \pm c_{l_1 \dots l_k} \, (e_1 \wedge e_2 \wedge \dots \wedge e_n) = 0.
+    \end{align*}
+    Como el determinante $\det: V^n \to K$ es una aplicación $n$-lineal alternada no nula ($\det(e_1, \dots, e_n) = 1$), la propiedad universal de $\Lambda^n(V)$ garantiza que $e_1 \wedge \dots \wedge e_n \neq 0$, de donde $c_{l_1 \dots l_k} = 0$.
+\end{proof}
+
+Cuando aplicamos esta construcción al espacio dual $V^*$, obtenemos el álgebra exterior $\Lambda(V^*) = \bigoplus_{k=0}^n \Lambda^k(V^*)$. Sus elementos $\omega \in \Lambda^k(V^*)$ se denominan \emph{$k$-formas exteriores} (o covectores de rango $k$) y se identifican canónicamente con los tensores covariantes totalmente antisimétricos de $T^0_k(V)$.
+
+En una base dual $\{\varepsilon^1, \dots, \varepsilon^n\}$, toda $2$-forma $\omega \in \Lambda^2(V^*)$ se expresa de manera única como
+\begin{align*}
+    \omega = \sum_{1 \leq i < j \leq n} \omega_{ij} \, \varepsilon^i \wedge \varepsilon^j = \frac{1}{2} \omega_{ij} \, \varepsilon^i \wedge \varepsilon^j,
+\end{align*}
+donde $\omega_{ij} = -\omega_{ji}$ son las componentes antisimétricas del tensor y el factor $\frac{1}{2}$ compensa la doble suma sobre todos los índices $i, j$ bajo el convenio de Einstein.
+\newpage
+\begin{ejemplo}(El tensor electromagnético de Faraday en unidades gaussianas).
+    Consideremos el espacio de Minkowski $V = \mathbb{R}^4$ con base dual $\{\varepsilon^0, \varepsilon^1, \varepsilon^2, \varepsilon^3\}$ asociada a las coordenadas $x^\mu = (ct, x, y, z)$. 
+
+    En electrodinámica covariante en unidades gaussianas (CGS), los campos eléctrico $\vec{E} = (E_x, E_y, E_z)$ y magnético $\vec{B} = (B_x, B_y, B_z)$ poseen las mismas dimensiones físicas y se unifican en la \emph{$2$-forma electromagnética de Faraday} $F \in \Lambda^2((\mathbb{R}^4)^*)$, definida por
+    \begin{align*}
+        F = \frac{1}{2} F_{\mu\nu} \, \varepsilon^\mu \wedge \varepsilon^\nu.
+    \end{align*}
+\end{ejemplo}
+
+Para analizar la estructura explícita de $F$, notemos primero que $\dim_{\mathbb{R}}\big(\Lambda^2((\mathbb{R}^4)^*)\big) = \binom{4}{2} = 6$, lo que coincide exactamente con los $6$ grados de libertad independientes del campo electromagnético ($3$ componentes de $\vec{E}$ y $3$ de $\vec{B}$).
+
+En la signatura $(+,-,-,-)$, las componentes covariantes antisimétricas $F_{\mu\nu} = -F_{\nu\mu}$ se ordenan matricialmente como
+\begin{align*}
+    (F_{\mu\nu}) = \begin{pmatrix} 0 & E_x & E_y & E_z \\ -E_x & 0 & -B_z & B_y \\ -E_y & B_z & 0 & -B_x \\ -E_z & -B_y & B_x & 0 \end{pmatrix}.
+\end{align*}
+Al desarrollar la sumatoria sobre los índices $\mu$ y $\nu$, el tensor $F$ se despliega en la base de $2$-formas como
+\begin{align*}
+    F &= E_x \, \varepsilon^0 \wedge \varepsilon^1 + E_y \, \varepsilon^0 \wedge \varepsilon^2 + E_z \, \varepsilon^0 \wedge \varepsilon^3 \\
+      &\quad - B_z \, \varepsilon^1 \wedge \varepsilon^2 + B_y \, \varepsilon^1 \wedge \varepsilon^3 - B_x \, \varepsilon^2 \wedge \varepsilon^3.
+\end{align*}
+
+Finalmente, subiendo ambos índices con la métrica inversa $\eta^{\mu\nu}$, obtenemos la versión contravariante $F^{\mu\nu} = \eta^{\mu\alpha} \eta^{\nu\beta} F_{\alpha\beta}$, que invierte el signo de las componentes espacio-temporales ($\vec{E} \mapsto -\vec{E}$ y $\vec{B} \mapsto \vec{B}$):
+\begin{align*}
+    (F^{\mu\nu}) = \begin{pmatrix} 0 & -E_x & -E_y & -E_z \\ E_x & 0 & -B_z & B_y \\ E_y & B_z & 0 & -B_x \\ E_z & -B_y & B_x & 0 \end{pmatrix}.
+\end{align*}
+Al desplegar este tensor contravariante $F^\sharp = \frac{1}{2} F^{\mu\nu} \, e_\mu \wedge e_\nu \in \Lambda^2(\mathbb{R}^4)$ en la base de bivectores, resulta
+\begin{align*}
+    F^\sharp &= -E_x \, e_0 \wedge e_1 - E_y \, e_0 \wedge e_2 - E_z \, e_0 \wedge e_3 \\
+             &\quad - B_z \, e_1 \wedge e_2 + B_y \, e_1 \wedge e_3 - B_x \, e_2 \wedge e_3.
+\end{align*}
+
+\newpage
+\section{Variedades, campos tensoriales y formas diferenciales}
+
+En el capítulo anterior desarrollamos toda la maquinaria algebraica de los tensores en un único espacio vectorial fijo $V$. Sin embargo, 
+en la naturaleza los campos físicos como el potencial eléctrico, el campo electromagnético o la métrica del espaciotiempo, no son objetos 
+estáticos en un solo punto, sino magnitudes que varían suavemente de un punto a otro del espacio.
+
+Para llevar el cálculo tensorial a espacios curvos y al espaciotiempo de la relatividad, debemos generalizar el cálculo diferencial 
+de $\mathbb{R}^n$ a objetos geométricos más flexibles: las \emph{variedades diferenciables}. En este capítulo construiremos en cada
+punto $p$ de una variedad $\mathcal{M}$ su espacio tangente $T_p\mathcal{M}$ y su espacio cotangente $T^*_p\mathcal{M}$ (donde los 
+diferenciales $dx^\mu$ emergen de manera natural como base dual), definiremos los campos tensoriales suaves y culminaremos formulando 
+las ecuaciones de Maxwell en unidades gaussianas mediante formas diferenciales.
+
+\subsection{Variedades diferenciables y espacios tangentes}
+
+La idea intuitiva de una variedad diferenciable de dimensión $n$ es la de un espacio que, mirado localmente alrededor de cada punto, 
+se parece indistinguiblemente a un abierto de $\mathbb{R}^n$, permitiéndonos asignar coordenadas locales y derivar funciones. Para 
+formalizar esta noción de cercanía y continuidad sin depender aún de distancias ni coordenadas, partimos de la noción básica de topología.
+
+\begin{definicion}(Espacio topológico).
+    Sea $X$ un conjunto. Una \emph{topología} sobre $X$ es una familia $\tau \subseteq \mathcal{P}(X)$ de subconjuntos de $X$ (llamados \emph{conjuntos abiertos}) 
+    que cumple tres propiedades:
+    \begin{enumerate}
+        \item $\emptyset \in \tau$ y $X \in \tau$.
+        \item La unión arbitraria de conjuntos abiertos es un conjunto abierto.
+        \item La intersección finita de conjuntos abiertos es un conjunto abierto.
+    \end{enumerate}
+    El par $(X, \tau)$ se denomina \emph{espacio topológico}.
+\end{definicion}
+
+Antes de introducir coordenadas sobre un espacio topológico $\mathcal{M}$, conviene imponer dos condiciones técnicas que evitan patologías geométricas:
+\begin{itemize}
+    \item \emph{Hausdorff (separación):} dados dos puntos distintos $p, q \in \mathcal{M}$, existen abiertos disjuntos $U, V$ tales que $p \in U$ y $q \in V$. Esto garantiza, por ejemplo, que los límites de sucesiones sean únicos.
+    \item \emph{Segundo numerable (o segundo contable):} la topología de $\mathcal{M}$ admite una base numerable de abiertos. 
+        Esto asegura que el espacio no sea ``demasiado grande'' y permite construir herramientas globales como particiones de la unidad o métricas riemannianas.
+\end{itemize}
+\newpage
+\begin{definicion}(Carta local).
+    Sea $\mathcal{M}$ un espacio topológico Hausdorff y segundo numerable. Una \emph{carta local} (o sistema de coordenadas) de dimensión $n$ sobre
+    $\mathcal{M}$ es un par $(U, \varphi)$, donde $U \subseteq \mathcal{M}$ es un abierto y
+    \begin{align*}
+        \varphi: U \longrightarrow \widehat{U} \subseteq \mathbb{R}^n
+    \end{align*}
+    es un homeomorfismo hacia un abierto $\widehat{U}$ de $\mathbb{R}^n$. Para cada $p \in U$, escribimos 
+    $\varphi(p) = \big(x^1(p), \dots, x^n(p)\big)$, llamando a las funciones $x^i : U \to \mathbb{R}$ \emph{funciones coordenadas} locales.
+\end{definicion}
+
+
+Para poder hacer cálculo diferencial sin que los resultados dependan de la carta elegida, exigimos que allí donde
+dos cartas se traslapen, el cambio entre un sistema de coordenadas y otro sea suave (de clase $C^\infty$).
+
+\begin{definicion}(Atlas y variedad diferenciable).
+    Un \emph{atlas diferenciable} de dimensión $n$ sobre $\mathcal{M}$ es una colección de cartas
+    $\mathcal{A} = \{(U_\alpha, \varphi_\alpha)\}_{\alpha \in I}$ tal que $\mathcal{M} = \bigcup_{\alpha \in I} U_\alpha$ y son 
+    suaves entre sí: siempre que $U_\alpha \cap U_\beta \neq \emptyset$, la aplicación de transición
+    \begin{align*}
+        \varphi_\beta \circ \varphi_\alpha^{-1} : \varphi_\alpha(U_\alpha \cap U_\beta) \longrightarrow \varphi_\beta(U_\alpha \cap U_\beta)
+    \end{align*}
+    es un difeomorfismo de clase $C^\infty$ entre abiertos de $\mathbb{R}^n$.
+
+    Una \emph{variedad diferenciable} (o suave) de dimensión $n$ es un espacio $\mathcal{M}$ equipado con un atlas diferenciable maximal.
+\end{definicion}
+
+
+Diremos que una función $f: \mathcal{M} \to \mathbb{R}$ es \emph{suave} (denotando $f \in C^\infty(\mathcal{M})$) si 
+para toda carta $(U, \varphi)$ la representación en coordenadas $f \circ \varphi^{-1} : \varphi(U) \to \mathbb{R}$ es de 
+clase $C^\infty$ en el sentido usual del cálculo multivariable.
+
+En un espacio curvo arbitrario no podemos hablar de vectores como ``flechas''  que unen dos puntos, pues la variedad no tiene 
+por qué estar inmersa en un espacio ambiente $\mathbb{R}^N$. La solución intrínseca consiste en identificar cada vector tangente 
+en un punto $p \in \mathcal{M}$ con el operador de derivada direccional a lo largo de él.
+
+\begin{definicion}(Espacio tangente).
+    Sea $\mathcal{M}$ una variedad diferenciable y $p \in \mathcal{M}$. Un \emph{vector tangente} a $\mathcal{M}$ en $p$ es una 
+    aplicación $\mathbb{R}$-lineal $v: C^\infty(\mathcal{M}) \to \mathbb{R}$ que satisface la \emph{regla de Leibniz} en $p$:
+    \begin{align*}
+        v(fg) = f(p)\,v(g) + g(p)\,v(f), \quad \forall f, g \in C^\infty(\mathcal{M}).
+    \end{align*}
+    El conjunto de todos los vectores tangentes en $p$, dotado de la suma y multiplicación escalar punto a punto, forma un 
+    $\mathbb{R}$-espacio vectorial denominado \emph{espacio tangente} a $\mathcal{M}$ en $p$, y se denota por $T_p\mathcal{M}$.
+\end{definicion}
+
+Dada una carta local $(U, \varphi)$ con coordenadas $(x^1, \dots, x^n)$ alrededor de $p$, definimos para cada $1 \leq i \leq n$ el 
+operador de derivada parcial coordenada $\left.\frac{\partial}{\partial x^i}\right\vert_p \in T_p\mathcal{M}$ mediante
+\begin{align*}
+    \left.\frac{\partial}{\partial x^i}\right\vert_p (f) := \frac{\partial (f \circ \varphi^{-1})}{\partial x^i}\big(\varphi(p)\big), \quad \forall f \in C^\infty(\mathcal{M}).
+\end{align*}
+Para simplificar la notación, abreviaremos estos operadores como $\partial_i|_p$ (o simplemente $\partial_i$).
+
+\begin{prop}(Base coordenada de $T_p\mathcal{M}$).
+    Si $\mathcal{M}$ es una variedad diferenciable de dimensión $n$ y $(U, \varphi)$ es una carta local 
+    alrededor de $p \in \mathcal{M}$ con coordenadas $(x^1, \dots, x^n)$, entonces $\dim_{\mathbb{R}}(T_p\mathcal{M}) = n$ y el conjunto
+    \begin{align*}
+        \mathcal{B}_p = \left\{ \left.\frac{\partial}{\partial x^1}\right\vert_p, \dots, \left.\frac{\partial}{\partial x^n}\right\vert_p \right\} = \{\partial_1|_p, \dots, \partial_n|_p\}
+    \end{align*}
+    constituye una base de $T_p\mathcal{M}$. Todo vector tangente $v \in T_p\mathcal{M}$ se descompone de manera única como $v = v^i \partial_i|_p$, donde $v^i = v(x^i)$.
+\end{prop}
+\emph{Observación.} Desde el punto de vista del álgebra lineal, todo vector tangente $v \in T_p\mathcal{M}$ es un funcional lineal sobre el espacio de dimensión infinita $C^\infty(\mathcal{M})$, por lo que pertenece al espacio dual $(C^\infty(\mathcal{M}))^*$. 
+
+Sin embargo, la regla de Leibniz actúa como un filtro sumamente restrictivo que descarta funcionales globales (como la integral) o de orden superior (como derivadas segundas), recortando dicho dual infinito hasta dejar un único subespacio de dimensión finita $n = \dim(\mathcal{M})$:
+\begin{align*}
+    T_p\mathcal{M} \subseteq (C^\infty(\mathcal{M}))^*, \quad \text{con } \dim_{\mathbb{R}}(T_p\mathcal{M}) = n.
+\end{align*}
+
+
+\begin{proof}
+    Para verificar la independencia lineal, supongamos que $c^i \partial_i|_p = 0$ en $T_p\mathcal{M}$. Evaluando este operador sobre cada función coordenada $x^j$ (extendida suavemente fuera de un entorno de $p$), obtenemos
+    \begin{align*}
+        0 = \left(c^i \left.\frac{\partial}{\partial x^i}\right\vert_p\right)(x^j) = c^i \frac{\partial x^j}{\partial x^i}\big(\varphi(p)\big) = c^i \delta^j_i = c^j,
+    \end{align*}
+    para todo $1 \leq j \leq n$. Por otro lado, utilizando el teorema de Taylor en coordenadas locales alrededor de $\varphi(p)$, toda función $f \in C^\infty(\mathcal{M})$ se expande localmente como
+    \begin{align*}
+        f(q) = f(p) + \sum_{i=1}^n \frac{\partial (f \circ \varphi^{-1})}{\partial x^i}\big(\varphi(p)\big)\big(x^i(q) - x^i(p)\big) + R(q),
+    \end{align*}
+    donde el resto $R(q)$ es una suma de productos de funciones que se anulan en $p$. Al aplicar un vector tangente arbitrario $v \in T_p\mathcal{M}$ a ambos lados, la regla de Leibniz fuerza que $v$ se anule sobre las constantes y sobre $R$, entregando
+    \begin{align*}
+        v(f) = \sum_{i=1}^n v(x^i) \left.\frac{\partial}{\partial x^i}\right\vert_p (f) = \big(v(x^i)\,\partial_i|_p\big)(f),
+    \end{align*}
+    lo que prueba que $\mathcal{B}_p$ genera a $T_p\mathcal{M}$ y determina las componentes $v^i = v(x^i)$.
+\end{proof}
+
+Ahora podemos tomar el espacio dual de $T_p\mathcal{M}$ en cada punto de la variedad, haciendo aparecer formalmente a los diferenciales como covectores de la base dual.
+
+\begin{definicion}(Espacio cotangente y base dual $(dx^i)_p$).
+    Sea $\mathcal{M}$ una variedad diferenciable y $p \in \mathcal{M}$. El \emph{espacio cotangente} en $p$, denotado por $T^*_p\mathcal{M}$, es el espacio vectorial dual del espacio tangente:
+    \begin{align*}
+        T^*_p\mathcal{M} := (T_p\mathcal{M})^* = \mathrm{Hom}_{\mathbb{R}}(T_p\mathcal{M}, \mathbb{R}).
+    \end{align*}
+    Dada una función suave $f \in C^\infty(\mathcal{M})$, su \emph{diferencial en $p$} es el covector $(df)_p \in T^*_p\mathcal{M}$ definido por
+    \begin{align*}
+        (df)_p(v) := v(f), \quad \forall v \in T_p\mathcal{M}.
+    \end{align*}
+\end{definicion}
+
+Si $(U, \varphi)$ es una carta local alrededor de $p$ con coordenadas $(x^1, \dots, x^n)$, aplicamos la definición anterior a cada función coordenada $x^i$ para obtener los diferenciales $(dx^1)_p, \dots, (dx^n)_p \in T^*_p\mathcal{M}$. Evaluándolos sobre los vectores de la base coordenada $\{\partial_1|_p, \dots, \partial_n|_p\}$, resulta
+\begin{align*}
+    (dx^i)_p\left(\left.\frac{\partial}{\partial x^j}\right\vert_p\right) = \left.\frac{\partial}{\partial x^j}\right\vert_p (x^i) = \frac{\partial x^i}{\partial x^j} = \delta^i_j.
+\end{align*}
+En consecuencia, $\mathcal{B}^*_p = \{(dx^1)_p, \dots, (dx^n)_p\}$ es precisamente la \emph{base dual} de $\mathcal{B}_p$ en $T^*_p\mathcal{M}$, y el diferencial de cualquier función $f \in C^\infty(\mathcal{M})$ se escribe en coordenadas como
+\begin{align*}
+    (df)_p = \frac{\partial f}{\partial x^i}(p)\,(dx^i)_p.
+\end{align*}
+
+\begin{ejemplo}(Cambio de coordenadas y transformación de bases).
+    Si $(U, \varphi)$ con coordenadas $(x^1, \dots, x^n)$ y $(\tilde{U}, \tilde{\varphi})$ con coordenadas $(\tilde{x}^1, \dots, \tilde{x}^n)$ son dos cartas que contienen a $p \in \mathcal{M}$, la regla de la cadena del cálculo multivariable determina cómo cambian las bases tangente y cotangente:
+    \begin{align*}
+        \left.\frac{\partial}{\partial \tilde{x}^j}\right\vert_p = \frac{\partial x^i}{\partial \tilde{x}^j}(p) \left.\frac{\partial}{\partial x^i}\right\vert_p, \qquad (d\tilde{x}^j)_p = \frac{\partial \tilde{x}^j}{\partial x^i}(p)\,(dx^i)_p.
+    \end{align*}
+    Comparando con la Subsección 2.2, notamos que la matriz jacobiana $A^i_{\phantom{i}j} = \frac{\partial x^i}{\partial \tilde{x}^j}(p)$ y su inversa $B^j_{\phantom{j}i} = \frac{\partial \tilde{x}^j}{\partial x^i}(p)$ desempeñan exactamente el rol de las matrices de cambio de base $A$ y $B = A^{-1}$.
+\end{ejemplo}
+
+
+\subsection{Campos tensoriales suaves}
+
+En la subsección anterior construimos en cada punto $p \in \mathcal{M}$ su espacio tangente $T_p\mathcal{M}$ y su espacio cotangente $T^*_p\mathcal{M}$. Aplicando la construcción algebraica del Capítulo 2 punto por punto, obtenemos en cada $p \in \mathcal{M}$ el espacio de tensores de tipo $(r,s)$:
+\begin{align*}
+    T^r_s(T_p\mathcal{M}) = (T_p\mathcal{M})^{\otimes r} \otimes_{\mathbb{R}} (T^*_p\mathcal{M})^{\otimes s}.
+\end{align*}
+Para describir magnitudes físicas que varían de un punto a otro —como el campo de velocidades de un fluido, el potencial electromagnético o la métrica del espaciotiempo—, debemos elegir un tensor en cada punto $p$ de manera que sus componentes cambien suavemente.
+
+\begin{definicion}(Fibrado tensorial y campo tensorial).
+    Sea $\mathcal{M}$ una variedad diferenciable de dimensión $n$. La unión disjunta de todos los espacios de tensores de tipo $(r,s)$ en cada punto de $\mathcal{M}$ se denomina el \emph{fibrado tensorial de tipo $(r,s)$} y se denota por
+    \begin{align*}
+        T^r_s\mathcal{M} := \bigsqcup_{p \in \mathcal{M}} T^r_s(T_p\mathcal{M}).
+    \end{align*}
+    Un \emph{campo tensorial de tipo $(r,s)$} sobre $\mathcal{M}$ es una asignación $T: \mathcal{M} \to T^r_s\mathcal{M}$ que asocia a cada punto $p \in \mathcal{M}$ un tensor $T_p \in T^r_s(T_p\mathcal{M})$.
+\end{definicion}
+
+Dada una carta local $(U, \varphi)$ con coordenadas $(x^1, \dots, x^n)$, en cada punto $p \in U$ tenemos la base coordenada $\{\partial_i|_p\}$ de $T_p\mathcal{M}$ y su base dual $\{(dx^j)_p\}$ de $T^*_p\mathcal{M}$. Así, la restricción de un campo tensorial $T$ al abierto $U$ se escribe punto a punto como
+\begin{align*}
+    T_p = T^{i_1 \dots i_r}_{\phantom{i_1 \dots i_r} j_1 \dots j_s}(p) \, \partial_{i_1}\big|_p \otimes \dots \otimes \partial_{i_r}\big|_p \otimes (dx^{j_1})_p \otimes \dots \otimes (dx^{j_s})_p,
+\end{align*}
+donde las funciones $T^{i_1 \dots i_r}_{\phantom{i_1 \dots i_r} j_1 \dots j_s} : U \to \mathbb{R}$ son las \emph{funciones componentes} de $T$ en dicha carta.
+
+\begin{definicion}(Campo tensorial suave).
+    Diremos que un campo tensorial $T$ de tipo $(r,s)$ sobre $\mathcal{M}$ es \emph{suave} (o de clase $C^\infty$) si, para toda carta local $(U, \varphi)$ de $\mathcal{M}$, todas sus funciones componentes
+    \begin{align*}
+        T^{i_1 \dots i_r}_{\phantom{i_1 \dots i_r} j_1 \dots j_s} : U \longrightarrow \mathbb{R}
+    \end{align*}
+    son funciones suaves (de clase $C^\infty$). Al $\mathbb{R}$-espacio vectorial de todos los campos tensoriales suaves de tipo $(r,s)$ sobre $\mathcal{M}$ lo denotaremos por $\mathcal{T}^r_s(\mathcal{M})$.
+\end{definicion}
+
+Gracias a la ley de transformación tensorial demostrada en el Capítulo 2, esta definición no depende de la carta elegida: si las componentes de $T$ son suaves en una carta $(U, \varphi)$, al pasar a otra carta $(\tilde{U}, \tilde{\varphi})$ mediante la regla de la cadena sus nuevas componentes se obtienen multiplicando por derivadas parciales $\frac{\partial x^i}{\partial \tilde{x}^j}$ y $\frac{\partial \tilde{x}^k}{\partial x^l}$ (que son funciones $C^\infty$), conservando automáticamente la suavidad.
+
+En particular, los casos de rango bajo reciben nombres propios fundamentales en geometría y física:
+\begin{itemize}
+    \item \emph{Campos escalares ($\mathcal{T}^0_0(\mathcal{M}) = C^\infty(\mathcal{M})$):} funciones suaves $f: \mathcal{M} \to \mathbb{R}$.
+    \item \emph{Campos vectoriales ($\mathfrak{X}(\mathcal{M}) := \mathcal{T}^1_0(\mathcal{M})$):} asignaciones suaves $X: p \mapsto X_p \in T_p\mathcal{M}$, escritas localmente como $X = X^i \partial_i$.
+    \item \emph{Campos de covectores o $1$-formas ($\Omega^1(\mathcal{M}) := \mathcal{T}^0_1(\mathcal{M})$):} asignaciones suaves $\omega: p \mapsto \omega_p \in T^*_p\mathcal{M}$, escritas localmente como $\omega = \omega_j \, dx^j$.
+\end{itemize}
+
+\begin{prop}(Estructura de $C^\infty(\mathcal{M})$-módulo y caracterización multilineal).
+    El conjunto $\mathcal{T}^r_s(\mathcal{M})$ es un módulo sobre el anillo de funciones suaves $C^\infty(\mathcal{M})$ bajo la multiplicación punto a punto $(fT)_p := f(p)\,T_p$. 
+
+    Además, todo campo tensorial suave $T \in \mathcal{T}^r_s(\mathcal{M})$ define una aplicación $C^\infty(\mathcal{M})$-multilineal
+    \begin{align*}
+        \widetilde{T} : \underbrace{\Omega^1(\mathcal{M}) \times \dots \times \Omega^1(\mathcal{M})}_{r \text{ veces}} \times \underbrace{\mathfrak{X}(\mathcal{M}) \times \dots \times \mathfrak{X}(\mathcal{M})}_{s \text{ veces}} \longrightarrow C^\infty(\mathcal{M})
+    \end{align*}
+    dada por $\widetilde{T}(\omega^1, \dots, \omega^r, X_1, \dots, X_s)(p) := T_p(\omega^1_p, \dots, \omega^r_p, X_{1,p}, \dots, X_{s,p})$. Recíprocamente, toda aplicación $C^\infty(\mathcal{M})$-multilineal de este tipo proviene de un único campo tensorial suave $T \in \mathcal{T}^r_s(\mathcal{M})$.
+\end{prop}
+
+\emph{Observación.} Nótese cómo reaparece aquí la teoría de módulos del Capítulo 1: mientras que en un punto fijo $p$ los tensores forman espacios vectoriales sobre $\mathbb{R}$, al pasar a campos tensoriales sobre toda la variedad $\mathcal{M}$ el cuerpo $\mathbb{R}$ es reemplazado por el anillo conmutativo $C^\infty(\mathcal{M})$, y la bilinealidad se mide respecto a funciones suaves (propiedad conocida como \emph{tensorialidad} en física).
+
+\begin{ejemplo}(Campo métrico y campos electromagnéticos en CGS).
+    \begin{enumerate}
+        \item \emph{Métrica pseudo-riemanniana:} Un \emph{campo métrico} $g \in \mathcal{T}^0_2(\mathcal{M})$ es un campo tensorial suave, simétrico y no degenerado en cada punto $p \in \mathcal{M}$. En coordenadas locales $(x^0, \dots, x^{n-1})$, se expresa como
+        \begin{align*}
+            g = g_{\mu\nu}(x) \, dx^\mu \otimes dx^\nu,
+        \end{align*}
+        donde las componentes $g_{\mu\nu}(x)$ varían suavemente con la posición (en relatividad especial, $g_{\mu\nu}(x) = \eta_{\mu\nu}$ es constante; en relatividad general, codifica el campo gravitacional).
+        \item \emph{Potencial y tensor de Faraday:} En electrodinámica covariante en unidades gaussianas sobre una variedad espaciotemporal $\mathcal{M}$ de dimensión $4$, el potencial electromagnético es una $1$-forma suave $A = A_\mu(x) \, dx^\mu \in \Omega^1(\mathcal{M})$, y el campo electromagnético se representa mediante un campo tensorial covariante antisimétrico $F \in \mathcal{T}^0_2(\mathcal{M})$ dado por
+        \begin{align*}
+            F = \frac{1}{2} F_{\mu\nu}(x) \, dx^\mu \wedge dx^\nu.
+        \end{align*}
+    \end{enumerate}
+\end{ejemplo}
+
+\subsection{Formas diferenciales y derivada exterior ($d$)}
+
+En la subsección anterior vimos que las $1$-formas diferenciales $\Omega^1(\mathcal{M})$ son asignaciones suaves de covectores en cada punto de la variedad. Aplicando ahora el álgebra exterior $\Lambda(T^*_p\mathcal{M})$ del Capítulo 2 punto a punto, generalizaremos esta idea a formas diferenciales de cualquier grado $k$ y definiremos el operador diferencial más importante de la geometría sin métrica: la \emph{derivada exterior}.
+
+\begin{definicion}(Formas diferenciales de grado $k$).
+    Sea $\mathcal{M}$ una variedad diferenciable de dimensión $n$ y sea $0 \leq k \leq n$. Una \emph{$k$-forma diferencial} (suave) sobre $\mathcal{M}$ es una asignación suave
+    \begin{align*}
+        \omega : \mathcal{M} \longrightarrow \bigsqcup_{p \in \mathcal{M}} \Lambda^k(T^*_p\mathcal{M}), \quad p \longmapsto \omega_p \in \Lambda^k(T^*_p\mathcal{M}),
+    \end{align*}
+    es decir, un campo tensorial covariante de rango $k$ totalmente antisimétrico. Denotaremos por $\Omega^k(\mathcal{M})$ al $C^\infty(\mathcal{M})$-módulo de todas las $k$-formas diferenciales sobre $\mathcal{M}$, con la convención $\Omega^0(\mathcal{M}) := C^\infty(\mathcal{M})$.
+\end{definicion}
+
+Dada una carta local $(U, \varphi)$ con coordenadas $(x^1, \dots, x^n)$, toda $k$-forma $\omega \in \Omega^k(\mathcal{M})$ se expresa localmente de manera única como
+\begin{align*}
+    \omega = \sum_{1 \leq i_1 < \dots < i_k \leq n} \omega_{i_1 \dots i_k}(x) \, dx^{i_1} \wedge \dots \wedge dx^{i_k} = \frac{1}{k!} \omega_{i_1 \dots i_k}(x) \, dx^{i_1} \wedge \dots \wedge dx^{i_k},
+\end{align*}
+donde las funciones componentes $\omega_{i_1 \dots i_k} : U \to \mathbb{R}$ son de clase $C^\infty$ y totalmente antisimétricas en sus índices.
+
+Reuniendo todos los grados desde $k = 0$ hasta $n$, obtenemos el \emph{álgebra exterior diferencial} de $\mathcal{M}$:
+\begin{align*}
+    \Omega(\mathcal{M}) := \bigoplus_{k=0}^{n} \Omega^k(\mathcal{M}),
+\end{align*}
+equipada con el producto cuña $\wedge$ definido punto a punto: $(\alpha \wedge \beta)_p := \alpha_p \wedge \beta_p$. Si $\alpha \in \Omega^p(\mathcal{M})$ y $\beta \in \Omega^q(\mathcal{M})$, entonces $\alpha \wedge \beta \in \Omega^{p+q}(\mathcal{M})$ y satisface la conmutatividad graduada:
+\begin{align*}
+    \alpha \wedge \beta = (-1)^{pq} \beta \wedge \alpha.
+\end{align*}
+
+A continuación introduciremos un operador diferencial intrínseco (independiente de coordenadas y de cualquier métrica) que generaliza el diferencial de una función $df \in \Omega^1(\mathcal{M})$ a formas de grado arbitrario.
+
+\begin{teo}(Existencia y unicidad de la derivada exterior).
+    Sea $\mathcal{M}$ una variedad diferenciable de dimensión $n$. Existe una única familia de aplicaciones $\mathbb{R}$-lineales $d : \Omega^k(\mathcal{M}) \to \Omega^{k+1}(\mathcal{M})$ (para $0 \leq k \leq n$), llamada \emph{derivada exterior}, que satisface las siguientes propiedades:
+    \begin{enumerate}
+        \item \emph{En grado $0$:} para toda función $f \in \Omega^0(\mathcal{M}) = C^\infty(\mathcal{M})$, $df$ coincide con su diferencial usual ($df(X) = X(f)$ para todo $X \in \mathfrak{X}(\mathcal{M})$).
+        \item \emph{Regla de Leibniz graduada (antiderivación):} para $\alpha \in \Omega^p(\mathcal{M})$ y $\beta \in \Omega^q(\mathcal{M})$, se cumple
+        \begin{align*}
+            d(\alpha \wedge \beta) = d\alpha \wedge \beta + (-1)^p \alpha \wedge d\beta.
+        \end{align*}
+        \item \emph{Nilpotencia ($d^2 = 0$):} para toda $k$-forma $\omega \in \Omega^k(\mathcal{M})$, se cumple
+        \begin{align*}
+            d(d\omega) = 0.
+        \end{align*}
+    \end{enumerate}
+\end{teo}
+
+\begin{proof}
+    En una carta local $(U, \varphi)$ con coordenadas $(x^1, \dots, x^n)$, si $\omega \in \Omega^k(\mathcal{M})$ tiene expresión $\omega = \sum_{I} \omega_I \, dx^{i_1} \wedge \dots \wedge dx^{i_k}$ (donde $I = (i_1 < \dots < i_k)$), los axiomas (1), (2) y (3) fuerzan la fórmula local:
+    \begin{align*}
+        d\omega = \sum_{I} d\omega_I \wedge dx^{i_1} \wedge \dots \wedge dx^{i_k} = \sum_{I} \frac{\partial \omega_I}{\partial x^j} \, dx^j \wedge dx^{i_1} \wedge \dots \wedge dx^{i_k},
+    \end{align*}
+    ya que $d(dx^i) = d(d(x^i)) = 0$. Esto demuestra la unicidad en cada carta.
+
+    Para verificar que $d^2 = 0$ en coordenadas locales, aplicamos $d$ por segunda vez:
+    \begin{align*}
+        d(d\omega) = \sum_{I} \sum_{l, j = 1}^n \frac{\partial^2 \omega_I}{\partial x^l \partial x^j} \, dx^l \wedge dx^j \wedge dx^{i_1} \wedge \dots \wedge dx^{i_k}.
+    \end{align*}
+    Como las derivadas parciales mixtas de funciones $C^\infty$ conmutan ($\frac{\partial^2 \omega_I}{\partial x^l \partial x^j} = \frac{\partial^2 \omega_I}{\partial x^j \partial x^l}$) mientras que el producto cuña es antisimétrico ($dx^l \wedge dx^j = - dx^j \wedge dx^l$), los términos simétricos y antisimétricos se cancelan por pares, dando $d(d\omega) = 0$. Finalmente, la invariancia bajo cambios de coordenadas asegura que esta definición local se pega de manera consistente sobre toda la variedad $\mathcal{M}$.
+\end{proof}
+
+\begin{definicion}(Formas cerradas y formas exactas).
+    Sea $\omega \in \Omega^k(\mathcal{M})$ una $k$-forma diferencial.
+    \begin{itemize}
+        \item Decimos que $\omega$ es \emph{cerrada} si $d\omega = 0$.
+        \item Decimos que $\omega$ es \emph{exacta} (con $k \geq 1$) si existe una $(k-1)$-forma $\eta \in \Omega^{k-1}(\mathcal{M})$ tal que $\omega = d\eta$.
+    \end{itemize}
+\end{definicion}
+
+Por la nilpotencia $d^2 = 0$, toda forma exacta es automáticamente cerrada (pues si $\omega = d\eta$, entonces $d\omega = d(d\eta) = 0$). El recíproco es válido localmente en abiertos contractibles (resultado conocido como el \emph{Lema de Poincaré}), aunque globalmente depende de la topología de $\mathcal{M}$.
+
+\begin{ejemplo}(Unificación del cálculo vectorial en $\mathbb{R}^3$).
+    En $\mathcal{M} = \mathbb{R}^3$ con coordenadas cartesianas $(x, y, z)$, la derivada exterior reproduce los tres operadores diferenciales clásicos:
+\end{ejemplo}
+    \begin{enumerate}
+        \item \emph{Gradiente ($k = 0$):} para $f \in \Omega^0(\mathbb{R}^3)$, se tiene $df = \frac{\partial f}{\partial x} dx + \frac{\partial f}{\partial y} dy + \frac{\partial f}{\partial z} dz$, cuyas componentes coinciden con $\nabla f$.
+        \item \emph{Rotacional ($k = 1$):} para una $1$-forma $\omega = A_x\,dx + A_y\,dy + A_z\,dz$ asociada a un campo $\vec{A} = (A_x, A_y, A_z)$, resulta
+        \begin{align*}
+            d\omega &= \left(\frac{\partial A_z}{\partial y} - \frac{\partial A_y}{\partial z}\right) dy \wedge dz + \left(\frac{\partial A_x}{\partial z} - \frac{\partial A_z}{\partial x}\right) dz \wedge dx \\
+                    &\quad + \left(\frac{\partial A_y}{\partial x} - \frac{\partial A_x}{\partial y}\right) dx \wedge dy,
+        \end{align*}
+        cuyas componentes son exactamente las de $\nabla \times \vec{A}$.
+        \item \emph{Divergencia ($k = 2$):} para una $2$-forma $\eta = B_x\,dy \wedge dz + B_y\,dz \wedge dx + B_z\,dx \wedge dy$ asociada a $\vec{B} = (B_x, B_y, B_z)$, se obtiene
+        \begin{align*}
+            d\eta = \left(\frac{\partial B_x}{\partial x} + \frac{\partial B_y}{\partial y} + \frac{\partial B_z}{\partial z}\right) dx \wedge dy \wedge dz = (\nabla \cdot \vec{B})\, dx \wedge dy \wedge dz.
+        \end{align*}
+    \end{enumerate}
+    Así, la identidad $d^2 = 0$ sintetiza simultáneamente las identidades vectoriales $\nabla \times (\nabla f) = \vec{0}$ (para $k=0$) y $\nabla \cdot (\nabla \times \vec{A}) = 0$ (para $k=1$).
+
+\begin{ejemplo}(Potencial electromagnético y ecuaciones homogéneas de Maxwell en CGS).
+    En el espaciotiempo de Minkowski $\mathcal{M} = \mathbb{R}^4$ con coordenadas $x^\mu = (ct, x, y, z)$ y signatura $(+,-,-,-)$, consideremos el \emph{cuadripotencial electromagnético} contravariante $A^\mu = (\phi, \vec{A})$, donde $\phi$ es el potencial escalar y $\vec{A} = (A_x, A_y, A_z)$ es el potencial vectorial.
+\end{ejemplo}
+    Bajando el índice con $\eta_{\mu\nu}$, obtenemos la $1$-forma de potencial:
+    \begin{align*}
+        A = A_\mu \, dx^\mu = \phi \, dx^0 - A_x \, dx^1 - A_y \, dx^2 - A_z \, dx^3 \in \Omega^1(\mathbb{R}^4).
+    \end{align*}
+    Definimos el tensor electromagnético de Faraday $F \in \Omega^2(\mathbb{R}^4)$ como su derivada exterior $F := dA$. Calculando en coordenadas locales:
+    \begin{align*}
+        F = d(A_\nu \, dx^\nu) = \partial_\mu A_\nu \, dx^\mu \wedge dx^\nu = \frac{1}{2} (\partial_\mu A_\nu - \partial_\nu A_\mu) \, dx^\mu \wedge dx^\nu,
+    \end{align*}
+    de donde $F_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu$. Evaluando las componentes espacio-temporales ($F_{0i}$) y puramente espaciales ($F_{ij}$) con $\partial_0 = \frac{1}{c}\frac{\partial}{\partial t}$, recuperamos directamente las expresiones de los campos en unidades gaussianas:
+    \begin{align*}
+        \vec{E} = -\nabla \phi - \frac{1}{c}\frac{\partial \vec{A}}{\partial t}, \qquad \vec{B} = \nabla \times \vec{A}.
+    \end{align*}
+    Finalmente, como $F = dA$ es una $2$-forma exacta, la nilpotencia $d^2 = 0$ implica de manera inmediata que $F$ es cerrada:
+    \begin{align*}
+        dF = d(dA) = 0.
+    \end{align*}
+    Desplegando esta ecuación por componentes ($0 = \partial_\lambda F_{\mu\nu} + \partial_\mu F_{\nu\lambda} + \partial_\nu F_{\lambda\mu}$), se obtienen las dos ecuaciones homogéneas de Maxwell en unidades gaussianas:
+    \begin{align*}
+        \nabla \cdot \vec{B} = 0, \qquad \nabla \times \vec{E} + \frac{1}{c}\frac{\partial \vec{B}}{\partial t} = \vec{0}.
+    \end{align*}
+
+\subsection{Dualidad de Hodge ($*$) y ecuaciones de Maxwell con fuentes}
+
+En la subsección anterior vimos que la derivada exterior $d$ no requiere una métrica sobre la variedad $\mathcal{M}$, lo que nos permitió deducir las ecuaciones homogéneas de Maxwell ($dF = 0$) de manera puramente topológica y diferencial. Sin embargo, para escribir las ecuaciones con fuentes (ley de Gauss eléctrica y ley de Ampère-Maxwell) y para relacionar los campos $\vec{E}$ y $\vec{B}$ con las densidades de carga y corriente, es indispensable introducir la geometría de la métrica mediante el \emph{operador estrella de Hodge}.
+
+Recordemos que en un espacio vectorial $V$ de dimensión $n$, las potencias exteriores $\Lambda^k(V^*)$ y $\Lambda^{n-k}(V^*)$ tienen exactamente la misma dimensión:
+\begin{align*}
+    \dim_{\mathbb{R}}\big(\Lambda^k(V^*)\big) = \binom{n}{k} = \binom{n}{n-k} = \dim_{\mathbb{R}}\big(\Lambda^{n-k}(V^*)\big).
+\end{align*}
+Cuando la variedad $\mathcal{M}$ está equipada con un campo métrico $g$ y una orientación, existe un isomorfismo canónico entre ambos espacios en cada punto.
+
+\begin{definicion}(Orientación y forma de volumen riemanniana).
+    Sea $\mathcal{M}$ una variedad diferenciable de dimensión $n$ dotada de un campo métrico pseudo-riemanniano
+    \begin{align*}
+      g = g_{\mu\nu}(x)\,dx^\mu \otimes dx^\nu.
+    \end{align*}
+    Diremos que $\mathcal{M}$ es \emph{orientable} si admite un atlas cuyas aplicaciones de transición tienen determinante jacobiano estrictamente positivo.
+
+    Fijada una orientación, la \emph{forma de volumen} asociada a $g$ es la $n$-forma $\mathrm{vol}_g \in \Omega^n(\mathcal{M})$ definida en cualquier carta orientada $(x^1, \dots, x^n)$ por
+    \begin{align*}
+        \mathrm{vol}_g := \sqrt{|\det(g_{\mu\nu})|} \, dx^1 \wedge dx^2 \wedge \dots \wedge dx^n,
+    \end{align*}
+    donde $\det(g_{\mu\nu})$ es el determinante de la matriz métrica en dicha carta.
+\end{definicion}
+
+En el espaciotiempo de Minkowski $(\mathbb{R}^4, \eta)$ con coordenadas $x^\mu = (ct, x, y, z)$ y signatura $(+,-,-,-)$, se cumple $\det(\eta_{\mu\nu}) = -1$, por lo que $\sqrt{|\det(\eta_{\mu\nu})|} = 1$ y la forma de volumen es simplemente
+\begin{align*}
+    \mathrm{vol}_\eta = dx^0 \wedge dx^1 \wedge dx^2 \wedge dx^3.
+\end{align*}
+
+El tensor métrico $g$ induce además un producto interno punto a punto $\langle \cdot, \cdot \rangle_g$ entre $k$-formas diferenciales. En coordenadas locales, si $\alpha = \frac{1}{k!} \alpha_{\mu_1 \dots \mu_k} dx^{\mu_1} \wedge \dots \wedge dx^{\mu_k}$ y $\beta = \frac{1}{k!} \beta_{\nu_1 \dots \nu_k} dx^{\nu_1} \wedge \dots \wedge dx^{\nu_k}$, entonces
+\begin{align*}
+    \langle \alpha, \beta \rangle_g := \frac{1}{k!} \alpha_{\mu_1 \dots \mu_k} \beta^{\mu_1 \dots \mu_k},
+\end{align*}
+donde los índices de $\beta$ se suben con el tensor métrico inverso $g^{\mu\nu}$.
+
+\begin{definicion}(Operador estrella de Hodge).
+    Sea $(\mathcal{M}, g)$ una variedad pseudo-riemanniana orientada de dimensión $n$. El \emph{operador estrella de Hodge} es el único isomorfismo $C^\infty(\mathcal{M})$-lineal
+    \begin{align*}
+        * : \Omega^k(\mathcal{M}) \xrightarrow{\;\sim\;} \Omega^{n-k}(\mathcal{M})
+    \end{align*}
+    definido para cada $0 \leq k \leq n$ por la condición de que, para todo par de $k$-formas $\alpha, \beta \in \Omega^k(\mathcal{M})$, se cumpla
+    \begin{align*}
+        \alpha \wedge ({*}\beta) = \langle \alpha, \beta \rangle_g \, \mathrm{vol}_g.
+    \end{align*}
+\end{definicion}
+
+En coordenadas locales orientadas, utilizando el \emph{símbolo completamente antisimétrico de Levi-Civita} $\epsilon_{\mu_1 \dots \mu_n}$ (con $\epsilon_{0123} = +1$ en dimensión $4$), el dual de Hodge de una $k$-forma $\beta = \frac{1}{k!} \beta_{\mu_1 \dots \mu_k} dx^{\mu_1} \wedge \dots \wedge dx^{\mu_k}$ posee componentes dadas por
+\begin{align*}
+    ({*}\beta)_{\nu_{k+1} \dots \nu_n} = \frac{1}{k!} \sqrt{|\det(g)|} \, \beta^{\mu_1 \dots \mu_k} \epsilon_{\mu_1 \dots \mu_k \nu_{k+1} \dots \nu_n}.
+\end{align*}
+
+\begin{prop}(Propiedad involutiva del operador de Hodge).
+    Sea $(\mathcal{M}, g)$ una variedad pseudo-riemanniana orientada de dimensión $n$ cuya métrica tiene $s$ valores propios negativos (por ejemplo, $s = 0$ en geometría riemanniana y $s = 3$ en Minkowski con signatura $+---$). Para toda $k$-forma $\alpha \in \Omega^k(\mathcal{M})$, se cumple
+    \begin{align*}
+        {*}({*}\alpha) = (-1)^{k(n-k) + s} \alpha.
+    \end{align*}
+    En particular, en el espaciotiempo de Minkowski ($n = 4$, $s = 3$), sobre $2$-formas ($k = 2$) se tiene ${*}({*}F) = (-1)^{4 + 3} F = -F$.
+\end{prop}
+
+\begin{ejemplo}(Dual de Hodge del tensor de Faraday en Minkowski).
+    Consideremos en $(\mathbb{R}^4, \eta)$ la $2$-forma electromagnética $F = \frac{1}{2} F_{\mu\nu} \, dx^\mu \wedge dx^\nu$ en unidades gaussianas. Evaluando ${*}F \in \Omega^2(\mathbb{R}^4)$ mediante la definición, se obtiene para los elementos básicos:
+    \begin{align*}
+        *(dx^0 \wedge dx^1) &= -dx^2 \wedge dx^3, & *(dx^2 \wedge dx^3) &= dx^0 \wedge dx^1, \\
+        *(dx^0 \wedge dx^2) &= -dx^3 \wedge dx^1, & *(dx^3 \wedge dx^1) &= dx^0 \wedge dx^2, \\
+        *(dx^0 \wedge dx^3) &= -dx^1 \wedge dx^2, & *(dx^1 \wedge dx^2) &= dx^0 \wedge dx^3.
+    \end{align*}
+    Aplicando estas relaciones al despliegue de $F$ del Capítulo 2, encontramos que el tensor dual ${*}F = \frac{1}{2} ({*}F)_{\mu\nu} \, dx^\mu \wedge dx^\nu$ equivale simplemente a realizar la transformación de dualidad electromagnética $\vec{E} \mapsto \vec{B}$ y $\vec{B} \mapsto -\vec{E}$:
+    \begin{align*}
+        {*}F &= B_x \, dx^0 \wedge dx^1 + B_y \, dx^0 \wedge dx^2 + B_z \, dx^0 \wedge dx^3 \\
+             &\quad + E_z \, dx^1 \wedge dx^2 - E_y \, dx^1 \wedge dx^3 + E_x \, dx^2 \wedge dx^3.
+    \end{align*}
+\end{ejemplo}
+
+Ahora tenemos todas las herramientas para acoplar el campo electromagnético a las fuentes materiales. En unidades gaussianas, la densidad de carga $\rho$ y la densidad de corriente tridimensional $\vec{J} = (J_x, J_y, J_z)$ se agrupan en el \emph{cuadrivector de corriente} contravariante
+\begin{align*}
+    J^\mu = (c\rho, \vec{J}) = (c\rho, J_x, J_y, J_z).
+\end{align*}
+Bajando el índice con $\eta_{\mu\nu}$, obtenemos la $1$-forma de corriente $J = J_\mu \, dx^\mu = c\rho\,dx^0 - J_x\,dx^1 - J_y\,dx^2 - J_z\,dx^3 \in \Omega^1(\mathbb{R}^4)$. Aplicando el operador estrella de Hodge a $J$, obtenemos la $3$-forma de corriente ${*}J \in \Omega^3(\mathbb{R}^4)$:
+\begin{align*}
+    {*}J &= c\rho \, dx^1 \wedge dx^2 \wedge dx^3 - J_x \, dx^0 \wedge dx^2 \wedge dx^3 \\
+         &\quad - J_y \, dx^0 \wedge dx^3 \wedge dx^1 - J_z \, dx^0 \wedge dx^1 \wedge dx^2.
+\end{align*}
+
+\begin{teo}(Ecuaciones de Maxwell en forma covariante en CGS).
+    En el espaciotiempo de Minkowski $(\mathbb{R}^4, \eta)$, las cuatro ecuaciones de Maxwell en el vacío con fuentes en unidades gaussianas equivalen exactamente al par de ecuaciones diferenciales exteriores:
+    \begin{align*}
+        dF = 0, \qquad d({*}F) = \frac{4\pi}{c} {*}J.
+    \end{align*}
+    Además, aplicando la derivada exterior a la segunda ecuación y usando $d^2 = 0$, se deduce automáticamente la ecuación de continuidad (conservación de la carga eléctrica):
+    \begin{align*}
+        d({*}J) = 0 \quad \Longleftrightarrow \quad \frac{\partial \rho}{\partial t} + \nabla \cdot \vec{J} = 0.
+    \end{align*}
+\end{teo}
+
+\begin{proof}
+    Ya demostramos en la Subsección 3.3 que $dF = 0$ equivale a las dos ecuaciones homogéneas $\nabla \cdot \vec{B} = 0$ y $\nabla \times \vec{E} + \frac{1}{c}\frac{\partial \vec{B}}{\partial t} = \vec{0}$.
+
+    Para la ecuación con fuentes, calculamos la derivada exterior de la $2$-forma ${*}F$ obtenida en el ejemplo anterior (usando $\partial_0 = \frac{1}{c}\frac{\partial}{\partial t}$). Agrupando los coeficientes de los cuatro elementos de la base de $3$-formas $\{dx^1 \wedge dx^2 \wedge dx^3, \; dx^0 \wedge dx^2 \wedge dx^3, \; dx^0 \wedge dx^3 \wedge dx^1, \; dx^0 \wedge dx^1 \wedge dx^2\}$, resulta:
+    \begin{align*}
+        d({*}F) &= (\nabla \cdot \vec{E}) \, dx^1 \wedge dx^2 \wedge dx^3 \\
+                &\quad + \left(\frac{1}{c}\frac{\partial E_x}{\partial t} - (\nabla \times \vec{B})_x\right) dx^0 \wedge dx^2 \wedge dx^3 \\
+                &\quad + \left(\frac{1}{c}\frac{\partial E_y}{\partial t} - (\nabla \times \vec{B})_y\right) dx^0 \wedge dx^3 \wedge dx^1 \\
+                &\quad + \left(\frac{1}{c}\frac{\partial E_z}{\partial t} - (\nabla \times \vec{B})_z\right) dx^0 \wedge dx^1 \wedge dx^2.
+    \end{align*}
+    Igualando término a término con $\frac{4\pi}{c} {*}J$, obtenemos:
+    \begin{align*}
+        \nabla \cdot \vec{E} = 4\pi \rho, \qquad \nabla \times \vec{B} - \frac{1}{c}\frac{\partial \vec{E}}{\partial t} = \frac{4\pi}{c} \vec{J},
+    \end{align*}
+    que son exactamente la ley de Gauss eléctrica y la ley de Ampère-Maxwell en unidades gaussianas. Finalmente, aplicando $d$ a ambos lados de $d({*}F) = \frac{4\pi}{c} {*}J$, la nilpotencia $d^2 = 0$ entrega $0 = d(d({*}F)) = \frac{4\pi}{c} d({*}J)$, que en coordenadas se expande como $\left(\frac{\partial \rho}{\partial t} + \nabla \cdot \vec{J}\right) dx^0 \wedge dx^1 \wedge dx^2 \wedge dx^3 = 0$.
+\end{proof}
+
+\newpage
+\section{Geometría Riemanniana y Relatividad General}
+En el capítulo anterior formulamos las ecuaciones de Maxwell utilizando únicamente formas diferenciales y la derivada exterior $d$. Sin embargo, la derivada exterior actúa exclusivamente sobre tensores totalmente antisimétricos. Cuando intentamos estudiar la dinámica de la propia geometría del espaciotiempo —donde intervienen tensores simétricos como la métrica $g_{\mu\nu}$, la curvatura o el tensor energía-momentum $T^{\mu\nu}$—, necesitamos un método general para derivar campos tensoriales arbitrarios de tipo $(r,s)$.
+
+En este capítulo final introduciremos la noción de \emph{conexión afín} y \emph{derivada covariante} $\nabla$, seleccionaremos la única conexión compatible con la métrica (la conexión de Levi-Civita), definiremos el tensor de curvatura de Riemann y culminaremos deduciendo las ecuaciones de campo de Einstein de la Relatividad General en unidades gaussianas (CGS).
+
+\subsection{Conexión afín y derivada covariante ($\nabla_\mu$)}
+
+Para entender por qué necesitamos una nueva derivada en variedades curvas, observemos qué ocurre si intentamos derivar las componentes $V^\nu(x)$ de un campo vectorial $V = V^\nu \partial_\nu \in \mathfrak{X}(\mathcal{M})$ mediante derivadas parciales ordinarias $\partial_\mu V^\nu$.
+
+Bajo un cambio de coordenadas $x^\mu \mapsto \tilde{x}^\alpha$, sabemos que las componentes de un vector transforman como $\tilde{V}^\beta = \frac{\partial \tilde{x}^\beta}{\partial x^\nu} V^\nu$. Al derivar ambos lados respecto a $\tilde{x}^\alpha$ usando la regla de la cadena y la regla del producto, obtenemos:
+\begin{align*}
+    \frac{\partial \tilde{V}^\beta}{\partial \tilde{x}^\alpha} = \frac{\partial x^\mu}{\partial \tilde{x}^\alpha} \frac{\partial \tilde{x}^\beta}{\partial x^\nu} \frac{\partial V^\nu}{\partial x^\mu} + \frac{\partial x^\mu}{\partial \tilde{x}^\alpha} \frac{\partial^2 \tilde{x}^\beta}{\partial x^\mu \partial x^\nu} V^\nu.
+\end{align*}
+El segundo término, que contiene segundas derivadas de las coordenadas, viola la ley de transformación tensorial demostrada en el Capítulo 2. Geométricamente, esto sucede porque restar $V(p + \Delta x)$ y $V(p)$ involucra vectores que viven en \emph{espacios tangentes distintos} ($T_{p+\Delta x}\mathcal{M}$ y $T_p\mathcal{M}$), los cuales no pueden compararse sin una regla adicional que los conecte.
+
+\begin{definicion}(Conexión afín).
+    Sea $\mathcal{M}$ una variedad diferenciable. Una \emph{conexión afín} sobre $\mathcal{M}$ es una aplicación $\mathbb{R}$-bilineal
+    \begin{align*}
+        \nabla : \mathfrak{X}(\mathcal{M}) \times \mathfrak{X}(\mathcal{M}) \longrightarrow \mathfrak{X}(\mathcal{M}), \quad (X, Y) \longmapsto \nabla_X Y,
+    \end{align*}
+    llamada \emph{derivada covariante de $Y$ a lo largo de $X$}, que satisface las siguientes propiedades para todo $f \in C^\infty(\mathcal{M})$ y todos $X, Y \in \mathfrak{X}(\mathcal{M})$:
+    \begin{enumerate}
+        \item \emph{$C^\infty(\mathcal{M})$-linealidad en la dirección:} $\nabla_{fX} Y = f \nabla_X Y$.
+        \item \emph{Regla de Leibniz en el campo derivado:} $\nabla_X (fY) = X(f) Y + f \nabla_X Y$.
+    \end{enumerate}
+\end{definicion}
+
+La primera condición asegura que el valor de $(\nabla_X Y)_p$ depende únicamente del vector tangente $X_p \in T_p\mathcal{M}$ en el punto $p$ (propiedad tensorial en $X$). La segunda condición garantiza que $\nabla_X$ se comporta como una derivación direccional sobre los campos vectoriales.
+
+Dada una carta local $(U, \varphi)$ con coordenadas $(x^0, \dots, x^{n-1})$ y base coordenada $\{\partial_\mu\}$, denotamos abreviadamente $\nabla_\mu := \nabla_{\partial_\mu}$. Como $\nabla_\mu \partial_\nu$ es un campo vectorial suave en $U$, se descompone de manera única en la base coordenada mediante ciertas funciones suaves llamadas \emph{coeficientes de conexión}:
+\begin{align*}
+    \nabla_\mu \partial_\nu = \Gamma^\rho_{\mu\nu} \, \partial_\rho.
+\end{align*}
+
+\begin{prop}(Expresión local de la derivada covariante de un vector).
+    En coordenadas locales, la derivada covariante de un campo vectorial $Y = Y^\nu \partial_\nu$ a lo largo de $X = X^\mu \partial_\mu$ tiene componentes dadas por
+    \begin{align*}
+        \nabla_X Y = X^\mu (\nabla_\mu Y^\nu) \, \partial_\nu, \quad \text{donde} \quad \nabla_\mu Y^\nu := \partial_\mu Y^\nu + \Gamma^\nu_{\mu\rho} Y^\rho.
+    \end{align*}
+\end{prop}
+
+\begin{proof}
+    Aplicando sucesivamente la $C^\infty(\mathcal{M})$-linealidad en la primera entrada y la regla de Leibniz en la segunda entrada de $\nabla$:
+    \begin{align*}
+        \nabla_X Y &= \nabla_{X^\mu \partial_\mu} (Y^\nu \partial_\nu) = X^\mu \nabla_\mu (Y^\nu \partial_\nu) \\
+                   &= X^\mu \big((\partial_\mu Y^\nu) \partial_\nu + Y^\nu (\nabla_\mu \partial_\nu)\big) \\
+                   &= X^\mu \big((\partial_\mu Y^\nu) \partial_\nu + Y^\nu \Gamma^\rho_{\mu\nu} \partial_\rho\big).
+    \end{align*}
+    Renombrando los índices mudos $\nu \leftrightarrow \rho$ en el segundo término dentro del paréntesis, obtenemos
+    \begin{align*}
+        \nabla_X Y = X^\mu \big(\partial_\mu Y^\nu + \Gamma^\nu_{\mu\rho} Y^\rho\big) \partial_\nu = X^\mu (\nabla_\mu Y^\nu) \, \partial_\nu. \qedhere
+    \end{align*}
+\end{proof}
+
+Bajo un cambio de coordenadas $x^\mu \mapsto \tilde{x}^\alpha$, los coeficientes $\Gamma^\rho_{\mu\nu}$ \emph{no} transforman como un tensor: su ley de transformación incorpora precisamente el término no homogéneo de segundas derivadas necesario para cancelar la anomalía de $\partial_\mu Y^\nu$, garantizando que $\nabla_\mu Y^\nu$ transforme genuinamente como un campo tensorial de tipo $(1,1)$.
+
+Una vez definida $\nabla_X$ sobre funciones ($X(f)$) y sobre campos vectoriales ($\nabla_X Y$), podemos extenderla de manera única a campos tensoriales de cualquier tipo $(r,s)$ exigiendo que respete la regla de Leibniz respecto al producto tensorial y conmute con las contracciones.
+
+\begin{teo}(Extensión de $\nabla$ a campos tensoriales arbitrarios).
+    Toda conexión afín $\nabla$ sobre $\mathcal{M}$ se extiende de manera única a un operador diferencial $\nabla_X : \mathcal{T}^r_s(\mathcal{M}) \to \mathcal{T}^r_s(\mathcal{M})$ (para todo $X \in \mathfrak{X}(\mathcal{M})$) que satisface:
+    \begin{enumerate}
+        \item En grado $(0,0)$ coincide con $\nabla_X f = X(f)$, y en grado $(1,0)$ con $\nabla_X Y$.
+        \item \emph{Regla de Leibniz sobre productos tensoriales:} para cualesquiera campos tensoriales $T$ y $S$,
+        \begin{align*}
+            \nabla_X (T \otimes S) = (\nabla_X T) \otimes S + T \otimes (\nabla_X S).
+        \end{align*}
+        \item \emph{Conmutatividad con contracciones:} $\nabla_X \big(C^a_b(T)\big) = C^a_b(\nabla_X T)$.
+    \end{enumerate}
+\end{teo}
+
+En particular, aplicando las reglas (2) y (3) a la evaluación $\omega(Y) = C^1_1(Y \otimes \omega)$ para una $1$-forma $\omega \in \Omega^1(\mathcal{M})$ y un campo vectorial $Y \in \mathfrak{X}(\mathcal{M})$, resulta
+\begin{align*}
+    X\big(\omega(Y)\big) = \nabla_X \big(\omega(Y)\big) = (\nabla_X \omega)(Y) + \omega(\nabla_X Y),
+\end{align*}
+de donde se despeja la acción de $\nabla$ sobre $1$-formas: $(\nabla_X \omega)(Y) = X\big(\omega(Y)\big) - \omega(\nabla_X Y)$. En coordenadas locales, para una $1$-forma $\omega = \omega_\nu \, dx^\nu$ y para un tensor general $T \in \mathcal{T}^r_s(\mathcal{M})$, las componentes de la derivada covariante $\nabla_\mu T$ se escriben como:
+\begin{align*}
+    \nabla_\mu \omega_\nu &= \partial_\mu \omega_\nu - \Gamma^\rho_{\mu\nu} \omega_\rho, \\
+    \nabla_\mu T^{\alpha_1 \dots \alpha_r}_{\phantom{\alpha_1 \dots \alpha_r} \beta_1 \dots \beta_s} &= \partial_\mu T^{\alpha_1 \dots \alpha_r}_{\phantom{\alpha_1 \dots \alpha_r} \beta_1 \dots \beta_s} + \sum_{k=1}^r \Gamma^{\alpha_k}_{\mu\rho} T^{\alpha_1 \dots \rho \dots \alpha_r}_{\phantom{\alpha_1 \dots \rho \dots \alpha_r} \beta_1 \dots \beta_s} - \sum_{l=1}^s \Gamma^\rho_{\mu\beta_l} T^{\alpha_1 \dots \alpha_r}_{\phantom{\alpha_1 \dots \alpha_r} \beta_1 \dots \rho \dots \beta_s}.
+\end{align*}
+Nótese la regla mnemotécnica: cada índice contravariante (arriba) aporta un término con signo positivo $+\Gamma$, mientras que cada índice covariante (abajo) aporta un término con signo negativo $-\Gamma$.
+
+\begin{ejemplo}(Derivada covariante en el espacio plano con coordenadas curvilíneas).
+    En el espacio euclidiano $\mathbb{R}^2$ con métrica plana, en coordenadas cartesianas $(x, y)$ todos los coeficientes de conexión se anulan ($\Gamma^\rho_{\mu\nu} = 0$) y la derivada covariante coincide con la derivada parcial ordinaria ($\nabla_\mu = \partial_\mu$).
+
+    Sin embargo, al pasar a coordenadas polares $(r, \theta)$ mediante $x = r\cos\theta$ e $y = r\sin\theta$, los vectores de la base $\partial_r$ y $\partial_\theta$ cambian de dirección y longitud de punto a punto. Esto genera coeficientes de conexión no nulos:
+    \begin{align*}
+        \Gamma^r_{\theta\theta} = -r, \qquad \Gamma^\theta_{r\theta} = \Gamma^\theta_{\theta r} = \frac{1}{r},
+    \end{align*}
+    siendo nulos los restantes. Así, los coeficientes $\Gamma^\rho_{\mu\nu}$ miden cómo giran o se estiran los vectores de la base coordenada al desplazarnos sobre la variedad.
+\end{ejemplo}
+\subsection{Conexión de Levi-Civita, símbolos de Christoffel ($\Gamma^\rho_{\mu\nu}$) y geodésicas}
+
+En una variedad diferenciable arbitraria existen infinitas conexiones afines posibles. Sin embargo, cuando la variedad está dotada de un campo métrico pseudo-riemanniano $g = g_{\mu\nu}(x)\,dx^\mu \otimes dx^\nu$, existe una única conexión distinguida que preserva las longitudes y ángulos al transportar vectores y carece de torsión: la \emph{conexión de Levi-Civita}.
+
+Antes de enunciar este resultado central, necesitamos medir cuánto falla el conmutador de dos campos vectoriales frente a la diferencia de sus derivadas covariantes. Recordemos que dados dos campos vectoriales $X, Y \in \mathfrak{X}(\mathcal{M})$, su \emph{corchete de Lie} $[X, Y] \in \mathfrak{X}(\mathcal{M})$ es el campo vectorial definido por $[X, Y](f) := X(Y(f)) - Y(X(f))$ para todo $f \in C^\infty(\mathcal{M})$ (en coordenadas locales, $[X, Y]^\rho = X^\mu \partial_\mu Y^\rho - Y^\mu \partial_\mu X^\rho$, y en particular $[\partial_\mu, \partial_\nu] = 0$).
+
+\begin{definicion}(Torsión y compatibilidad métrica).
+    Sea $(\mathcal{M}, g)$ una variedad pseudo-riemanniana equipada con una conexión afín $\nabla$.
+    \begin{enumerate}
+        \item El \emph{tensor de torsión} de $\nabla$ es la aplicación $C^\infty(\mathcal{M})$-bilineal $T : \mathfrak{X}(\mathcal{M}) \times \mathfrak{X}(\mathcal{M}) \to \mathfrak{X}(\mathcal{M})$ definida por
+        \begin{align*}
+            T(X, Y) := \nabla_X Y - \nabla_Y X - [X, Y].
+        \end{align*}
+        Diremos que $\nabla$ es \emph{libre de torsión} (o simétrica) si $T \equiv 0$. En coordenadas locales, como $[\partial_\mu, \partial_\nu] = 0$, esto equivale a que los coeficientes de conexión sean simétricos en sus índices inferiores:
+        \begin{align*}
+            \Gamma^\rho_{\mu\nu} = \Gamma^\rho_{\nu\mu}.
+        \end{align*}
+        \item Diremos que $\nabla$ es \emph{compatible con la métrica} $g$ si la derivada covariante del campo métrico se anula idénticamente: $\nabla g = 0$; es decir, para todos $X, Y, Z \in \mathfrak{X}(\mathcal{M})$ se cumple
+        \begin{align*}
+            X\big(g(Y, Z)\big) = g(\nabla_X Y, Z) + g(Y, \nabla_X Z),
+        \end{align*}
+        lo que en coordenadas locales se expresa como $\nabla_\rho g_{\mu\nu} = \partial_\rho g_{\mu\nu} - \Gamma^\sigma_{\rho\mu} g_{\sigma\nu} - \Gamma^\sigma_{\rho\nu} g_{\mu\sigma} = 0$.
+    \end{enumerate}
+\end{definicion}
+
+\begin{teo}(Teorema fundamental de la Geometría Riemanniana).
+    Sea $(\mathcal{M}, g)$ una variedad pseudo-riemanniana. Existe una \emph{única} conexión afín $\nabla$ sobre $\mathcal{M}$ que es simultáneamente libre de torsión y compatible con la métrica $g$, llamada \emph{conexión de Levi-Civita}.
+
+    En coordenadas locales $(x^0, \dots, x^{n-1})$, sus coeficientes de conexión —denominados \emph{símbolos de Christoffel}— quedan determinados de forma única a partir de las primeras derivadas de la métrica mediante
+    \begin{align*}
+        \Gamma^\rho_{\mu\nu} = \frac{1}{2} g^{\rho\sigma} \big(\partial_\mu g_{\nu\sigma} + \partial_\nu g_{\mu\sigma} - \partial_\sigma g_{\mu\nu}\big).
+    \end{align*}
+\end{teo}
+
+\begin{proof}
+    Para demostrar la unicidad y obtener la fórmula en coordenadas, escribimos la condición de compatibilidad métrica $\nabla_\alpha g_{\beta\gamma} = 0$ permutando cíclicamente los tres índices $(\mu, \nu, \sigma)$:
+    \begin{align*}
+        \partial_\mu g_{\nu\sigma} &= \Gamma^\lambda_{\mu\nu} g_{\lambda\sigma} + \Gamma^\lambda_{\mu\sigma} g_{\nu\lambda}, \\
+        \partial_\nu g_{\sigma\mu} &= \Gamma^\lambda_{\nu\sigma} g_{\lambda\mu} + \Gamma^\lambda_{\nu\mu} g_{\sigma\lambda}, \\
+        -\partial_\sigma g_{\mu\nu} &= -\Gamma^\lambda_{\sigma\mu} g_{\lambda\nu} - \Gamma^\lambda_{\sigma\nu} g_{\mu\lambda}.
+    \end{align*}
+    Sumando las tres ecuaciones, utilizando la simetría de la métrica ($g_{\alpha\beta} = g_{\beta\alpha}$) y la ausencia de torsión ($\Gamma^\lambda_{\alpha\beta} = \Gamma^\lambda_{\beta\alpha}$), se cancelan cuatro de los seis términos del lado derecho, quedando:
+    \begin{align*}
+        \partial_\mu g_{\nu\sigma} + \partial_\nu g_{\sigma\mu} - \partial_\sigma g_{\mu\nu} = 2 \Gamma^\lambda_{\mu\nu} g_{\lambda\sigma}.
+    \end{align*}
+    Contrayendo ambos lados con $\frac{1}{2} g^{\rho\sigma}$ y recordando que $g^{\rho\sigma} g_{\lambda\sigma} = \delta^\rho_\lambda$, despejamos
+    \begin{align*}
+        \Gamma^\rho_{\mu\nu} = \frac{1}{2} g^{\rho\sigma} \big(\partial_\mu g_{\nu\sigma} + \partial_\nu g_{\mu\sigma} - \partial_\sigma g_{\mu\nu}\big).
+    \end{align*}
+    Recíprocamente, definir los coeficientes mediante esta expresión en cada carta garantiza que $\Gamma^\rho_{\mu\nu} = \Gamma^\rho_{\nu\mu}$ y que $\nabla_\rho g_{\mu\nu} = 0$, y su unicidad asegura que las expresiones locales coincidan en los traslapes de cartas definiendo una conexión global sobre $\mathcal{M}$.
+\end{proof}
+
+Una de las consecuencias físicas más profundas de la conexión de Levi-Civita es la generalización de la primera ley de Newton (movimiento rectilíneo uniforme) a espacios curvos: las \emph{geodésicas}.
+
+Dada una curva suave $\gamma: I \to \mathcal{M}$ parametrizada por $\lambda \in I \subseteq \mathbb{R}$, con vector tangente $u^\mu = \frac{dx^\mu}{d\lambda}$, decimos que un campo vectorial $V$ definido a lo largo de $\gamma$ se \emph{transporta paralelamente} si su derivada covariante a lo largo de la curva se anula:
+\begin{align*}
+    \frac{DV^\mu}{d\lambda} := u^\nu \nabla_\nu V^\mu = \frac{dV^\mu}{d\lambda} + \Gamma^\mu_{\nu\rho} \frac{dx^\nu}{d\lambda} V^\rho = 0.
+\end{align*}
+
+\begin{definicion}(Curva geodésica).
+    Una curva suave $\gamma: I \to \mathcal{M}$ con vector tangente $u^\mu = \frac{dx^\mu}{d\lambda}$ se denomina \emph{geodésica} si transporta paralelamente su propio vector tangente ($\nabla_u u = 0$). En coordenadas locales, sus funciones coordenadas $x^\mu(\lambda)$ satisfacen la \emph{ecuación de las geodésicas}:
+    \begin{align*}
+        \frac{d^2 x^\mu}{d\lambda^2} + \Gamma^\mu_{\nu\rho} \frac{dx^\nu}{d\lambda} \frac{dx^\rho}{d\lambda} = 0.
+    \end{align*}
+\end{definicion}
+
+\begin{ejemplo}(Límite newtoniano del movimiento geodésico en Relatividad General).
+    En Relatividad General, una partícula libre en caída libre bajo la acción exclusiva de la gravedad sigue una geodésica temporal en el espaciotiempo curvo $(\mathcal{M}, g)$, parametrizada por el tiempo propio $\tau$ ($ds^2 = c^2 d\tau^2$). Consideremos un campo gravitacional débil y estático, donde la métrica es una pequeña perturbación de Minkowski:
+\end{ejemplo}
+    \begin{align*}
+        g_{\mu\nu} = \eta_{\mu\nu} + h_{\mu\nu}, \quad \text{con } |h_{\mu\nu}| \ll 1 \text{ y } \partial_0 h_{\mu\nu} = 0.
+    \end{align*}
+    Para una partícula que se mueve lentamente ($v \ll c$), se tiene $\frac{dx^0}{d\tau} \approx c$ y $\frac{dx^i}{d\tau} \ll c$, por lo que la ecuación de las geodésicas se reduce a primer orden a
+    \begin{align*}
+        \frac{d^2 x^i}{dt^2} \approx -c^2 \Gamma^i_{00}.
+    \end{align*}
+    Calculando el símbolo de Christoffel correspondiente con $\eta^{ij} = -\delta^{ij}$ y $\partial_0 g_{\mu\nu} = 0$:
+    \begin{align*}
+        \Gamma^i_{00} = \frac{1}{2} \eta^{i\sigma} \big(2\partial_0 h_{0\sigma} - \partial_\sigma h_{00}\big) = \frac{1}{2} \delta^{ij} \partial_j h_{00}.
+    \end{align*}
+    Sustituyendo este resultado, obtenemos $\frac{d^2 \vec{x}}{dt^2} \approx -\frac{c^2}{2} \nabla h_{00}$. Comparando con la ley de gravitación de Newton $\frac{d^2 \vec{x}}{dt^2} = -\nabla \Phi$ (donde $\Phi$ es el potencial gravitacional), identificamos directamente la componente temporal de la métrica:
+    \begin{align*}
+        g_{00} \approx 1 + \frac{2\Phi}{c^2}.
+    \end{align*}
+    Así, la aceleración gravitacional clásica emerge como un efecto puramente geométrico codificado en los símbolos de Christoffel $\Gamma^\mu_{\nu\rho}$.
+\subsection{Curvatura de Riemann ($R^\rho_{\;\sigma\mu\nu}$), tensor de Ricci y tensor de Einstein}
+
+En un espacio plano con coordenadas cartesianas, las derivadas parciales conmutan ($\partial_\mu \partial_\nu V^\rho = \partial_\nu \partial_\mu V^\rho$). Sin embargo, en una variedad curva las derivadas covariantes $\nabla_\mu$ y $\nabla_\nu$ \emph{no conmutan}: transportar paralelamente un vector a lo largo de dos caminos distintos entre los mismos puntos produce vectores diferentes. Esta obstrucción mide de manera intrínseca la curvatura del espaciotiempo.
+
+\begin{definicion}(Tensor de curvatura de Riemann).
+    Sea $(\mathcal{M}, g)$ una variedad pseudo-riemanniana equipada con su conexión de Levi-Civita $\nabla$. El \emph{tensor de curvatura de Riemann} es la aplicación $C^\infty(\mathcal{M})$-multilineal
+    \begin{align*}
+        R : \mathfrak{X}(\mathcal{M}) \times \mathfrak{X}(\mathcal{M}) \times \mathfrak{X}(\mathcal{M}) \longrightarrow \mathfrak{X}(\mathcal{M})
+    \end{align*}
+    definida para cualesquiera campos vectoriales $X, Y, Z \in \mathfrak{X}(\mathcal{M})$ mediante
+    \begin{align*}
+        R(X, Y)Z := \nabla_X \nabla_Y Z - \nabla_Y \nabla_X Z - \nabla_{[X, Y]} Z.
+    \end{align*}
+\end{definicion}
+
+Por la caracterización multilineal vista en la Subsección 3.2, $R$ define un campo tensorial suave de tipo $(1,3)$ en $\mathcal{T}^1_3(\mathcal{M})$. En una carta local con base coordenada $\{\partial_\mu\}$ (donde $[\partial_\mu, \partial_\nu] = 0$), sus componentes $R^\rho_{\phantom{\rho}\sigma\mu\nu}$ quedan definidas por
+\begin{align*}
+    R(\partial_\mu, \partial_\nu)\partial_\sigma = [\nabla_\mu, \nabla_\nu]\partial_\sigma = R^\rho_{\phantom{\rho}\sigma\mu\nu} \, \partial_\rho.
+\end{align*}
+
+\begin{prop}(Expresión en coordenadas e identidad de Ricci).
+    En coordenadas locales $(x^0, \dots, x^{n-1})$, las componentes del tensor de curvatura de Riemann se expresan a partir de los símbolos de Christoffel mediante
+    \begin{align*}
+        R^\rho_{\phantom{\rho}\sigma\mu\nu} = \partial_\mu \Gamma^\rho_{\nu\sigma} - \partial_\nu \Gamma^\rho_{\mu\sigma} + \Gamma^\rho_{\mu\lambda} \Gamma^\lambda_{\nu\sigma} - \Gamma^\rho_{\nu\lambda} \Gamma^\lambda_{\mu\sigma}.
+    \end{align*}
+    Además, para todo campo vectorial $Z = Z^\sigma \partial_\sigma$, el conmutador de las derivadas covariantes obedece la \emph{identidad de Ricci}:
+    \begin{align*}
+        (\nabla_\mu \nabla_\nu - \nabla_\nu \nabla_\mu) Z^\rho = R^\rho_{\phantom{\rho}\sigma\mu\nu} Z^\sigma.
+    \end{align*}
+\end{prop}
+
+\begin{proof}
+    Calculamos directamente $\nabla_\mu (\nabla_\nu \partial_\sigma)$ usando la definición de los símbolos de Christoffel y la regla de Leibniz:
+    \begin{align*}
+        \nabla_\mu (\nabla_\nu \partial_\sigma) &= \nabla_\mu \big(\Gamma^\lambda_{\nu\sigma} \partial_\lambda\big) \\
+        &= (\partial_\mu \Gamma^\lambda_{\nu\sigma}) \partial_\lambda + \Gamma^\lambda_{\nu\sigma} \Gamma^\rho_{\mu\lambda} \partial_\rho \\
+        &= \big(\partial_\mu \Gamma^\rho_{\nu\sigma} + \Gamma^\rho_{\mu\lambda} \Gamma^\lambda_{\nu\sigma}\big) \partial_\rho.
+    \end{align*}
+    Intercambiando los índices $\mu \leftrightarrow \nu$ y restando ambas expresiones, obtenemos exactamente la fórmula de $R^\rho_{\phantom{\rho}\sigma\mu\nu}$. La identidad de Ricci se sigue de aplicar $[\nabla_\mu, \nabla_\nu]$ a $Z = Z^\sigma \partial_\sigma$ y notar que $\partial_\mu \partial_\nu Z^\rho = \partial_\nu \partial_\mu Z^\rho$ se cancela junto con los términos cruzados gracias a la simetría $\Gamma^\lambda_{\mu\nu} = \Gamma^\lambda_{\nu\mu}$.
+\end{proof}
+
+Bajando el primer índice con el campo métrico ($R_{\rho\sigma\mu\nu} := g_{\rho\lambda} R^\lambda_{\phantom{\lambda}\sigma\mu\nu}$), el tensor totalmente covariante de Riemann posee simetrías algebraicas y diferenciales fundamentales que reducen drásticamente su número de componentes independientes (de $n^4$ a $\frac{1}{12} n^2(n^2 - 1)$, es decir, $20$ componentes independientes en dimensión $n = 4$).
+
+\begin{prop}(Simetrías e identidades de Bianchi).
+    El tensor de Riemann satisface las siguientes propiedades:
+    \begin{enumerate}
+        \item \emph{Antisimetrías:} $R_{\rho\sigma\mu\nu} = -R_{\rho\sigma\nu\mu} = -R_{\sigma\rho\mu\nu}$.
+        \item \emph{Simetría de intercambio de bloques:} $R_{\rho\sigma\mu\nu} = R_{\mu\nu\rho\sigma}$.
+        \item \emph{Primera identidad de Bianchi (algebraica):}
+        \begin{align*}
+            R^\rho_{\phantom{\rho}\sigma\mu\nu} + R^\rho_{\phantom{\rho}\mu\nu\sigma} + R^\rho_{\phantom{\rho}\nu\sigma\mu} = 0.
+        \end{align*}
+        \item \emph{Segunda identidad de Bianchi (diferencial):}
+        \begin{align*}
+            \nabla_\lambda R^\rho_{\phantom{\rho}\sigma\mu\nu} + \nabla_\mu R^\rho_{\phantom{\rho}\sigma\nu\lambda} + \nabla_\nu R^\rho_{\phantom{\rho}\sigma\lambda\mu} = 0.
+        \end{align*}
+    \end{enumerate}
+\end{prop}
+
+Para construir las ecuaciones de campo de la gravitación, necesitamos contraer el tensor de Riemann de rango $4$ para obtener un tensor simétrico de rango $2$ que pueda igualarse al tensor energía-impulso de la materia.
+
+\begin{definicion}(Tensor de Ricci, escalar de curvatura y tensor de Einstein).
+    Sea $(\mathcal{M}, g)$ una variedad pseudo-riemanniana.
+    \begin{enumerate}
+        \item El \emph{tensor de Ricci} es el campo tensorial simétrico de tipo $(0,2)$ obtenido al contraer el primer y tercer índice del tensor de Riemann:
+        \begin{align*}
+            R_{\mu\nu} := R^\rho_{\phantom{\rho}\mu\rho\nu} = \partial_\rho \Gamma^\rho_{\nu\mu} - \partial_\nu \Gamma^\rho_{\rho\mu} + \Gamma^\rho_{\rho\lambda} \Gamma^\lambda_{\nu\mu} - \Gamma^\rho_{\nu\lambda} \Gamma^\lambda_{\rho\mu}.
+        \end{align*}
+        \item El \emph{escalar de curvatura} (o escalar de Ricci) es la función suave $R \in C^\infty(\mathcal{M})$ obtenida al contraer el tensor de Ricci con la métrica inversa:
+        \begin{align*}
+            R := g^{\mu\nu} R_{\mu\nu} = R^\mu_{\phantom{\mu}\mu}.
+        \end{align*}
+        \item El \emph{tensor de Einstein} es el campo tensorial simétrico de tipo $(0,2)$ definido por
+        \begin{align*}
+            G_{\mu\nu} := R_{\mu\nu} - \frac{1}{2} g_{\mu\nu} R.
+        \end{align*}
+    \end{enumerate}
+\end{definicion}
+
+\begin{teo}(Identidad de Bianchi contraída).
+    El tensor de Einstein tiene divergencia covariante idénticamente nula en toda variedad pseudo-riemanniana:
+    \begin{align*}
+        \nabla^\mu G_{\mu\nu} = 0 \quad (\text{equivalentemente, } \nabla_\mu G^{\mu\nu} = 0).
+    \end{align*}
+\end{teo}
+
+\begin{proof}
+    Partimos de la segunda identidad de Bianchi contraída en los índices $\rho$ y $\mu$:
+    \begin{align*}
+        \nabla_\lambda R_{\sigma\nu} - \nabla_\nu R_{\sigma\lambda} + \nabla_\rho R^\rho_{\phantom{\rho}\sigma\lambda\nu} = 0,
+    \end{align*}
+    donde usamos la antisimetría $R^\rho_{\phantom{\rho}\sigma\nu\lambda} = -R^\rho_{\phantom{\rho}\sigma\lambda\nu}$. Multiplicando ambos lados por $g^{\sigma\lambda}$, usando la compatibilidad métrica ($\nabla_\alpha g^{\sigma\lambda} = 0$) y notando que $g^{\sigma\lambda} R^\rho_{\phantom{\rho}\sigma\lambda\nu} = -g^{\sigma\lambda} R^\rho_{\phantom{\rho}\sigma\nu\lambda} = -R^\rho_{\phantom{\rho}\nu}$, resulta
+    \begin{align*}
+        \nabla_\lambda R^\lambda_{\phantom{\lambda}\nu} - \nabla_\nu R - \nabla_\rho R^\rho_{\phantom{\rho}\nu} = 0 \quad \Longrightarrow \quad 2\nabla_\mu R^\mu_{\phantom{\mu}\nu} - \nabla_\nu R = 0.
+    \end{align*}
+    Dividiendo por $2$ y reescribiendo $\nabla_\nu R = \delta^\mu_\nu \nabla_\mu R = \nabla_\mu (\delta^\mu_\nu R)$, concluimos que
+    \begin{align*}
+        \nabla_\mu \left(R^\mu_{\phantom{\mu}\nu} - \frac{1}{2} \delta^\mu_\nu R\right) = \nabla_\mu G^\mu_{\phantom{\mu}\nu} = 0. \qedhere
+    \end{align*}
+\end{proof}
+
+\begin{ejemplo}(Curvatura de la esfera $S^2$).
+    Consideremos una esfera de radio constante $a > 0$ con coordenadas $(\theta, \phi)$ y métrica riemanniana $g = a^2 (d\theta \otimes d\theta + \sin^2\theta \, d\phi \otimes d\phi)$. Calculando sus símbolos de Christoffel no nulos ($\Gamma^\theta_{\phi\phi} = -\sin\theta\cos\theta$ y $\Gamma^\phi_{\theta\phi} = \Gamma^\phi_{\phi\theta} = \cot\theta$), se obtiene el tensor de Ricci $R_{\theta\theta} = 1$, $R_{\phi\phi} = \sin^2\theta$, $R_{\theta\phi} = 0$, de donde el escalar de curvatura resulta constante y positivo:
+    \begin{align*}
+        R = g^{\theta\theta} R_{\theta\theta} + g^{\phi\phi} R_{\phi\phi} = \frac{1}{a^2}(1) + \frac{1}{a^2\sin^2\theta}(\sin^2\theta) = \frac{2}{a^2}.
+    \end{align*}
+    Nótese que en dimensión $n = 2$ el tensor de Einstein se anula idénticamente ($G_{\mu\nu} = R_{\mu\nu} - \frac{1}{2} g_{\mu\nu} R = 0$), razón por la cual la gravitación de Einstein requiere al menos $3$ o $4$ dimensiones espaciotemporales para tener dinámica no trivial.
+\end{ejemplo}
+
+
+\subsection{Ecuaciones de campo de Einstein}
+
+En la subsección anterior construimos a partir de la métrica $g_{\mu\nu}$ el tensor de Einstein $G_{\mu\nu} = R_{\mu\nu} - \frac{1}{2} g_{\mu\nu} R$, el cual es simétrico, depende a lo sumo de las segundas derivadas de la métrica y cumple automáticamente la ley de conservación geométrica $\nabla^\mu G_{\mu\nu} = 0$. Para formular la teoría relativista de la gravitación, debemos igualar esta estructura geométrica al contenido de materia y energía del espaciotiempo.
+
+\begin{definicion}(Tensor energía-momentum).
+    En una variedad espaciotemporal $(\mathcal{M}, g)$ de dimensión $4$, el contenido material y energético se describe mediante un campo tensorial simétrico $T \in \mathcal{T}^2_0(\mathcal{M})$ (o su versión covariante $T_{\mu\nu} = g_{\mu\alpha} g_{\nu\beta} T^{\alpha\beta}$), denominado \emph{tensor energía-momentum}, cuyas componentes codifican en cada sistema de referencia local:
+    \begin{itemize}
+        \item $T^{00}$: densidad de energía.
+        \item $T^{0i} = T^{i0}$: densidad de flujo de energía (dividida por $c$) y densidad de momentum lineal.
+        \item $T^{ij}$: tensor de esfuerzos (flujo de la $i$-ésima componente del momentum en la dirección $x^j$).
+    \end{itemize}
+    La conservación local de la energía y el momentum en presencia de gravitación se expresa mediante la nulidad de su divergencia covariante:
+    \begin{align*}
+        \nabla_\mu T^{\mu\nu} = 0 \quad (\text{equivalentemente, } \nabla^\mu T_{\mu\nu} = 0).
+    \end{align*}
+\end{definicion}
+
+\begin{ejemplo}(Tensor energía-momentum del campo electromagnético en CGS).
+    Para un campo electromagnético descrito por la $2$-forma de Faraday $F_{\mu\nu}$ sobre una variedad espaciotemporal $(\mathcal{M}, g)$ en unidades gaussianas, el tensor energía-momentum covariante está dado por
+    \begin{align*}
+        T_{\mu\nu}^{(\mathrm{EM})} = \frac{1}{4\pi} \left( F_{\mu\alpha} F_\nu^{\phantom{\nu}\alpha} - \frac{1}{4} g_{\mu\nu} F_{\alpha\beta} F^{\alpha\beta} \right).
+    \end{align*}
+    En el espaciotiempo plano de Minkowski ($\eta_{\mu\nu}$), la componente temporal-temporal entrega la densidad de energía electromagnética clásica en CGS:
+    \begin{align*}
+        T^{00}_{(\mathrm{EM})} = \frac{1}{8\pi} \big(\vec{E}^2 + \vec{B}^2\big),
+    \end{align*}
+    mientras que las componentes mixtas $T^{0i}_{(\mathrm{EM})} = \frac{1}{4\pi} (\vec{E} \times \vec{B})^i$ reproducen el vector de Poynting (dividido por $c$). Además, utilizando las ecuaciones de Maxwell covariantes ($dF = 0$ y $d({*}F) = \frac{4\pi}{c} {*}J$), se comprueba que en ausencia de cargas ($J^\mu = 0$) se cumple $\nabla_\mu T^{\mu\nu}_{(\mathrm{EM})} = 0$.
+\end{ejemplo}
+
+Observemos la correspondencia exacta entre ambos lados de la física gravitacional: por un lado tenemos el tensor geométrico $G_{\mu\nu}$ (simétrico, construido con $g_{\mu\nu}$ y sus primeras y segundas derivadas, con $\nabla^\mu G_{\mu\nu} = 0$); por otro lado tenemos el tensor material $T_{\mu\nu}$ (simétrico, con $\nabla^\mu T_{\mu\nu} = 0$). La relación de proporcionalidad entre ambos constituye la ecuación fundamental de la Relatividad General.
+
+\begin{teo}(Ecuaciones de campo de Einstein).
+    En un espaciotiempo $(\mathcal{M}, g)$ de dimensión $4$, la dinámica del campo gravitacional acoplado a la materia y la energía queda gobernada por las \emph{ecuaciones de campo de Einstein}:
+    \begin{align*}
+        G_{\mu\nu} + \Lambda g_{\mu\nu} = R_{\mu\nu} - \frac{1}{2} g_{\mu\nu} R + \Lambda g_{\mu\nu} = \frac{8\pi G}{c^4} T_{\mu\nu},
+    \end{align*}
+    donde $G$ es la constante de gravitación universal de Newton, $c$ es la velocidad de la luz en el vacío y $\Lambda$ es la \emph{constante cosmológica}.
+\end{teo}
+
+La constante de acoplamiento $\kappa = \frac{8\pi G}{c^4}$ queda unívocamente fijada al exigir que, en el límite de campos gravitacionales débiles y velocidades pequeñas frente a $c$, las ecuaciones de Einstein recuperen la ecuación de Poisson de la gravitación newtoniana ($\nabla^2 \Phi = 4\pi G \rho$).
+
+\begin{ejemplo}(Ecuaciones en el vacío y solución de Schwarzschild).
+    En una región del espaciotiempo libre de materia y campos electromagnéticos ($T_{\mu\nu} = 0$) y con constante cosmológica nula ($\Lambda = 0$), tomando la traza de las ecuaciones de Einstein ($g^{\mu\nu} G_{\mu\nu} = R - 2R = -R = 0$) se concluye que $R = 0$, por lo que las ecuaciones de campo se simplifican a la condición de \emph{planitud de Ricci}:
+    \begin{align*}
+        R_{\mu\nu} = 0.
+    \end{align*}
+    Nótese que $R_{\mu\nu} = 0$ no implica que el tensor completo de Riemann $R^\rho_{\;\sigma\mu\nu}$ se anule: el espaciotiempo puede seguir siendo curvo fuera de las fuentes. Por ejemplo, el campo gravitacional exterior a una masa esférica y estática $M$ queda descrito por la \emph{métrica de Schwarzschild} en coordenadas $(ct, r, \theta, \phi)$:
+    \begin{align*}
+        ds^2 = \left(1 - \frac{2GM}{c^2 r}\right) c^2 dt^2 - \left(1 - \frac{2GM}{c^2 r}\right)^{-1} dr^2 - r^2 \big(d\theta^2 + \sin^2\theta \, d\phi^2\big),
+    \end{align*}
+    que satisface $R_{\mu\nu} = 0$ para todo $r > \frac{2GM}{c^2}$ y predice fenómenos como la precesión del perihelio de Mercurio, la deflexión gravitacional de la luz y la existencia de agujeros negros.
+\end{ejemplo}
+
+De este modo, el recorrido iniciado con las estructuras algebraicas elementales de anillos, módulos y productos tensoriales culmina en una síntesis geométrica completa: el álgebra exterior $\Lambda(T^*\mathcal{M})$ unifica los campos eléctrico y magnético en las ecuaciones de Maxwell, mientras que la geometría riemanniana y los tensores mixtos $\mathcal{T}^r_s(\mathcal{M})$ describen la curvatura del espaciotiempo dictada por las ecuaciones de Einstein.
+\newpage
+\begin{thebibliography}{9}
+
+\bibitem{dummit}
+Dummit, D. S., \& Foote, R. M. (2004). \emph{Abstract Algebra} (3rd ed.). John Wiley \& Sons.
+
+\bibitem{atiyah}
+Atiyah, M. F., \& Macdonald, I. G. (1969). \emph{Introduction to Commutative Algebra}. Addison-Wesley.
+
+\bibitem{roman}
+Roman, S. (2008). \emph{Advanced Linear Algebra} (3rd ed.). Springer.
+
+\bibitem{lee}
+Lee, J. M. (2012). \emph{Introduction to Smooth Manifolds} (2nd ed.). Springer.
+
+\bibitem{tu}
+Tu, L. W. (2011). \emph{An Introduction to Manifolds} (2nd ed.). Springer.
+
+\bibitem{landau}
+Landau, L. D., \& Lifshitz, E. M. (1992). \emph{Teoría Clásica de los Campos} (Vol. 2, 2.ª ed.). Editorial Reverté.
+
+\bibitem{jackson}
+Jackson, J. D. (1998). \emph{Classical Electrodynamics} (3rd ed.). John Wiley \& Sons.
+
+\bibitem{carroll}
+Carroll, S. M. (2019). \emph{Spacetime and Geometry: An Introduction to General Relativity}. Cambridge University Press.
+
+\bibitem{flanders}
+Flanders, H. (1989). \emph{Differential Forms with Applications to the Physical Sciences}. Dover Publications.
+
+\end{thebibliography}
+
+\end{document}

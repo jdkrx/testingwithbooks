@@ -132,7 +132,7 @@
    \textbf{Teorema \thecombocounter:}\enspace}
   {\endMakeFramed}
 
-\title{Apuntes Teoria de representaciones}
+\title{Apuntes grupos de Lie y Teoria de representaciones}
 \author{Santiago Santander}
 \date{}
 \begin{document} 
@@ -141,7 +141,7 @@
     \vspace*{\fill} % Empuja el contenido hacia el centro vertical
 
     
-    {\LARGE \textbf{Apuntes Teoria de representaciones} \par}
+    {\LARGE \textbf{Apuntes grupos de Lie y Teoria de representaciones} \par}
     \vspace{1.5cm}
     {\large Santiago Santander \par}
     \vspace{0.8cm}
@@ -155,7 +155,7 @@
   \tableofcontents
   \newpage
 
-  \section{Parte 1}
+  \section{Parte 1, introducción a representaciones}
   \subsection{Definiciones}
   \begin{definicion}
       Una representación de un grupo finito $G$ en un espacio vectorial complejo de dimensión finita $V$ es un homomorfismo 
@@ -465,6 +465,137 @@ Claramente $\Phi$ es lineal y biyectivo (es su propia inversa). Para verificar q
 Por lo tanto, $\Phi(g._1 \alpha) = g._2 \Phi(\alpha)$, lo que prueba que $R_1 \cong R_2$ como representaciones de $G$.
     \end{enumerate}
 \end{proof}
+\newpage
+\begin{align*}
+  % --- Giro U ---
+U = \left(\begin{array}{cccccccc|cccccccccccc}
+0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\ \hline
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1
+\end{array}\right)
+\end{align*}
+\begin{align*}
+% --- Giro D ---
+D = \left(\begin{array}{cccccccc|cccccccccccc}
+1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\ \hline
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0
+\end{array}\right)
+\end{align*}
+\begin{align*}
+% --- Giro L ---
+L = \left(\begin{array}{cccccccc|cccccccccccc}
+0 & 0 & 0 & 0 & 0 & 0 & 0 & \omega^2 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+\omega & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & \omega^2 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & \omega & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\ \hline
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0
+\end{array}\right)
+\end{align*}
+
+\begin{align*}
+R = \left(\begin{array}{cccccccc|cccccccccccc} 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\ 0 & 0 & \omega & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 & 0 & \omega^2 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 & 0 & 0 & \omega & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\ 0 & \omega^2 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\ \hline 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 \\ 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 \end{array}\right)
+\end{align*}
+\begin{align*}
+% --- Giro F ---
+F = \left(\begin{array}{cccccccc|cccccccccccc}
+1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & \omega & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & \omega^2 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & \omega & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & \omega^2 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\ \hline
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & -1 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & -1 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & -1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & -1 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1
+\end{array}\right)
+\end{align*}
+\begin{align*}
+% --- Giro B ---
+B = \left(\begin{array}{cccccccc|cccccccccccc}
+0 & \omega & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & \omega^2 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & \omega & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+\omega^2 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\ \hline
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & -1 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & -1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & -1 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & -1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1
+\end{array}\right)
+\end{align*}
+\newpage
 
 \subsection{Reducibilidad completa; Lema de Schur}
 Para clasificar las representaciones de un grupo finito $G$ primero hay que restringir la busqueda, vimos que una representación se pueden reconstruir con otras 
@@ -539,6 +670,160 @@ Por lo tanto, $\varphi$ es un isomorfismo.
 \]
 Como $\varphi - \lambda I$ no es inyectiva, no puede ser un isomorfismo; por la parte (1), concluimos que $\varphi - \lambda I = 0$, es decir, $\varphi = \lambda I$.
 \end{proof}
+
+\newpage
+\section{Parte 2, Grupos de Lie y funciones matriciales}
+\subsection{Repaso rápido de grupos de Lie matriciales}
+
+\begin{definicion}
+Una variedad topológica de dimensión $n$ es un espacio topológico $M$ que es localmente Euclideo, es decir, para cada punto $p \in M$ existe un entorno abierto
+$U\subseteq M$ con $p\in U$ y un homeomorfismo $\varphi:U\to\mathbb{R}^n$. El par $(U, \varphi)$ se llama carta o sistema de coordenadas.\\
+Además $M$ debe ser un espacio de Hausdorff, para dos puntos distintos cualesquiera existen abiertos disjuntos que los separan. Y debe ser un espacio
+segundo numerable, es decir, su topologia está generada por un conjunto numerable de abiertos.
+\end{definicion}
+
+\begin{definicion}
+    Sea $M$ una variedad topológica de dimensión $n$. Un atlas sobre $M$ es una colección de cartas \(\mathcal{A} = \{(U_\alpha, \varphi_\alpha)\}_{\alpha \in I}\) que cubre a \(M\), es decir, \(M = \bigcup_{\alpha \in I} U_\alpha\).
+
+    Se dice que \(\mathcal{A}\) es un atlas diferenciable (o suave, de clase \(C^{\infty }\)) si para cualesquiera dos cartas \((U_\alpha, \varphi_\alpha)\) y \((U_\beta, \varphi_\beta)\) con intersección no vacía (\(U_\alpha \cap U_\beta \neq \emptyset\)), la función de transición
+\begin{align*}
+  \varphi _{\beta }\circ \varphi _{\alpha }^{-1}:\varphi _{\alpha }(U_{\alpha }\cap U_{\beta })\subseteq \mathbb{R}^{n}\rightarrow \varphi _{\beta }(U_{\alpha }\cap U_{\beta })\subseteq \mathbb{R}^{n}
+\end{align*}
+es infinitamente diferenciable (\(C^{\infty }\)).
+\end{definicion}
+
+\begin{definicion}
+    Sean \(M\) y \(N\) dos variedades diferenciables de dimensiones \(m\) y \(n\), respectivamente. Una aplicación continua \(F : M \to N\) se dice diferenciable (o suave, de clase \(C^{\infty }\)) en un punto \(p \in M\) si existen una carta \((U, \varphi)\) de \(M\) con \(p \in U\) y una carta \((V, \psi)\) de \(N\) con \(F(p) \in V\) y \(F(U) \subseteq V\), tales que la composición (llamada representación en coordenadas de \(F\)):
+
+\begin{align*}
+  \psi \circ F\circ \varphi ^{-1}:\varphi (U)\subseteq \mathbb{R}^{m}\rightarrow \psi (V)\subseteq \mathbb{R}^{n}
+\end{align*}
+
+es infinitamente diferenciable (\(C^{\infty }\)) en \(\varphi(p)\) en el sentido usual del cálculo multivariable.
+Se dice que \(F : M \to N\) es diferenciable (en todo \(M\)) si lo es en cada punto \(p \in M\).
+\end{definicion}
+
+\begin{definicion}
+    Un grupo de Lie es una variedad diferenciable $G$ que tiene estructura de grupo donde la operación $G\times G\to G:(g,h)\mapsto gh^{-1}$ es diferenciable.
+\end{definicion}
+Un grupo de Lie matricial es un subgrupo cerrado de $GL_n(\mathbb{K})$ que por el teorema de Cartan, todo subgrupo cerrado es automáticamente un grupo de Lie.
+
+\subsubsection*{El grupo general lineal, $GL(n, \mathbb{K})$}
+Es el grupo de matrices $n\times n$ invertibles con entradas en $\mathbb{K}$
+\begin{align*}
+    GL(n, \mathbb{K}) = \{ A\in \mathcal{M}_n(\mathbb{K}) \,|\, \operatorname{det}(A) \neq 0 \}
+\end{align*}
+
+esto es un subconjunto abierto del espacio vectorial de matrices $\mathcal{M}_n(\mathbb{K})$ que tiene dimensión finita, como
+$\mathcal{M}_n(\mathbb{K})$ ya es una variedad diferenciable (es homeomorfo a $\mathbb{R}^{n^2}$ o $\mathbb{R}^{2n^2}$ dependiendo 
+si $\mathbb{K} = \mathbb{R}$ o $\mathbb{K} = \mathbb{C}$), entonces $GL_n(\mathbb{K})$ es una variedad diferenciable 
+y al tener estructura de grupo, entonces es un grupo de Lie
+
+\subsubsection*{Grupo lineal especial, $SL(n, \mathbb{K})$}
+Matrices invertibles con determinante 1, estas preservan el volumen y la orientación
+\begin{align*}
+    SL(n, \mathbb{K}) = \{ A\in\mathcal{M}_n(\mathbb{K})\,|\, \operatorname{det}(A) = 1 \}
+\end{align*}
+
+\subsubsection*{Grupo ortogonal, $O(n)$}
+Matrices reales $n\times n$ que preservan el producto interno euclideano
+\begin{align*}
+    O(n, \mathbb{K}) = \{ R\in \mathcal{M}_n(\mathbb{R})\,|\, R^t R = I\}
+\end{align*}
+
+\subsubsection*{Grupo ortogonal especial, $SO(n)$}
+Matrices ortogonales con determinante $+1$, son rotaciones de $\mathbb{R}^n$
+\begin{align*}
+    SO(n) = \{ R\in O(n)\,|\, \operatorname{det}(R) = 1 \}
+\end{align*}
+
+\subsubsection*{Grupo unitario, $U(n)$}
+Matrices complejas $n\times n$ que preservan el producto hermítico en $\mathbb{C}^n$, su determinante es un complejo con módulo 1
+\begin{align*}
+    U(n) = \{ U\in\mathcal{M}_n(\mathbb{C}) \,|\, U^\dagger U = I\}
+\end{align*}
+
+\subsubsection*{Grupo especial unitario, $SU(n)$}
+Matrices unitarias complejas con determinante 1 
+\begin{align*}
+    SU(n) = \{ U\in U(n)\,|\, \operatorname{det}(U) = 1 \}
+\end{align*}
+
+
+\subsection{Exponencial matricial}
+\begin{definicion}
+    Si $X$ es una matriz $n\times n$, definimos la exponencial de $X$, denotada $e^X$ o $\operatorname{exp}(X)$, con la serie de potencias
+    \begin{align*}
+	e^X = \sum_{m=0}^\infty \frac{X^m}{m!}
+    \end{align*}
+    con $X^0$ la matriz identidad.
+\end{definicion}
+
+\begin{prop}
+    La serie de potencia de la exponencial matricial converge para toda $X\in\mathcal{M}_n(\mathbb{C})$ y $e^X$ es una función continua de $X$.
+\end{prop}
+Para probar este punto necesitamos la noción de norma matricial
+\begin{definicion}
+    Para toda matriz $X\in\mathcal{M}_n(\mathbb{C})$ se define
+    \begin{align*}
+      ||X|| = \left( \sum_{j,k = 1}^n |X_{jk}|^2 \right)
+    \end{align*}
+    La cantidad $||X||$ es la norma de Hilbert-Schmidt de $X$.
+\end{definicion}
+
+La norma de Hilbert-Schmidt puede ser computada de forma independiente de la base como
+\begin{align*}
+    ||X|| = tr(X*X)^{1/2}
+\end{align*}
+
+Esta norma satisface la desigualdad triangular y la desigualdad de Cauchy-Schwarz
+\begin{align*}
+    ||X+Y|| &\leq ||X|| + ||Y||\\
+    ||XY|| &\leq ||X||||Y||
+\end{align*}
+Con esto uno ya puede calcular la exponencial matricial con trucos vistos en un curso de ecuaciones diferenciales
+\subsection{Logaritmo matricial}
+Partimos definiendo el logaritmo complejo
+\begin{prop}
+    La función
+    \begin{align*}
+	\log z = \sum_{m=1}^\infty (-1)^{m+1} \frac{(z-1)^m}{m}
+    \end{align*}
+    está bien definida y es holomórfica en un círculo de radio 1 centrada en $z = 1$.\\
+    Para todo $z$ com $|z-1|<1$
+    \begin{align*}
+	e^{\log z} = z
+    \end{align*}
+    Para todo $u$ con $|u|<\log 2$ se tiene $|e^u - 1|<1$ y 
+    \begin{align*}
+      \log e^u = u
+    \end{align*}
+\end{prop}
+\begin{definicion}
+    Para una matriz $A$ $n\times n$ ,se define $\log A$ por
+    \begin{align*}
+	\log A = \sum_{m=1}^\infty (-1)^{m+1}\frac{(A-I)^m}{m}
+    \end{align*}
+    donde la seria converja.
+\end{definicion}
+
+\begin{teo}
+    La función\begin{align*}
+	\log A = \sum_{m=1}^\infty(-1)^{m+1}\frac{(A-I)^m}{m}
+    \end{align*}
+    está bien definida y es continua en el conjunto d etodas las matrices complejas $n\times n$ $A$ con $||A-I||<1$.
+\end{teo}
+
+\subsection{Propiedades de la exponencial}
+
+\begin{teo}
+    Formula del producto de Lie. Para $X,Y\in\mathcal{M}_n(\mathbb{C})$ se tiene
+    \begin{align*}
+	e^{X+Y} = \lim_{m\to\infty} \left( e^{\frac{X}{m}} e^{\frac{Y}{m}} \right)^m
+    \end{align*}
+\end{teo}
+
+
 
 
 \end{document}

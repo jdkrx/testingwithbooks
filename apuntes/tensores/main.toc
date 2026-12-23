@@ -1,0 +1,20 @@
+\babel@toc {spanish}{}\relax 
+\contentsline {section}{\numberline {1}Introducción}{3}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Extensión de escalares}{4}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}Producto tensorial de módulos}{6}{subsection.1.2}%
+\contentsline {subsection}{\numberline {1.3}Aplicaciones multilineales y potencias tensoriales}{9}{subsection.1.3}%
+\contentsline {section}{\numberline {2}Álgebras tensoriales, dualidad y álgebra exterior}{13}{section.2}%
+\contentsline {subsection}{\numberline {2.1}$R$-álgebras y el álgebra tensorial $T(M)$}{13}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Dualidad y tensores mixtos $T^r_s(V)$}{17}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}Contracción de tensores y tensor métrico}{21}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.4}Álgebra exterior $\Lambda (V)$ y producto cuña ($\wedge $)}{24}{subsection.2.4}%
+\contentsline {section}{\numberline {3}Variedades, campos tensoriales y formas diferenciales}{28}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Variedades diferenciables y espacios tangentes}{28}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Campos tensoriales suaves}{31}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Formas diferenciales y derivada exterior ($d$)}{33}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}Dualidad de Hodge ($*$) y ecuaciones de Maxwell con fuentes}{36}{subsection.3.4}%
+\contentsline {section}{\numberline {4}Geometría Riemanniana y Relatividad General}{40}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Conexión afín y derivada covariante ($\nabla _\mu $)}{40}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Conexión de Levi-Civita, símbolos de Christoffel ($\Gamma ^\rho _{\mu \nu }$) y geodésicas}{42}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Curvatura de Riemann ($R^\rho _{\tmspace +\thickmuskip {.2777em}\sigma \mu \nu }$), tensor de Ricci y tensor de Einstein}{45}{subsection.4.3}%
+\contentsline {subsection}{\numberline {4.4}Ecuaciones de campo de Einstein}{47}{subsection.4.4}%
