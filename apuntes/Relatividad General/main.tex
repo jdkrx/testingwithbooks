@@ -1,0 +1,210 @@
+\documentclass[12pt]{article}
+\usepackage[spanish]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[makeroom]{cancel}
+\usepackage[shortlabels]{enumitem}
+\usepackage{calc}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{parskip}
+\usepackage{vmargin}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{placeins}
+\usepackage{fancyhdr}
+\usepackage{dirtytalk}
+\usepackage{amssymb,amsmath,amsthm,amsfonts}
+\usepackage{color}
+\usepackage{wrapfig}
+\usepackage{tcolorbox}
+\usepackage{framed}
+\usepackage[
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=black,
+    citecolor=black
+]{hyperref} 
+
+\usepackage{mathtools}
+\usepackage{extpfeil}
+
+
+\usepackage{tikz-cd}
+\usetikzlibrary{babel}
+
+
+% Operadores matematicos
+\newcommand{\vecnabla}{\vec{\nabla}}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\coker}{Coker}
+\newcommand{\E}{\vec{E}}
+\newcommand{\B}{\vec{B}}
+\newcommand{\A}{\vec{A}}
+
+\setmarginsrb{3 cm}{-1.5 cm}{3 cm}{2.5 cm}{1 cm}{1.5 cm}{1 cm}{1.5 cm}
+\vspace{-2.5cm}
+
+\definecolor{shadecolor}{RGB}{232, 248, 232}
+\definecolor{ejerciciocolor}{RGB}{235, 235, 250} 
+\definecolor{propcolor}{RGB}{248, 232, 245}
+
+% 1. Contador único compartido (se reinicia en cada sección)
+\newcounter{combocounter}[section]
+\renewcommand{\thecombocounter}{\thesection.\arabic{combocounter}}
+
+% 2. Entorno EJERCICIO
+\newenvironment{ejercicio}%
+  {\def\FrameCommand{\fboxsep=\FrameSep}%
+   \MakeFramed {\FrameRestore}%
+   \leavevmode%
+   \refstepcounter{combocounter}%
+   \textbf{Ejercicio \thecombocounter:}\enspace}
+  {\endMakeFramed}
+\newenvironment{ejercicio*}%
+  {\def\FrameCommand{\fboxsep=\FrameSep}%
+   \MakeFramed {\FrameRestore}%
+   \leavevmode% <-- Soluciona el desfase vertical y alinea con la línea base
+   \refstepcounter{combocounter}%
+   \textbf{Ejercicio \thecombocounter*:}\enspace}
+  {\endMakeFramed}
+
+\newenvironment{ejercicio**}%
+  {\def\FrameCommand{\fboxsep=\FrameSep}%
+   \MakeFramed {\FrameRestore}%
+   \leavevmode% <-- Soluciona el desfase vertical y alinea con la línea base
+   \refstepcounter{combocounter}%
+   \textbf{Ejercicio \thecombocounter**:}\enspace}
+  {\endMakeFramed}
+
+\newenvironment{ejercicio***}%
+  {\def\FrameCommand{\fboxsep=\FrameSep}%
+   \MakeFramed {\FrameRestore}%
+   \leavevmode% <-- Soluciona el desfase vertical y alinea con la línea base
+   \refstepcounter{combocounter}%
+   \textbf{Ejercicio \thecombocounter***:}\enspace}
+  {\endMakeFramed}
+
+% 3. Entorno DEFINICION
+\newenvironment{definicion}%
+  {\def\FrameCommand{\fboxsep=\FrameSep \colorbox{shadecolor}}%
+   \MakeFramed {\FrameRestore}%
+   \leavevmode% <-- Soluciona el desfase vertical y alinea con la línea base
+   \refstepcounter{combocounter}%
+   \textbf{Definición \thecombocounter:}\enspace}
+  {\endMakeFramed}
+
+% 4. Entorno EJEMPLO
+\newenvironment{ejemplo}%
+  {\def\FrameCommand{\fboxsep=\FrameSep \colorbox{ejerciciocolor}}%
+   \MakeFramed {\FrameRestore}%
+   \leavevmode% <-- Soluciona el desfase vertical y alinea con la línea base
+   \refstepcounter{combocounter}%
+   \textbf{Ejemplo \thecombocounter:}\enspace}
+  {\endMakeFramed}
+
+% 5. Entorno PROP (Proposición)
+\newenvironment{prop}%
+  {\def\FrameCommand{\fboxsep=\FrameSep \colorbox{propcolor}}%
+   \MakeFramed {\FrameRestore}%
+   \leavevmode%
+   \refstepcounter{combocounter}%
+   \textbf{Proposición \thecombocounter:}\enspace}
+  {\endMakeFramed}
+
+\newenvironment{schur}%
+  {\def\FrameCommand{\fboxsep=\FrameSep \colorbox{propcolor}}%
+   \MakeFramed {\FrameRestore}%
+   \leavevmode%
+   \refstepcounter{combocounter}%
+   \textbf{Lema de Schur (\thecombocounter):}\enspace}
+  {\endMakeFramed}
+
+\newenvironment{coro}%
+  {\def\FrameCommand{\fboxsep=\FrameSep \colorbox{propcolor}}%
+   \MakeFramed {\FrameRestore}%
+   \leavevmode%
+   \refstepcounter{combocounter}%
+   \textbf{Corolario \thecombocounter:}\enspace}
+  {\endMakeFramed}
+
+% 6. Entorno TEO (Teorema)
+\newenvironment{teo}%
+  {\def\FrameCommand{\fboxsep=\FrameSep \colorbox{propcolor}}%
+   \MakeFramed {\FrameRestore}%
+   \leavevmode%
+   \refstepcounter{combocounter}%
+   \textbf{Teorema \thecombocounter:}\enspace}
+  {\endMakeFramed}
+
+\title{Apuntes Carroll Relatividad general}
+\author{Santiago Santander}
+\date{}
+\begin{document} 
+  \begin{titlepage}
+    \centering
+    \vspace*{\fill} % Empuja el contenido hacia el centro vertical
+
+    
+    {\LARGE \textbf{Apuntes Carroll Relatividad general} \par}
+    \vspace{1.5cm}
+    {\large Santiago Santander \par}
+    \vspace{0.8cm}
+    {\large \par}
+    
+    \vspace*{\fill} % Equilibra el espacio inferior
+  \end{titlepage}
+  %\thispagestyle{empty} % Opcional: oculta el número de página en la portada
+  \newpage
+  \pdfbookmark[1]{Índice}{toc}
+  \tableofcontents
+  \newpage
+
+  \section{Relatividad especial y espacio tiempo plano}
+  Tenemos que empezar con que el espacio y el tiempo forman una malla acoplada llamada espacio tiempo, como analogía a 
+  esto considere varias hojas subiendo por el eje temporal, cada hoja es un instante del espacio tridimensional. Un punto
+  $x^\mu = (ct, x, y, z)$ lo llamamos evento y la ``distancia'' entre dos eventos la llamamos intervalo espacio temporal
+  \begin{align*}
+      s^2 = -(c\Delta t)^2 + (\Delta x)^2 +  (\Delta y)^2 +  (\Delta z)^2
+  \end{align*}
+  $c$ es un factor de conversión fijo entre espacio y tiempo, es decir, una velocidad fija. Claramente resulta ser la velocidad de la luz, pero preferiremos
+  llamarla velocidad invariante. Bajo ciertas transformaciones de cambios de coordenadas, queremos que el intervalo espacio temporal sea conservado, primero
+  usemos unidades donde 
+  \begin{align*}
+    c = 1
+  \end{align*}
+  para evitar el factor de conversión en las ecuaciones, ahora velocidad y tiempo tienen las mismas dimensiones.
+
+  Nos conviente también definir una matriz 4x4, la métrica, una métrica es una 2-forma no degenerada, 
+  es decir, un tensor de rango (0, 2) simétrico y no degenerado, definimos la métrica de Minkowski, cuya matriz en la base canónica es
+  \begin{align*}
+      \eta_{\mu\nu} = \begin{pmatrix}
+          -1 & 0 & 0 & 0\\
+           0 & 1 & 0 & 0\\
+           0 & 0 & 1 & 0\\
+           0 & 0 & 0 & 1
+      \end{pmatrix}
+  \end{align*}
+  La métrica nos permite escribir la fórmula
+  \begin{align*}
+      s^2 = (\Delta x)^t \eta \Delta x = \eta_{\mu\nu} \Delta x^\mu \Delta x ^ \nu 
+  \end{align*}
+  Ahora podemos ver las transformaciones del espacio tiempo a un nivel más abstracto. Buscamos transformaciones lineales de forma
+  \begin{align*}
+      x' = \Lambda x && x^{\mu'} = \Lambda^{\mu'}{}_{\nu} x^\nu
+  \end{align*}
+  Las matrices $\Lambda$ que conservan el intervalo espacio temporal bajo estas transformaciones deben cumplir
+  \begin{align*}
+      s^2 = (\Delta x)^T \eta (\Delta x) &= (\Delta x')^T \eta (\Delta x')\\
+                                         &= (\Delta x)^T \Lambda^T \eta \Lambda (\Delta x),
+  \end{align*}
+  entonces
+  \begin{align*}
+    \eta = \Lambda^T \eta \Lambda
+  \end{align*}
+  o 
+  \begin{align*}
+      \eta_{\rho\sigma} = \Lambda^{\mu'}{}_{\rho}\Lambda^{\nu'}{}_{\sigma}\eta_{\mu'\nu'}
+  \end{align*}
+
+
+\end{document}
