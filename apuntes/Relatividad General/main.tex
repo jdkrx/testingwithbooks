@@ -338,9 +338,39 @@ Las ecuaciones de Maxwell en notación vectorial tienen la forma
 \begin{align*}
     \vecnabla \times \B - \partial_t \E &= 4\pi \vec{J}\\
     \vecnabla \cdot \E &= 4\pi \rho\\
-    \vecnabla \times \E + \partial \B &= 0\\
+    \vecnabla \times \E + \partial_t \B &= 0\\
     \vecnabla \cdot \B &= 0
 \end{align*}
 En notación covariante esto se ve como
-
+\begin{align*}
+    \epsilon^{ijk}\partial_j  B_k - \partial_0 E^i &= 4\pi J^i\\
+    \partial_i E^i &= 4\pi J^0\\
+    \epsilon^{ijk}\partial_j E_k + \partial_0 B^i &= 0\\
+    \partial_i B^i  &= 0
+\end{align*}
+Para las componentes del campo eléctrico y magnético no nos preocupamos de como van los índices arriba o abajo pues estos campos funcionan en un espacio local
+euclideo donde las componentes covariantes y contravariantes son iguales. En la ley de Gauss reemplazamos la densidad de carga por $J^0 = c\rho = \rho$, con 
+las ecuaciones covariantes y la definicion del tensor de Faraday podemos volver a escribir las ecuaciones recordando que
+\begin{align*}
+    F^{0i} &= E^i\\
+    F^{ij} &= \epsilon^{ijk}B_k
+\end{align*}
+Y las primeras dos ecuaciones se vuelven
+\begin{align*}
+    \partial_j F^{ij} - \partial_0 F^{0i} &= 4\pi J^i\\
+    \partial_i F^{0i} &= 4\pi J^0
+\end{align*}
+Y usando la antisimetría de $F^{\mu\nu}$ ambas ecuaciones quedan como
+\begin{align*}
+    \partial_\mu F^{\nu\mu} = 4\pi J^\nu
+\end{align*}
+Se puede hacer lo mismo con las ecuaciones homogeneas para obtener la identidad de Bianchi
+\begin{align*}
+    \partial_{[\mu}F_{\nu\lambda]} = 0
+\end{align*}
+Escribimos las nuevas ecuaciones de Maxwell en un solo bloque como
+\begin{align*}
+    \partial_\mu F^{\nu\mu}        &= 4\pi J^{\nu}\\
+    \partial_{[\mu}F_{\nu\lambda]} &= 0
+\end{align*}
 \end{document}

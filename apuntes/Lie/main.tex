@@ -154,85 +154,34 @@
   \pdfbookmark[1]{Índice}{toc}
   \tableofcontents
   \newpage
-  \section{Parte 2, Grupos de Lie y funciones matriciales}
-\subsection{Repaso rápido de grupos de Lie matriciales}
+\section{Ggrupos de Lie matriciales}
 
 \begin{definicion}
-Una variedad topológica de dimensión $n$ es un espacio topológico $M$ que es localmente Euclideo, es decir, para cada punto $p \in M$ existe un entorno abierto
-$U\subseteq M$ con $p\in U$ y un homeomorfismo $\varphi:U\to\mathbb{R}^n$. El par $(U, \varphi)$ se llama carta o sistema de coordenadas.\\
-Además $M$ debe ser un espacio de Hausdorff, para dos puntos distintos cualesquiera existen abiertos disjuntos que los separan. Y debe ser un espacio
-segundo numerable, es decir, su topologia está generada por un conjunto numerable de abiertos.
+    El grupo general lineal $GL(n, K)$ es el grupo de matrices $n\times n$ invertibles con entradas en $K$
 \end{definicion}
-
 \begin{definicion}
-    Sea $M$ una variedad topológica de dimensión $n$. Un atlas sobre $M$ es una colección de cartas \(\mathcal{A} = \{(U_\alpha, \varphi_\alpha)\}_{\alpha \in I}\) que cubre a \(M\), es decir, \(M = \bigcup_{\alpha \in I} U_\alpha\).
-
-    Se dice que \(\mathcal{A}\) es un atlas diferenciable (o suave, de clase \(C^{\infty }\)) si para cualesquiera dos cartas \((U_\alpha, \varphi_\alpha)\) y \((U_\beta, \varphi_\beta)\) con intersección no vacía (\(U_\alpha \cap U_\beta \neq \emptyset\)), la función de transición
-\begin{align*}
-  \varphi _{\beta }\circ \varphi _{\alpha }^{-1}:\varphi _{\alpha }(U_{\alpha }\cap U_{\beta })\subseteq \mathbb{R}^{n}\rightarrow \varphi _{\beta }(U_{\alpha }\cap U_{\beta })\subseteq \mathbb{R}^{n}
-\end{align*}
-es infinitamente diferenciable (\(C^{\infty }\)).
+    Sea $\mathcal{M}_n(\mathbb{C})$ el espacio de matrices cudradas con entradas complejas, identificamos este espacio con $\mathbb{C}^{n^2}$ y usamos
+    la noción de convergencia de $\mathbb{C}^{n^2}$ como convergencia en $\mathcal{M}_n(\mathbb{C})$.
 \end{definicion}
-
 \begin{definicion}
-    Sean \(M\) y \(N\) dos variedades diferenciables de dimensiones \(m\) y \(n\), respectivamente. Una aplicación continua \(F : M \to N\) se dice diferenciable (o suave, de clase \(C^{\infty }\)) en un punto \(p \in M\) si existen una carta \((U, \varphi)\) de \(M\) con \(p \in U\) y una carta \((V, \psi)\) de \(N\) con \(F(p) \in V\) y \(F(U) \subseteq V\), tales que la composición (llamada representación en coordenadas de \(F\)):
-
-\begin{align*}
-  \psi \circ F\circ \varphi ^{-1}:\varphi (U)\subseteq \mathbb{R}^{m}\rightarrow \psi (V)\subseteq \mathbb{R}^{n}
-\end{align*}
-
-es infinitamente diferenciable (\(C^{\infty }\)) en \(\varphi(p)\) en el sentido usual del cálculo multivariable.
-Se dice que \(F : M \to N\) es diferenciable (en todo \(M\)) si lo es en cada punto \(p \in M\).
+    Un grupo de Lie matricial es un subgrupo cerrado $G$ de $GL(n, \mathbb{C})$.
 \end{definicion}
+Todas las propiedades topológicas de $GL(n, \mathbb{C})$ y sus subgrupos son las heredadas de $\mathbb{C}^{n^2}$.
+\subsection{Grupo general y especial lineal}
 
-\begin{definicion}
-    Un grupo de Lie es una variedad diferenciable $G$ que tiene estructura de grupo donde la operación $G\times G\to G:(g,h)\mapsto gh^{-1}$ es diferenciable.
-\end{definicion}
-Un grupo de Lie matricial es un subgrupo cerrado de $GL_n(\mathbb{K})$ que por el teorema de Cartan, todo subgrupo cerrado es automáticamente un grupo de Lie.
-
-\subsubsection*{El grupo general lineal, $GL(n, \mathbb{K})$}
-Es el grupo de matrices $n\times n$ invertibles con entradas en $\mathbb{K}$
+El grupo general lineal sobre $\mathbb{R}$ o sobre $\mathbb{C}$ son ambos grupos de Lie. También el grupo especial lineal, este es el grupo
+de matrices $n\times n$ con determinante 1. Ambos $SL(n, \mathbb{R})$ y $SL(n, \mathbb{C})$
+\subsection{Grupos unitarios y ortogonales}
+Una matriz $n\times n$ con entradas complejas $A$ se dice unitaria si los vectores columna de $A$ son ortonormales, es decir
 \begin{align*}
-    GL(n, \mathbb{K}) = \{ A\in \mathcal{M}_n(\mathbb{K}) \,|\, \operatorname{det}(A) \neq 0 \}
+    \sum_{l=1}^n \overline{A_{lj}}A_lk = \delta_{jk}
 \end{align*}
+esto se cumple si $A^*A = I$ donde $A^*$ es la conjugada transpuesta o adjunta de $A$.
 
-esto es un subconjunto abierto del espacio vectorial de matrices $\mathcal{M}_n(\mathbb{K})$ que tiene dimensión finita, como
-$\mathcal{M}_n(\mathbb{K})$ ya es una variedad diferenciable (es homeomorfo a $\mathbb{R}^{n^2}$ o $\mathbb{R}^{2n^2}$ dependiendo 
-si $\mathbb{K} = \mathbb{R}$ o $\mathbb{K} = \mathbb{C}$), entonces $GL_n(\mathbb{K})$ es una variedad diferenciable 
-y al tener estructura de grupo, entonces es un grupo de Lie
+La colección de matrices unitarias es un subgrupo de $GL(n, \mathbb{C})$, este grupo lo llamamos el grupo unitario $U(n)$. También podemos definir
+el grupo especial unitario $SU(n)$, el subgrupo de $U(n)$ que tiene matrices con determinante 1.
 
-\subsubsection*{Grupo lineal especial, $SL(n, \mathbb{K})$}
-Matrices invertibles con determinante 1, estas preservan el volumen y la orientación
-\begin{align*}
-    SL(n, \mathbb{K}) = \{ A\in\mathcal{M}_n(\mathbb{K})\,|\, \operatorname{det}(A) = 1 \}
-\end{align*}
-
-\subsubsection*{Grupo ortogonal, $O(n)$}
-Matrices reales $n\times n$ que preservan el producto interno euclideano
-\begin{align*}
-    O(n, \mathbb{K}) = \{ R\in \mathcal{M}_n(\mathbb{R})\,|\, R^t R = I\}
-\end{align*}
-
-\subsubsection*{Grupo ortogonal especial, $SO(n)$}
-Matrices ortogonales con determinante $+1$, son rotaciones de $\mathbb{R}^n$
-\begin{align*}
-    SO(n) = \{ R\in O(n)\,|\, \operatorname{det}(R) = 1 \}
-\end{align*}
-
-\subsubsection*{Grupo unitario, $U(n)$}
-Matrices complejas $n\times n$ que preservan el producto hermítico en $\mathbb{C}^n$, su determinante es un complejo con módulo 1
-\begin{align*}
-    U(n) = \{ U\in\mathcal{M}_n(\mathbb{C}) \,|\, U^\dagger U = I\}
-\end{align*}
-
-\subsubsection*{Grupo especial unitario, $SU(n)$}
-Matrices unitarias complejas con determinante 1 
-\begin{align*}
-    SU(n) = \{ U\in U(n)\,|\, \operatorname{det}(U) = 1 \}
-\end{align*}
-
-
-\subsection{Exponencial matricial}
+\section{Exponencial matricial}
 \begin{definicion}
     Si $X$ es una matriz $n\times n$, definimos la exponencial de $X$, denotada $e^X$ o $\operatorname{exp}(X)$, con la serie de potencias
     \begin{align*}
