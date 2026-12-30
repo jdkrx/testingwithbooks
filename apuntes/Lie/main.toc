@@ -2,6 +2,8 @@
 \contentsline {section}{\numberline {1}Ggrupos de Lie matriciales}{2}{section.1}%
 \contentsline {subsection}{\numberline {1.1}Grupo general y especial lineal}{2}{subsection.1.1}%
 \contentsline {subsection}{\numberline {1.2}Grupos unitarios y ortogonales}{2}{subsection.1.2}%
-\contentsline {section}{\numberline {2}Exponencial matricial}{2}{section.2}%
-\contentsline {subsection}{\numberline {2.1}Logaritmo matricial}{3}{subsection.2.1}%
-\contentsline {subsection}{\numberline {2.2}Propiedades de la exponencial}{4}{subsection.2.2}%
+\contentsline {section}{\numberline {2}Exponencial matricial}{4}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Logaritmo matricial}{4}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Propiedades de la exponencial}{5}{subsection.2.2}%
+\contentsline {section}{\numberline {3}Álgebras de Lie}{6}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Definiciones}{6}{subsection.3.1}%

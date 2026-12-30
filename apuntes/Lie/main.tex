@@ -181,6 +181,41 @@ esto se cumple si $A^*A = I$ donde $A^*$ es la conjugada transpuesta o adjunta d
 La colección de matrices unitarias es un subgrupo de $GL(n, \mathbb{C})$, este grupo lo llamamos el grupo unitario $U(n)$. También podemos definir
 el grupo especial unitario $SU(n)$, el subgrupo de $U(n)$ que tiene matrices con determinante 1.
 
+Sea $\langle \cdot, \cdot \rangle$ el producto interno hermítico estandar de $\mathbb{C}^n$ dado por
+\begin{align*}
+    \langle x, y \rangle = \sum_j \overline{x_j} y_j.
+\end{align*}
+note que
+\begin{align*}
+  \langle x, Ay \rangle = \langle A^*x, y \rangle
+\end{align*}
+para todo $x,y\in\mathbb{C}^n$, entonces
+\begin{align*}
+  \langle Ax, Ay \rangle = \langle A^*Ax, y \rangle
+\end{align*}
+por lo que si $A$ es unitaria, entonces preserva el producto interno de $\mathbb{C}^n$, esto es
+\begin{align*}
+  \langle Ax, Ay \rangle = \langle x, y \rangle
+\end{align*}
+por lo que una caracterización de ser una matriz unitaria es que se preserve el producto interno complejo.
+Finalmente, para cualquier matriz compleja $A$, tenemos que $\det A^* = \overline{\det A}$, por lo que si $A$ es unitaria
+\begin{align*}
+  \det(A^*A) = |\det (A)|^2 = \det (I) = 1
+\end{align*}
+es decir, toda matriz unitaria $A$ cumple $|\det (A)| = 1$.
+
+En un sentido similar, decimos que una matriz real $A$ es ortogonal si los vectores columna de $A$ son ortonormales. Como en el caso de las matrices unitarias
+hay equivalencias de esta condición, la diferencia es que si $A$ es real, $A^*$ es solo la transpuesta $A^T$ de $A$. Entonces $A$ es ortogonal si
+\begin{align*}
+    A^T = A^{-1}
+\end{align*}
+esto es si toda matriz ortogonal preserva el producto interno de $\mathbb{R}^n$. Como $\det(A^T) = \det(A)$, si $A$ es ortogonal se tiene
+\begin{align*}
+  \det(A^TA) = \det(A)^2 = \det(I) = 1
+\end{align*}
+entonces $\det (A) = \pm 1$. La colección de matrices ortogonales es un subgrupo cerrado de $GL(m, \mathbb{C})$ llamado grupo ortogonal $O(n)$ y el
+grupo especial ortogonal es el subgrupo de $O(n)$ de matrices con determinante 1, denotado por $SO(n)$
+\newpage
 \section{Exponencial matricial}
 \begin{definicion}
     Si $X$ es una matriz $n\times n$, definimos la exponencial de $X$, denotada $e^X$ o $\operatorname{exp}(X)$, con la serie de potencias
@@ -253,5 +288,105 @@ Partimos definiendo el logaritmo complejo
 	e^{X+Y} = \lim_{m\to\infty} \left( e^{\frac{X}{m}} e^{\frac{Y}{m}} \right)^m
     \end{align*}
 \end{teo}
+\begin{teo}
+    Para cualquier matriz $X\in\mathcal{M}_n(\mathbb{C})$ se tiene que
+    \begin{align*}
+      \det(e^X) = e^{tr(X)}
+    \end{align*}
+\end{teo}
+
+\begin{definicion}
+    Una función $A:\mathbb{R}\to GL(n, \mathbb{C})$ se llama subgrupo uniparamétrico de $GL(n, \mathbb{C})$ si
+    \begin{enumerate}
+	\item $A$ es continua.
+	\item $A(0) = I$.
+	\item $A(t + s) = A(t)A(s)\quad \forall t,s\in\mathbb{R}$.
+    \end{enumerate}
+\end{definicion}
+\begin{teo}
+Si $A(\cdot)$ es un subgrupo uniparamétrico de $GL(n, \mathbb{C})$, entonces existe una única matriz $n\times$ compleja $X$ tal que
+\begin{align*}
+    A(t) = e^{tX}
+\end{align*}
+\end{teo}
+
+\newpage
+\section{Álgebras de Lie}
+\subsection{Definiciones}
+\begin{definicion}
+    Un álgebra de Lie de dimensión finita es un espacio vectorial de dimensión finita $\mathfrak{g}$, junto con un mapa 
+    $[\cdot, \cdot]:\mathfrak{g}\times \mathfrak{g}\to \mathfrak{g}$ con las siguientes propiedades.
+
+    \begin{enumerate}
+	\item $[\cdot, \cdot]$ es bilineal.
+	\item $[\cdot, \cdot]$ es antisimétrico.
+	\item Se cumple la identidad de Jacobi
+	    \begin{align*}
+		[X, [Y, Z]] + [Y, [Z, X]] + [Z, [X, Y]] = 0
+	    \end{align*}
+	    para todo $X,Y,Z\in\mathfrak{g}$
+    \end{enumerate}
+    Se dice que dos elemntos $X,Y\in\mathfrak{g}$ conmutan si $[X, Y] = 0$. El álgebra de Lie se dice conmutativa si esto se cumple para todos los elementos
+    del álgenbra. 
+\end{definicion}
+El mapa $[\cdot, \cdot]$ se llama la operación corchete de $\mathfrak{g}$ y la segunda condición implica que $[X, X] = 0 \quad\forall X\in\mathfrak{g}$
+
+\begin{ejemplo}
+    El ejemplo canónico de álgebra de Lie es $\mathbb{R}^3$ donde se tiene el corchete 
+    $[\cdot, \cdot]:\mathbb{R}^3\times\mathbb{R}^3\to \mathbb{R}^3$ dado por
+    \begin{align*}
+	[x, y] = x \times y.
+    \end{align*}
+\end{ejemplo}
+
+\begin{ejemplo}
+    Sea $\mathcal{A}$ un álgebra asociativa y $\mathfrak{g}$ el subespacio de $\mathcal{A}$ donde se cumple
+    $XY - YX\in \mathfrak{g}$, para todo $X,Y\in\mathfrak{g}$. Entonces $\mathfrak{g}$ es un álgebra de Lie con la operación corchete dada por
+    \begin{align*}
+	[X, Y] = XY - YX.
+    \end{align*}
+\end{ejemplo}
+
+\begin{ejemplo}
+    Sea $\mathfrak{sl}(n, \mathbb{C})$ el espacio de todas las matrices $X\in\mathcal{M}_n(\mathbb{C})$ para las que se cumple $tr(X) = 0$. Entonces 
+    $\mathfrak{sl}(n,\mathbb{C})$ es un álgebra de Lie con el corchete $[X, Y] = XY - YX$.
+\end{ejemplo}
+
+\begin{definicion}
+    Un subálgebra de un álgebra de Lie $\mathfrak{g}$ es un subespacio $\mathfrak{h}$ de $\mathfrak{g}$ tal que $[H_1, H_2]\in\mathfrak{h}$ para todo 
+    $H_1,H_2\in\mathfrak{h}$.
+
+    Un subálgebra $\mathfrak{h}$ de un álgebra de Lie $\mathfrak{g}$ se dice ser un ideal en $\mathfrak{g}$ si $[X, H]\in\mathfrak{h}$ para todo
+    $X\in\mathfrak{g}$ y $H \in \mathfrak{h}$.
+
+    El centro de un álgebra de Lie $\mathfrak{g}$ es el conjunto de todos los $X\in\mathfrak{g}$ tal que $[X,Y] = 0$ para todo $Y\in\mathfrak{g}$
+\end{definicion}
+
+\begin{definicion}
+    Si $\mathfrak{g}$ y $\mathfrak{h}$ son álgebras de Lie, entonces un mapa lineal $\phi:\mathfrak{g}\to\mathfrak{h}$ es un homomorfismo de 
+    álgebras de Lie si $\phi([X, Y]) = [\phi(X), \phi(Y)]$ para todo $X,Y\in\mathfrak{g}$. Si además $\phi$ es biyectiva es un isomorfismo, y si es un
+    isomorfismo con $\mathfrak{g} = \mathfrak{h}$ se dice automorfismo.
+\end{definicion}
+
+\begin{definicion}
+    Si $\mathfrak{g}$ es un álgebra de Lie y $X$ es un elemento de $\mathfrak{g}$, se define un mapa lineal $ad_X:\mathfrak{g}\to
+    \mathfrak{g}$ con
+    \begin{align*}
+	ad_X(Y) = [X, Y].
+    \end{align*}
+    El mapa $X\mapsto ad_X$ se llama mapa adjunto o representación adjunta. Note que
+    $ad:\mathfrak{g}\to \text{End}(\mathfrak{g})$ es un homomorfismo de álgebras de Lie.
+\end{definicion}
+
+\begin{definicion}
+    Si $\mathfrak{g}_1$ y $\mathfrak{g}_2$ son álgebras de Lie, la suma directa de $\mathfrak{g}_1$ y $\mathfrak{g}_2$ es el espacio vectorial
+    suma directa equipado con el corchete
+    \begin{align*}
+	[(X_1, X_2), (Y_1, Y_2)] = ([X_1,Y_1], [X_2, Y_2])
+    \end{align*}
+    Si $\mathfrak{g}_1$ y $\mathfrak{g}_2$ son subálgebras de $\mathfrak{g}$, entonces se dice que $\mathfrak{g}$ se descompone como la suma directa
+    de las álgebras de Lie $\mathfrak{g}_1$ y $\mathfrak{g}_2$ si $\mathfrak{g} = \mathfrak{g}_1\oplus \mathfrak{g}_2$ como espacios vectoriales y
+    $[X_1, X_2] = 0$ para todo $X_1\in\mathfrak{g}_1$ y $X_2\in \mathfrak{g}_2$.
+\end{definicion}
 
 \end{document}
